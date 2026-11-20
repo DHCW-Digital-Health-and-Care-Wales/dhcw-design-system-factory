@@ -1,11 +1,12 @@
 # Software factory: DHCW service design team
 
-This repository designs digital services for Digital Health and Care Wales (DHCW) using the DHCW design system, and builds and tests changes to that design system. Eight specialist agents work in a fixed order, so each piece of work is designed, checked and tested before anyone depends on it.
+This repository designs digital services for Digital Health and Care Wales (DHCW) using the DHCW design system, and builds and tests changes to that design system. Nine specialist agents work in a fixed order, so each piece of work is designed, checked and tested before anyone depends on it.
 
 ## The team
 
 | Agent | Name to ask for | Job | Produces |
 |---|---|---|---|
+| `griff-grill` | **Griff Grill** | The front door. Grills whoever has the need, coaching them to a clear, unambiguous request | `request.md` |
 | `gethin-gherkin` | **Gethin Gherkin** | Turns a request into a user story with BDD scenarios | `story.feature`, `brief.md` |
 | `nia-navigation` | **Nia Navigation** | Maps the user journey, pages, routes and navigation | `journey.md` |
 | `carys-copy` | **Carys Copy** | Writes the words for every page in English and Welsh, to NHS and GOV.UK content standards | `content.md` |
@@ -19,6 +20,7 @@ When someone asks for one of them by name ("ask Huw to…", "get Ceri to check�
 
 **Naming.** Whenever you name an agent in a log, summary, hand-off or progress message, add their role in brackets the first time you mention them in that message:
 
+- Griff Grill (Requirements Coach)
 - Gethin Gherkin (Story Writer)
 - Nia Navigation (Journey Designer)
 - Carys Copy (Content Designer)
@@ -32,16 +34,19 @@ When someone asks for one of them by name ("ask Huw to…", "get Ceri to check�
 
 Work flows in this order. Each agent reads everything produced before it and must not contradict it; if something upstream looks wrong, it raises it as an open question instead of quietly changing it.
 
-1. **Gethin Gherkin** writes the story and brief. → *A person reviews it and answers open questions.*
-2. **Nia Navigation** maps the journey.
-3. **Carys Copy** writes the words for every page in the journey, in English and Welsh.
-4. **Huw Eye** designs every page in the journey, using Carys's wording.
-5. **Wendy Wireframe** builds wireframes of Huw's spec.
-6. **Ceri Contrast** reviews the journey, content, spec and wireframes. → *A person reviews the design.*
-7. **Sion Sass** builds it in a fresh copy of the design system, and writes `dev-notes.md`.
-8. **Tesni Test** writes and runs the tests, reviews the build against the spec, and writes `qa-report.md`. Defects go back to Sion; they repeat until Tesni reports ready.
-9. **Ceri Contrast** audits the built component, **Huw Eye** reviews it against his spec, and **Carys Copy** reviews its wording against `content.md`.
-10. → *A person reviews `build/changes.patch`, and applies and commits it themselves.*
+1. **Griff Grill** is the front door. When someone asks for something new, start by interviewing them (see below), and write the result to `request.md`. Skip him only if the person says the request is already complete.
+2. **Gethin Gherkin** writes the story and brief from `request.md`. → *A person reviews it and answers open questions.*
+3. **Nia Navigation** maps the journey.
+4. **Carys Copy** writes the words for every page in the journey, in English and Welsh.
+5. **Huw Eye** designs every page in the journey, using Carys's wording.
+6. **Wendy Wireframe** builds wireframes of Huw's spec.
+7. **Ceri Contrast** reviews the journey, content, spec and wireframes. → *A person reviews the design.*
+8. **Sion Sass** builds it in a fresh copy of the design system, and writes `dev-notes.md`.
+9. **Tesni Test** writes and runs the tests, reviews the build against the spec, and writes `qa-report.md`. Defects go back to Sion; they repeat until Tesni reports ready.
+10. **Ceri Contrast** audits the built component, **Huw Eye** reviews it against his spec, and **Carys Copy** reviews its wording against `content.md`.
+11. → *A person reviews `build/changes.patch`, and applies and commits it themselves.*
+
+**Starting new work.** Subagents can't ask you questions, so Griff's interview runs in the main conversation. When a person asks for something new (a feature, a backlog item, a one-line idea) and there is no clarified `request.md` yet, don't delegate straight to Gethin. Read `.claude/agents/griff-grill.md` and conduct the interview yourself as Griff, asking with `AskUserQuestion`, then write `request.md` as he describes. Then offer the next step.
 
 Stop and hand back to a person whenever an agent ends with open questions it marks as blocking.
 
@@ -51,7 +56,7 @@ Everything for one story sits in one folder:
 
 ```
 work/<story-id>/
-  request.md         the original request or spec, as you received it
+  request.md         Griff — the clarified request, with the original wording kept in it
   story.feature      Gethin — user story and behaviour scenarios
   brief.md           Gethin — users, context, data, risk (from templates/brief.md)
   journey.md         Nia — journey map, page inventory, navigation

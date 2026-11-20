@@ -1,9 +1,10 @@
 # DHCW service factory
 
-A team of eight Claude Code agents that design a DHCW digital service and then build and test it as a change to the design system: story, journey, page design, wireframes, accessibility review, code and tests. It uses the [DHCW design system](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system), so everything the agents produce is built from real components, tokens and guidance.
+A team of nine Claude Code agents that design a DHCW digital service and then build and test it as a change to the design system: story, journey, page design, wireframes, accessibility review, code and tests. It uses the [DHCW design system](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system), so everything the agents produce is built from real components, tokens and guidance.
 
 | Agent | Ask for | Produces |
 |---|---|---|
+| Griff Grill (Requirements Coach) | to be grilled when you start something new | `request.md` |
 | Gethin Gherkin (Story Writer) | the story | `story.feature`, `brief.md` |
 | Nia Navigation (Journey Designer) | the journey | `journey.md` |
 | Carys Copy (Content Designer) | the wording | `content.md` |
@@ -29,9 +30,15 @@ The rules they all follow, and the order they run in, are in [`AGENTS.md`](AGENT
 3. Install **Git** and **Node 22** (the design system's version). In the design system clone run `npm ci` once. Wendy's wireframe scripts and Ceri's browser checks use the packages in `..\nhsw-component-library\node_modules`, including Playwright (run `npx playwright install chromium` if the browser is missing). On Windows PowerShell, use `npm.cmd` and `npx.cmd` if scripts are blocked.
 4. Ceri can alternatively use Python: `pip install playwright`, then `playwright install chromium`.
 5. Check the safety hooks work: `node templates/dev/test-hooks.js` should end with all checks passing.
-6. The agents need **Claude Code**. Open it in this folder and run `/agents` to confirm all eight are listed.
+6. The agents need **Claude Code**. Open it in this folder and run `/agents` to confirm all nine are listed.
+
+## Start with Griff
+
+For anything new, just say what you want in Claude Code, for example "I need a way to stop reports being published twice". Griff Grill (Requirements Coach) grills you in a few short rounds of multiple-choice questions, with a suggested answer each time, then writes `work/<story-id>/request.md` for you to check. Every other agent works from that file. Say "good enough" to stop early.
 
 ## Try it with a spec
+
+If you already have a complete spec, skip Griff and save it yourself.
 
 1. Create a folder for the work and save your spec in it:
    ```
@@ -86,7 +93,7 @@ If the spec changes, edit `pages.js` and build again. Screenshots from the test 
 ```
 AGENTS.md                the team, the pipeline and the shared rules
 CLAUDE.md                imports AGENTS.md for Claude Code
-.claude/agents/          the eight agents
+.claude/agents/          the nine agents
 .claude/hooks/           guards that stop Sion and Tesni committing, pushing or writing outside work/
 context/                 design system pointer, codebase map, WCAG and axe reference, content design reference
 templates/               brief, wireframe kit, dev workspace and patch scripts, axe runner
