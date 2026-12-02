@@ -3,7 +3,7 @@
  * to a patch file, so a person can review it and apply it themselves.
  *
  * Usage:
- *   node templates/dev/make-patch.js <story-id>
+ *   node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>
  *
  * Writes, next to the working copy:
  *   work/<story-id>/build/changes.patch      new, changed and deleted files, as a patch
@@ -22,11 +22,11 @@ const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..");
+const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const storyId = process.argv[2];
 
 if (!storyId || !/^[A-Za-z0-9._-]+$/.test(storyId)) {
-  console.error("Usage: node templates/dev/make-patch.js <story-id>");
+  console.error("Usage: node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>");
   process.exit(2);
 }
 
@@ -34,7 +34,7 @@ const buildDir = path.join(FACTORY_ROOT, "work", storyId, "build");
 const workCopy = path.join(buildDir, "design-system");
 
 if (!fs.existsSync(path.join(workCopy, ".git"))) {
-  console.error(`No working copy at ${workCopy}. Run: node templates/dev/setup-workspace.js ${storyId}`);
+  console.error(`No working copy at ${workCopy}. Run: node .claude/skills/build-in-design-system/scripts/setup-workspace.js ${storyId}`);
   process.exit(1);
 }
 

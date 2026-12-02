@@ -6,7 +6,7 @@
  *   node axe_check.js [--width 375,1280] [--lang en|cy|both] [--json out.json] [--ds path] page.html [more pages...]
  *
  * Pages can be local file paths or http(s) URLs. Uses the WCAG 2.2 A/AA tags
- * plus best practices, as set out in context/wcag-axe.md. Findings inside the
+ * plus best practices, as set out in .claude/skills/accessibility-review/references/wcag-axe.md. Findings inside the
  * wireframe notes panel, toolbar and gap boxes are ignored.
  *
  * Playwright and @axe-core/playwright are loaded from this folder's
@@ -32,7 +32,7 @@ if (!pages.length) {
   process.exit(2);
 }
 
-const ds = path.resolve(opts.ds || path.join(__dirname, "..", "..", "..", "nhsw-component-library"));
+const ds = path.resolve(opts.ds || path.join(__dirname, "..", "..", "..", "..", "..", "nhsw-component-library"));
 
 function load(name) {
   try { return require(name); } catch (e) { /* try the design system clone */ }
@@ -115,6 +115,6 @@ const IGNORE = [".wf-notes", ".wf-toolbar", ".wf-gap"];
     console.log(`? needs a person: ${r.rule} on ${r.page} (${r.why || r.help}) -> ${r.targets.join("; ")}`);
   }
   if (opts.json) fs.writeFileSync(opts.json, JSON.stringify({ axe: axeVersion, tags: TAGS, findings: report, needsReview: review }, null, 2));
-  console.log(`\naxe ${axeVersion}: ${report.length} findings, ${blockers} blockers. Automated checks only: see context/wcag-axe.md section 4 for the manual checks still owed.`);
+  console.log(`\naxe ${axeVersion}: ${report.length} findings, ${blockers} blockers. Automated checks only: see .claude/skills/accessibility-review/references/wcag-axe.md section 4 for the manual checks still owed.`);
   process.exit(blockers ? 1 : 0);
 })();

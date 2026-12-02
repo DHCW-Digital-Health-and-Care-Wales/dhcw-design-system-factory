@@ -2,6 +2,6 @@
 
 ## Claude Code
 
-- The nine agents live in `.claude/agents/`. Ask for them by name (for example "Ask Griff Grill to grill me about ST-123" or "Ask Nia Navigation to map the journey for ST-123") or @-mention them.
-- For any new request, start with Griff Grill's interview in this conversation (see AGENTS.md). Don't jump straight to Gethin.
-- To run the whole design pipeline for a story, delegate to each agent in the order set out in AGENTS.md, passing the story folder `work/<story-id>/`, and stop at each person-review step.
+- Skills live in `.claude/skills/`; the three agents (`sion-sass`, `tesni-test`, `ceri-contrast`) live in `.claude/agents/`. People can still ask for a persona by name, for example "Ask Huw Eye to design the pages for ST-123", and the matching skill applies.
+- For any new request, run the `grill-request` skill in this conversation. Don't jump straight to `write-story`.
+- To run the whole pipeline for a story, use the `deliver-story` skill.

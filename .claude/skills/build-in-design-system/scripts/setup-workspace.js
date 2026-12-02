@@ -2,7 +2,7 @@
  * Makes a fresh working copy of the DHCW design system for one story.
  *
  * Usage:
- *   node templates/dev/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]
+ *   node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]
  *
  * Creates work/<story-id>/build/design-system (a shallow clone of the public repository),
  * installs its dependencies, and rebuilds its generated files once so you can see which of
@@ -22,7 +22,7 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 
 const REPO = "https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system.git";
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..");
+const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 
 const args = process.argv.slice(2);
 const refIndex = args.indexOf("--ref");
@@ -31,7 +31,7 @@ const storyId = args.find((a, i) => !a.startsWith("--") && !(refIndex >= 0 && i 
 const flag = (name) => args.includes(name);
 
 if (!storyId || !/^[A-Za-z0-9._-]+$/.test(storyId)) {
-  console.error("Usage: node templates/dev/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]");
+  console.error("Usage: node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]");
   process.exit(2);
 }
 
@@ -123,7 +123,7 @@ if (madeWork || !fs.existsSync(baselineFile)) {
     `Node: ${process.version}`,
     `npm: ${capture("npm", ["--version"], workCopy)}`,
     "",
-    "Compare the commit with the one in context/design-system-codebase.md. If it is newer, trust this copy over that map.",
+    "Compare the commit with the one in .claude/skills/build-in-design-system/references/codebase-map.md. If it is newer, trust this copy over that map.",
     "",
     "Generated files already out of date on this branch (rebuilding changes them; not caused by any change of yours):",
     ...(drift === null ? ["  (not checked: --no-install)"] : drift.length ? drift.map((f) => `  - ${f}`) : ["  (none)"]),
@@ -133,4 +133,4 @@ if (madeWork || !fs.existsSync(baselineFile)) {
 
 console.log("\n" + fs.readFileSync(baselineFile, "utf8"));
 console.log(`Ready. Work only inside:\n  ${workCopy}`);
-console.log("Do not commit or push. When you finish, run:\n  node templates/dev/make-patch.js " + storyId);
+console.log("Do not commit or push. When you finish, run:\n  node .claude/skills/build-in-design-system/scripts/make-patch.js " + storyId);

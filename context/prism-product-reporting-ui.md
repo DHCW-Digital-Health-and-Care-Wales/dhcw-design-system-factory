@@ -55,5 +55,5 @@ For stories that change PRISM's screens. Read from the repository at `C:\Users\j
 
 ## Things the factory's agents should not assume
 
-- The page templates in the factory's `ST-001` and `ST-002` are the design system's public and staff templates. PRISM is its own shell: use `context/` and `templates/wireframe/shells/prism.js`.
+- The page templates in the factory's `ST-001` and `ST-002` are the design system's public and staff templates. PRISM is its own shell: use `context/` and `.claude/skills/wireframes/scripts/shells/prism.js`.
 - There is no data-source, "captured at" or "last refreshed" pattern in the design system. Stories that need one should say so as a gap.

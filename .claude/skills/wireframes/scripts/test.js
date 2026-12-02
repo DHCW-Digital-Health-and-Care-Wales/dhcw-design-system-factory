@@ -2,7 +2,7 @@
  * Checks a story's wireframes in a headless browser and takes screenshots.
  *
  * Usage:
- *   node templates/wireframe/test.js work/<story-id>/wireframes [--ds <design system folder>] [--tag <release tag>] [--shots <folder>]
+ *   node .claude/skills/wireframes/scripts/test.js work/<story-id>/wireframes [--ds <design system folder>] [--tag <release tag>] [--shots <folder>]
  *
  *   --ds     a design system checkout with "npm ci" run in it (playwright comes from there). Defaults
  *            to ../nhsw-component-library. The design system's CSS and JavaScript are served from
@@ -20,12 +20,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..");
+const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const dirArg = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
 if (!dirArg) {
-  console.error("Usage: node templates/wireframe/test.js work/<story-id>/wireframes [--ds <folder>] [--tag <tag>] [--shots <folder>]");
+  console.error("Usage: node .claude/skills/wireframes/scripts/test.js work/<story-id>/wireframes [--ds <folder>] [--tag <tag>] [--shots <folder>]");
   process.exit(2);
 }
 

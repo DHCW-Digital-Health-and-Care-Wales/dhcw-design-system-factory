@@ -3,7 +3,7 @@
  * Describes what the app does today (context/prism-product-reporting-ui.md): header, a thin
  * language bar, breadcrumbs, a wide container, and a footer. Nothing here belongs to one story.
  *
- *   const prism = require("../../../templates/wireframe/shells/prism")(kit);
+ *   const prism = require("../../../.claude/skills/wireframes/scripts/shells/prism")(kit);
  *   prism.shell(contentHtml)            skip link, header, language bar, <main>, footer
  *   prism.breadcrumbs([...texts])       the last item is the current page
  *   prism.teamDashboard({snapshot, widgets, sprints})   the team dashboard, with a slot for each part a story changes

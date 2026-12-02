@@ -2,7 +2,7 @@
  * Builds a story's wireframes from its page definitions.
  *
  * Usage:
- *   node templates/wireframe/build.js work/<story-id>/wireframes/pages.js [--ds <design system folder>] [--tag <release tag>]
+ *   node .claude/skills/wireframes/scripts/build.js work/<story-id>/wireframes/pages.js [--ds <design system folder>] [--tag <release tag>]
  *
  *   --ds    a checkout of the design system that has had "npm install" run in it. Defaults to
  *           ../nhsw-component-library, next to this repository. Only src/ and the nunjucks
@@ -19,13 +19,13 @@ const fs = require("fs");
 const path = require("path");
 const { createKit } = require("./lib");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..");
+const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const definition = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
 
 if (!definition) {
-  console.error("Usage: node templates/wireframe/build.js work/<story-id>/wireframes/pages.js [--ds <folder>] [--tag <tag>]");
+  console.error("Usage: node .claude/skills/wireframes/scripts/build.js work/<story-id>/wireframes/pages.js [--ds <folder>] [--tag <tag>]");
   process.exit(2);
 }
 

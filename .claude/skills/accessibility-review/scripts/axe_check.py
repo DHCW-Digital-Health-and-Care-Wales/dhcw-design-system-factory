@@ -4,7 +4,7 @@ Usage:
   python axe_check.py [--width 375,1280] [--json out.json] page.html [more pages...]
 
 Pages can be local file paths or http(s) URLs. Uses the WCAG 2.2 A/AA tags
-plus best practices, as set out in context/wcag-axe.md. Needs Python
+plus best practices, as set out in .claude/skills/accessibility-review/references/wcag-axe.md. Needs Python
 Playwright with Chromium installed (pip install playwright && playwright install chromium).
 
 axe-core is loaded from --axe, else ./node_modules/axe-core/axe.min.js
@@ -93,7 +93,7 @@ def main():
         with open(args.json, "w") as f:
             json.dump({"axe": version, "tags": TAGS, "findings": report}, f, indent=2)
     print(f"\naxe {version}: {len(report)} findings, {blockers} blockers. "
-          "Automated checks only: see context/wcag-axe.md section 4 for the manual checks still owed.")
+          "Automated checks only: see .claude/skills/accessibility-review/references/wcag-axe.md section 4 for the manual checks still owed.")
     sys.exit(1 if blockers else 0)
 
 

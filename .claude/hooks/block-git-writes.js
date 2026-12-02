@@ -23,7 +23,7 @@ process.stdin.on("end", () => {
     process.stderr.write(
       `Blocked: ${problem}\n` +
       "The development and test agents never commit, push or change git history, and never publish. " +
-      "Leave changes in the working copy and run: node templates/dev/make-patch.js <story-id>\n"
+      "Leave changes in the working copy and run: node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>\n"
     );
     process.exit(2);
   }

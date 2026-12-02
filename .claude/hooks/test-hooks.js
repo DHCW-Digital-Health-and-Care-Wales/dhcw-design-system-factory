@@ -30,7 +30,7 @@ const shouldBlock = [
 const shouldAllow = [
   "git status", "git diff --stat", "git log --oneline -5", "git clone --depth 1 https://example.com/r.git dir",
   "git -C dir status", "git branch --show-current", "git ls-files", "npm test", "npm ci", "npm run build:css",
-  "node templates/dev/make-patch.js ST-1", "git remote -v", "git tag -l", "git show HEAD", "git rev-parse HEAD",
+  "node .claude/skills/build-in-design-system/scripts/make-patch.js ST-1", "git remote -v", "git tag -l", "git show HEAD", "git rev-parse HEAD",
   "git fetch origin", "git config --get user.name", "git diff HEAD~1 -- src", "npx vitest run specs/tests/css/x.test.js",
   "cd work/ST-1/build/design-system && npm test", "echo 'git commit is not allowed'", "Get-ChildItem src", "git branch --list",
 ];
