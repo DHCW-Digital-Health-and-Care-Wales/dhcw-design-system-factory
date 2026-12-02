@@ -7,6 +7,7 @@ Gethin Gherkin fills this in alongside the story, in `work/<story-id>/brief.md`.
 ## 1. Story  *(Required)*
 
 - **Story ID:**
+- **Product:** (a file name in `context/products/`, or none) and its work item ID, if one exists
 - **Story file:** `work/<story-id>/story.feature`
 - **As a** … **I need to** … **so that** … (copied from the feature description)
 

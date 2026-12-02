@@ -1,6 +1,6 @@
 /*
  * PRISM's screen shell, for wireframes of stories that change product-reporting-ui.
- * Describes what the app does today (context/prism-product-reporting-ui.md): header, a thin
+ * Describes what the app does today (context/products/prism.md): header, a thin
  * language bar, breadcrumbs, a wide container, and a footer. Nothing here belongs to one story.
  *
  *   const prism = require("../../../.claude/skills/wireframes/scripts/shells/prism")(kit);

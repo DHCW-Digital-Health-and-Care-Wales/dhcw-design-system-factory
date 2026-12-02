@@ -2,7 +2,7 @@
 
 For Sion Sass (Component Developer) and Tesni Test (Quality Assurer). It describes how the design system repository is organised and how to change it safely.
 
-**Snapshot.** Mapped from a fresh clone of `main` at commit `acaa901`, release `v0.1.70`, on 18 October 2026. 726 tracked files. Repository: https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system (public, MIT licence; the written content is under the Open Government Licence). Package name: `dhcw-design-system`.
+**Snapshot.** Mapped from a fresh clone of `main` at commit `ac40073`, release `v1.4.0`, on 2 December 2026. 881 tracked files. Repository: https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system (public, MIT licence; the written content is under the Open Government Licence). Package name: `dhcw-design-system`.
 
 **Always check this map against your own clone.** The repository changes daily and every merge to `main` makes a release. After `setup-workspace.js` runs, compare `work/<story-id>/build/BASELINE.txt` with the commit above. If it's newer, trust the clone over this file and note what differed in your report. If something here is wrong, say so in your report so the map can be corrected.
 
@@ -13,7 +13,7 @@ For Sion Sass (Component Developer) and Tesni Test (Quality Assurer). It describ
 A Sass, Nunjucks and JavaScript component library for Digital Health and Care Wales services, in the spirit of GOV.UK Frontend and NHS.UK Frontend. It ships:
 
 - one compiled stylesheet (`nhsw.css`, `nhsw.min.css`);
-- 40 Nunjucks macros, each with a YAML spec;
+- 42 Nunjucks macros, each with a YAML spec;
 - two plain, dependency-free scripts: behaviours (`nhsw-behaviours.js`) and the date picker (`nhsw-date-picker.js`);
 - a documentation site (Jekyll) with live examples, built from the folder `preview/`.
 
@@ -23,13 +23,13 @@ Everything is prefixed `nhsw`. Classes follow BEM: `nhsw-block__element--modifie
 
 | Path | What's in it | Hand-written or generated |
 |---|---|---|
-| `src/` | The library: styles, macros, tokens (168 files) | Hand-written |
-| `preview/` | The docs site (345 files): pages, example pages, layouts, assets | Hand-written, except `preview/dist/*` and `preview/assets/search-index.js` |
-| `specs/` | All tests (175 files): Vitest, Playwright, and Gherkin docs | Hand-written |
-| `scripts/` | Build, render and packaging tools (8 files) | Hand-written |
+| `src/` | The library: styles, macros, tokens (181 files) | Hand-written, except `src/tokens/_colours.scss` and `_spacing.scss`, which are **generated** from `colours.tokens.json` and `spacing.tokens.json` |
+| `preview/` | The docs site (414 files): pages, example pages, layouts, assets | Hand-written, except `preview/dist/*` and `preview/assets/search-index.js` |
+| `specs/` | All tests (231 files): Vitest, Playwright, and Gherkin docs | Hand-written |
+| `scripts/` | Build, render, token and packaging tools (11 files) | Hand-written |
 | `dist/` | Built files that the npm package ships | `*.js` are **hand-written sources**; `nhsw.css`, `nhsw.min.css`, `*.min.js` and the zip are **generated** |
-| `.agent/` | Rules and a class registry for coding agents (3 files) | Hand-written, tested |
-| `.github/` | Three workflows, plus two Copilot files from another project | Hand-written |
+| `.agent/` | Rules and a class registry for coding agents, plus a `prompts/` folder | Hand-written, tested |
+| `.github/` | Two workflows (`ci.yml`, `pages.yml`), Dependabot, and Copilot files from another project | Hand-written |
 | `CLAUDE.md`, `README.md`, `package.json`, `_config.yml`, `vitest.config.mjs`, `playwright.config.js`, `Gemfile` | Config and docs | Hand-written |
 
 Not tracked (ignored): `node_modules/`, `_site/`, `njk-preview/`, `preview/_site_test/`, `test-results/`, `test-reports/`, `playwright-report/`, `project-export.txt`, `dist/*.map`.
@@ -42,7 +42,7 @@ Not tracked (ignored): `node_modules/`, `_site/`, `njk-preview/`, `preview/_site
 
 | Layer | Folder | Contents |
 |---|---|---|
-| Tokens | `src/tokens/` | `_colours.scss`, `_spacing.scss`, `_typography.scss` |
+| Tokens | `src/tokens/` | `colours.tokens.json`, `spacing.tokens.json` and `typography.tokens.json` (W3C design token format); `_colours.scss` and `_spacing.scss` are generated from the first two by `npm run build:tokens` (which `build:css` runs first), so edit the JSON, never the Sass; `_typography.scss` and the rest are hand-written |
 | Utilities | `src/utilities/` | `_breakpoints.scss` (mixins `nhsw-from-tablet`, `-from-desktop`, `-from-large-desktop`), `_focus-ring.scss`, `_hidden-control.scss` |
 | Foundations | `src/foundations/` | Shared recipes: `_button-base`, `_input-base`, `_callouts`, `_layout`, `_typography` |
 | Components | `src/components/<group>/` | Eight style groups (below) |
@@ -55,9 +55,9 @@ Not tracked (ignored): `node_modules/`, `_site/`, `njk-preview/`, `preview/_site
 | `actions` | action-link, back-link, button, button-group, link |
 | `callouts` | notification-banner, warning-callout |
 | `cards` | card |
-| `content` | typography, inset-text, tabs, summary-list, summary-card, tag, details, expander, panel, patient-header, timeout-modal, warning-text, pagination, table, session-row; and docs-site-only: code, code-example, colour-swatch, type-specimen, code-viewer, example-preview, screenshot-placeholder, example-screenshot, search |
+| `content` | typography, inset-text, tabs, summary-list, summary-card, tag, details, expander, panel, patient-header, timeout-modal, warning-text, pagination, table, session-row, step-list, kbd; and docs-site-only: code, code-example, colour-swatch, type-specimen, code-viewer, example-preview, screenshot-placeholder, example-screenshot, search |
 | `forms` | checkboxes, date-input, date-picker, error-message, error-summary, fieldset, file-upload, form-group, hint, input-wrapper, input, label, radios, select, textarea |
-| `layout` | grid |
+| `layout` | grid (includes `nhsw-wide-container`, 1100px, paired with the `--wide` header, navigation, phase banner and footer containers on the docs site) |
 | `navigation` | breadcrumb, skip-link |
 | `site` | bottom-nav, cookie-banner, dashboard, footer, header, phase-banner, side-nav |
 
@@ -67,7 +67,7 @@ A component's partial is **not** always in a folder of the same name. The timeou
 - Partials start with `_` and are pulled in with `@forward "name";` in their group's `_index.scss`.
 - A partial begins with `@use "../../tokens/colours" as c;` (and `typography as t`, `spacing as s`, `utilities/breakpoints as b`), then refers to `c.$nhswales-primary-text-colour`, `t.$nhsw-font-size-body`, and so on.
 - Responsive rules use the mixins: `@include b.nhsw-from-tablet { … }`. Do not write raw media queries.
-- Spacing is written in **px**, never rem or em (rule in `.agent/design-system-rules.md`).
+- Spacing is written in **px**, never rem or em (rule in `.agent/design-system-rules.md`). For `margin`, `padding` and `gap`, use the scale tokens (`$nhsw-space-4` to `$nhsw-space-48`) instead of typing the number; a test fails otherwise.
 - No hex values in components. Use a token. No inline styles anywhere.
 - Focus uses the yellow focus colour. The shared `nhsw-focus-ring` mixin is yellow only, so pair it with a dark indicator where it sits on a light background.
 
@@ -75,11 +75,11 @@ A component's partial is **not** always in a folder of the same name. The timeou
 - `$nhswales-*`: the core, documented palette (text, links, focus, buttons, backgrounds, borders, shadows).
 - `$nhsw-colour-*`: interaction states (hover, active) and component-specific colours, used only inside their own component.
 
-Adding or changing a core colour token also means updating `specs/tests/css/figma-tokens.test.js` and `specs/tests/css/components/colour-swatch.test.js`, and the colour table in `.agent/design-system-rules.md`. Tests check all three.
+Colour and spacing tokens are defined in the JSON files (see the layer table above). Adding or changing a core colour token means editing `colours.tokens.json`, running `npm run build:tokens`, and also updating `specs/tests/css/figma-tokens.test.js` and `specs/tests/css/components/colour-swatch.test.js`, and the colour table in `.agent/design-system-rules.md`. Tests check all three.
 
 ### 3.2 Macros
 
-There are **40 macros**, each in its own folder: `src/components/<name>/macro.njk` plus `<name>.yaml`.
+There are **42 macros**, each in its own folder: `src/components/<name>/macro.njk` plus `<name>.yaml`.
 
 ```
 action-link   back-link   bottom-nav    breadcrumb   button        card
@@ -89,6 +89,7 @@ hint          input       inset-text    label        notification-banner
 pagination    panel       phase-banner  radios       select        session-row
 site-navigation  skip-link  summary-card  summary-list  table      tabs
 tag           textarea    timeout       warning-callout  warning-text
+kbd           step-list
 ```
 
 - **Macro name:** `nhsw` plus the PascalCase name: `nhswButton`, `nhswTimeout`, `nhswWarningCallout`.
@@ -137,17 +138,17 @@ Jekyll, with `source: preview` in `_config.yml`. Tests do **not** need Ruby: `sc
 
 ## 5. `specs/`: the tests
 
-Run with Node 22. About 3,600 unit tests take roughly two minutes on a Windows laptop.
+Run with Node 22. Several thousand unit tests take roughly two minutes on a Windows laptop.
 
 | Folder | Tool | What it tests |
 |---|---|---|
-| `specs/tests/css/` (61 files) | Vitest | Compiled CSS. `components/<name>.test.js` per component, plus cross-cutting files (see below) |
-| `specs/tests/njk/` (15) | Vitest | Macros render and produce the right markup |
-| `specs/tests/markup/` (21) | Vitest | The docs pages' HTML: accessibility rules, example and code-sample pairing, links, page titles |
-| `specs/tests/js/` (4) | Vitest + JSDOM | The behaviour scripts |
-| `specs/tests/scripts/` (4) | Vitest | Packaging, workflows, test report |
+| `specs/tests/css/` (72 files) | Vitest | Compiled CSS. `components/<name>.test.js` per component, plus cross-cutting files (see below) |
+| `specs/tests/njk/` (18) | Vitest | Macros render and produce the right markup |
+| `specs/tests/markup/` (33) | Vitest | The docs pages' HTML: accessibility rules, example and code-sample pairing, links, page titles |
+| `specs/tests/js/` (10) | Vitest + JSDOM | The behaviour scripts |
+| `specs/tests/scripts/` (8) | Vitest | Packaging, workflows, test report |
 | `specs/tests/support/` | helpers | `compile-scss.js` (`compileProbe`, `block`), `contrast.js`, `load-script.js` (`runScript`) |
-| `specs/e2e/` (36 files) | Playwright | The built docs site in a real browser (Chromium only): keyboard, focus, layout, navigation |
+| `specs/e2e/` (54 files) | Playwright | The built docs site in a real browser (Chromium only): keyboard, focus, layout, navigation |
 | `specs/gherkin/` (28 + README) | none (documentation) | Per-component Gherkin: `@automated` scenarios name the test that covers them, `@manual` scenarios feed the checklists in `preview/testing/` |
 
 **How tests are written here:**
@@ -188,6 +189,7 @@ On Windows PowerShell, `npm` can be blocked by the execution policy: use `npm.cm
 | Command | What it does | Roughly |
 |---|---|---|
 | `npm ci` | Installs exactly what the lock file says | 1 to 2 min |
+| `npm run build:tokens` | Regenerates `src/tokens/_colours.scss` and `_spacing.scss` from the JSON token files (`build:css` runs it first) | seconds |
 | `npm run build:css` | Compiles `src/index.scss` to `preview/dist/nhsw.css` and `.min.css`, copies the JS in, and rebuilds the search index | seconds |
 | `npm run build:js` | Minifies the two scripts, copies to `preview/dist/` | seconds |
 | `npm run build:search` | Rebuilds `preview/assets/search-index.js` (also part of `build:css`) | seconds |
@@ -196,12 +198,12 @@ On Windows PowerShell, `npm` can be blocked by the execution policy: use `npm.cm
 | `npm run test:e2e` | Builds the preview site, serves it, runs Playwright (needs Chromium installed: `npx playwright install chromium`) | several min |
 | `npm run render:njk` | Renders every YAML example through its macro to `njk-preview/` | seconds |
 | `npm run build:preview` | Renders the docs site to `preview/_site_test/` | seconds |
+| `npm run report:tests` | All tests with a report in `test-reports/` (what CI runs) | several min |
 | `npm run package:njk` | Builds `dist/nhsw-nunjucks-components.zip` | seconds |
 
-**Generated files that are committed, so a diff will include them after a rebuild:** `preview/dist/*` (7 files), `preview/assets/search-index.js`. `dist/nhsw.css`, `dist/nhsw.min.css` and the zip are rebuilt and committed by the release automation, so don't hand-edit them. The `dist/*.js` source files are the exception: edit those, then run `build:js`.
+**Generated files that are committed, so a diff will include them after a rebuild:** `preview/dist/*` (7 files), `preview/assets/search-index.js`, and `src/tokens/_colours.scss` and `_spacing.scss` after a token change. `dist/nhsw.css`, `dist/nhsw.min.css` and the zip are rebuilt and committed by the release automation, so don't hand-edit them. The `dist/*.js` source files are the exception: edit those, then run `build:js`.
 
 **Never run:**
-- `npm run sync:gptr`: it copies built files into other repositories on a developer's machine.
 - `npm publish`, `npm version`, or the release workflows.
 - `node scripts/generate-component-previews.js`, unless asked: it rewrites PNG files.
 
@@ -209,8 +211,7 @@ On Windows PowerShell, `npm` can be blocked by the execution policy: use `npm.cm
 
 - **Commit messages** use Conventional Commits (`feat(scope): …`, `fix:`, `docs:`, and so on). The `.github/copilot-*` files describe Azure DevOps conventions for a different project (CommunityApplications) and don't apply here. Our agents never commit; humans do.
 - **CI** (`.github/workflows/ci.yml`) runs on every push and pull request: install, build CSS and JS, install Playwright, `npm run report:tests` (all tests, with a report), and an npm package check.
-- **Every push to `main` that passes CI makes a patch release automatically** (version bump, build, package the macros zip, copy built CSS to `dist/`, commit, tag, GitHub release). Merging is therefore a release.
-- **Manual release** (`release.yml`) lets a person choose major, minor or pre-release, and optionally publish to npm.
+- **Releases follow the commit messages.** On a push to `main` that passes CI, `scripts/next-version.js` works out the version from the Conventional Commits since the last tag: `feat` is a minor release, `fix` a patch, `!` or `BREAKING CHANGE:` a major. Other types (`docs`, `refactor`, `test`, `chore`) don't release on their own, so use `docs(site)` for changes that only touch the docs site. A release builds, packages the macros zip, copies built CSS to `dist/`, commits `chore(release):`, tags and publishes. Tags are plain `vX.Y.Z` (`v1.4.0` at the time of writing; `v0.1.x` were the earlier releases).
 - **Docs deploy** (`pages.yml`): builds with Jekyll and deploys to GitHub Pages on every push.
 
 ## 9. The repository's own rules for agents

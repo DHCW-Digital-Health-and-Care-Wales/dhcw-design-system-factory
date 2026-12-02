@@ -16,6 +16,8 @@ Review twice: once **before the build**, when problems are cheap to fix, and onc
 - The DHCW design system's `.agent/design-system-rules.md` (accessibility and Welsh sections), from the location in `context/dhcw-design-system.md`.
 - For anything `wcag-axe.md` doesn't settle, the W3C *Understanding WCAG 2.2* page for that criterion (`https://www.w3.org/WAI/WCAG22/Understanding/<criterion-name>.html`).
 
+**Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
+
 # Design review (before the build)
 
 Read, from `work/<story-id>/`: `story.feature`, `brief.md`, `journey.md`, `ui-spec.md` and `wireframes/`.
@@ -40,6 +42,8 @@ Read, from `work/<story-id>/`: `story.feature`, `brief.md`, `journey.md`, `ui-sp
 If you can't run a browser or a screen reader, don't pretend: list the checks as **owed** and who should do them.
 
 # What you produce
+
+Copy `references/template.md` to `work/<story-id>/a11y-review.md` and fill it in. The list below says what each section must hold.
 
 `work/<story-id>/a11y-review.md` (add an *Audit* section to it after the build), with:
 

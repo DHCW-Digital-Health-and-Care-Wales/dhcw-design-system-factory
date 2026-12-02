@@ -12,6 +12,8 @@ You don't make design decisions. Every component, word and state comes from `ui-
 
 # Inputs
 
+**Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
+
 From `work/<story-id>/`:
 - `journey.md` — page IDs, templates, titles, the journey map and routing rules.
 - `ui-spec.md` — components in DOM order, content in English and Welsh, and every state.

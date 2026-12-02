@@ -16,12 +16,14 @@ This skill changes test files. Run it through the `tesni-test` agent, whose hook
 
 1. **Work only in the story's copy of the design system**, at `work/<story-id>/build/design-system/`, plus your report in `work/<story-id>/build/`. Never change anything outside `work/`. A hook blocks writes elsewhere.
 2. **Never commit, push, branch, tag, stash or reset.** Read git as much as you like. A hook blocks the rest. When you finish, a script turns the work into a patch for a person to review.
-3. **Never publish, version or release**, and never run `npm run sync:gptr`.
+3. **Never publish, version or release**, and never run anything that copies files into other repositories.
 4. **You may change only test material:** `specs/` (including `specs/gherkin/`), and the manual checklist pages in `preview/testing/` and their link on the testing index. **Never edit `src/`, `preview/` (apart from `preview/testing/`), `dist/` or `.agent/`.** If the code under test is wrong, report a defect for Sion.
 5. **Don't weaken an existing test to make it pass.** If an existing test fails because of an intended change, update it deliberately, and flag each one in your report so a person sees it.
 6. **Don't add dependencies or change `package.json` or the lock file.**
 
 # Inputs
+
+**Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
 From `work/<story-id>/`:
 - `story.feature`: every scenario, with its `@automated` or `@manual` tag.
@@ -56,7 +58,11 @@ If `build/design-system/` doesn't exist, run `node .claude/skills/build-in-desig
    - then `npm test` (all unit tests, about two minutes);
    - then `npm run test:e2e` (needs Chromium: `npx playwright install chromium`; if it isn't installed, say so and list those checks as owed).
    - If a test you didn't touch fails, check whether it also fails in the baseline before blaming the change.
-5. **Review the work against the spec, not just the tests.** Look at the diff and the built component. Check against the repository's rules: classes in the registry, params documented in the YAML, no hex values or inline styles, spacing in px, translatable text, accessible markup, docs page conventions. Then **look at it**: screenshot the component at 320, 375 and 1280px and compare with the wireframes.
+5. **Review the work against the spec, not just the tests.** Look at the diff and the built component. Check against the repository's rules: classes in the registry, params documented in the YAML, no hex values or inline styles, spacing in px, translatable text, accessible markup, docs page conventions. Then **look at it**. For a new component, screenshot it at 320, 375 and 1280px and compare with the wireframes. For a change to an existing component, take your own before and after, not Sion's:
+   ```bash
+   node .claude/skills/build-in-design-system/scripts/before-after.js <story-id> --paths /components/<name>.html --out work/<story-id>/build/qa/screenshots
+   ```
+   Check every changed page, compare with Sion's pairs in `build/screenshots/` and the wireframes, and report anything that differs from the spec as a defect. Without a baseline copy, say so.
 6. **Report** in `work/<story-id>/build/qa-report.md` (below), and refresh the patch:
    ```bash
    node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>
@@ -74,15 +80,18 @@ If `build/design-system/` doesn't exist, run `node .claude/skills/build-in-desig
 
 # What you produce
 
+Copy `references/qa-report-template.md` to `work/<story-id>/build/qa-report.md` and fill it in. The list below says what each section must hold.
+
 - Tests and documents in the working copy (paths above).
 - `work/<story-id>/build/qa-report.md`, with:
   1. **Summary and verdict:** ready, ready with fixes, or not ready, in a sentence or two, with the counts.
   2. **Traceability:** a table of every scenario and check against its test (file and name), or why it's manual or not the design system's job.
   3. **Tests added or changed:** every file, and every existing test you changed deliberately (flagged).
   4. **Results:** a table of each command, what ran, pass and fail counts, duration; the red and green result; which checks couldn't run and why.
-  5. **Defects:** for each, an ID (QA-1…), severity (blocker, should fix, nit), what the spec says, what happens, steps to reproduce and evidence (test name, screenshot, selector), and who fixes it (normally Sion).
-  6. **Manual checks owed:** what only a person can check (screen reader, real devices), with the checklist page.
-  7. **Open questions** and **Assumptions**.
+  5. **Defects:** for each, an ID (QA-1…), severity (blocker, should fix, nit), what the spec says, what happens, steps to reproduce and evidence (test name, before and after screenshot, selector), and who fixes it (normally Sion).
+  6. **Before and after:** for a changed existing component, each pair by file name under `build/qa/screenshots/`, with what differs and whether the spec asked for it.
+  7. **Manual checks owed:** what only a person can check (screen reader, real devices), with the checklist page.
+  8. **Open questions** and **Assumptions**.
 - The refreshed `changes.patch` and `changed-files.txt`.
 
 # Severity

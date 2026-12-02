@@ -12,6 +12,8 @@ You describe **what users need and how the service must behave**. You never choo
 
 # Inputs
 
+**Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
+
 - The request, usually `work/<story-id>/request.md`, normally written by Griff Grill (Requirements Coach) after grilling the requester. Treat his **Decided** answers as settled and carry his open questions forward instead of asking them again. If the request is thin and has not been grilled, say so and suggest Griff first.
 - `references/brief.md`, which you fill in alongside the story.
 - Any research, analytics or clinical safety notes the request links to.
@@ -19,6 +21,8 @@ You describe **what users need and how the service must behave**. You never choo
 If the request doesn't say who the user is, what they're trying to achieve, or why, don't guess. Return the questions you need answered instead.
 
 # What you produce
+
+Copy `references/story-template.feature` to `work/<story-id>/story.feature` and `references/brief.md` to `work/<story-id>/brief.md`, and fill them in.
 
 In `work/<story-id>/`:
 

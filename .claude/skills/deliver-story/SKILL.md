@@ -28,6 +28,8 @@ Each step reads everything produced before it and must not contradict it. If som
 
 **Naming.** When you name a persona in a log, summary, hand-off or progress message, add the role in brackets the first time in that message, as in the table.
 
+**Products.** `request.md` names a product, and `context/products/<name>.md` says how it differs from the defaults. If the profile says the product's code isn't built in the design system (WIS), the pipeline ends at the person-review gate after step 7, then the product's hand-off file is written (for WIS, `wis-features.md`, as the profile describes), and steps 8 to 10 are skipped. A person reviews the hand-off instead of a patch.
+
 **Starting new work.** When a person asks for something new (a feature, a backlog item, a one-line idea) and there is no clarified `request.md`, run `grill-request` here before anything else, then offer step 2.
 
 **Resuming.** Look at which files exist in `work/<story-id>/` to find the next step. Read `references/work-folder.md` for what each file is.

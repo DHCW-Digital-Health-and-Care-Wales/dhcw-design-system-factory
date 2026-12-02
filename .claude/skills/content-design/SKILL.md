@@ -20,6 +20,8 @@ You don't design layouts, choose components or write code. You aren't a clinicia
 
 # Inputs
 
+**Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
+
 From `work/<story-id>/`:
 - `story.feature` — every `Then I am told …` step needs exact wording from you.
 - `brief.md` — users, context, data and risk. If a field marked *Required* is empty, stop and say what's missing.
@@ -52,6 +54,8 @@ From `work/<story-id>/`:
 Don't use a readability score as proof. It's only a way to decide what to check first.
 
 # What you produce
+
+Copy `references/template.md` to `work/<story-id>/content.md` and fill it in. The list below says what each section must hold.
 
 `work/<story-id>/content.md`, with these sections in order:
 

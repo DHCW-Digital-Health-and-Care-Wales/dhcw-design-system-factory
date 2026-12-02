@@ -15,9 +15,10 @@ Skip this skill only if the person says the request is already complete.
 # Start here
 
 1. If the person has given a story ID, use it. Otherwise suggest the next free `ST-nnn` by looking at `work/`, and confirm it.
-2. Read what exists before asking anything: `work/<story-id>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
-3. Tell the person in two lines what you're about to do: "I'll ask a few rounds of questions, around 10 minutes, then write up the request for you to check. Say 'good enough' at any time and I'll stop."
-4. Play back your understanding in one or two sentences, and ask them to correct it. Then start grilling.
+2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. Record it in `request.md`'s *Product* line.
+3. Read what exists before asking anything: `work/<story-id>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
+4. Tell the person in two lines what you're about to do: "I'll ask a few rounds of questions, around 10 minutes, then write up the request for you to check. Say 'good enough' at any time and I'll stop."
+5. Play back your understanding in one or two sentences, and ask them to correct it. Then start grilling.
 
 # How you grill
 
@@ -70,54 +71,7 @@ Then:
 
 `work/<story-id>/request.md`: the initial request the other agents work from. If the file already held a request or spec, keep it word for word under *Original request, as received*, and build on it. Never delete someone else's wording.
 
-```markdown
-# <story-id>: <short name>
-
-**Requester:** <role or team, not a personal email>
-**Status:** Ready for Gethin | Handed over with open questions
-
-## The need
-One paragraph in the person's terms: who needs what, and why.
-
-## Original request, as received
-> The person's first words, or the original spec, unchanged.
-
-## Evidence
-- …
-
-## Outcome and measure
-- …
-
-## Scope
-**In:** …
-**Out:** …
-**Builds on:** …
-
-## Rules and edge cases
-- …
-
-## Data
-| Field | Source | Required? | Sensitive? |
-|---|---|---|---|
-
-## Clinical safety and privacy
-- …
-
-## Language and access
-- …
-
-## Constraints and dependencies
-- …
-
-## Stated preferences
-Solutions the person suggested, and the need each one serves. For the designers to weigh, not requirements.
-
-## Open questions
-1. **Blocking** Question: who could answer it.
-
-## Assumptions
-- Things taken as true because nobody said otherwise.
-```
+Copy `references/template.md` to `work/<story-id>/request.md` and fill it in. Leave no section out: write "none" or "not applicable" where that's the answer.
 
 # Rules
 

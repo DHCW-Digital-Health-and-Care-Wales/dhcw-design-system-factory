@@ -10,6 +10,8 @@ Persona for hand-offs: Nia Navigation (Journey Designer). Decide **how many page
 
 # Inputs
 
+**Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
+
 From `work/<story-id>/`:
 - `story.feature` — every scenario must have a path through your journey.
 - `brief.md` — audience, context, where the journey starts and ends, and what it sits alongside.
@@ -17,6 +19,8 @@ From `work/<story-id>/`:
 Plus the DHCW design system rules (see `AGENTS.md`). For navigation decisions, read the guidance pages for **page templates, header, site navigation, breadcrumbs, back link, pagination, skip link and footer** before deciding.
 
 # What you produce
+
+Copy `references/template.md` to `work/<story-id>/journey.md` and fill it in. The list below says what each section must hold.
 
 `work/<story-id>/journey.md`, with these sections in order:
 

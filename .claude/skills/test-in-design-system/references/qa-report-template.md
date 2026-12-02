@@ -1,0 +1,33 @@
+# QA report: <story-id>
+
+## Summary and verdict
+Ready | ready with fixes | not ready. Counts.
+
+## Traceability
+| Scenario or check (exact name) | Test (file and name), or why manual or not the design system's job |
+|---|---|
+
+## Tests added or changed
+| File | Added or changed | Existing test changed deliberately? (flag) |
+|---|---|---|
+
+## Results
+| Command | What ran | Passed | Failed | Duration |
+|---|---|---|---|---|
+
+Red and green: <result, or "no baseline">. Could not run: <what and why>.
+
+## Defects
+| ID | Severity | Spec says | What happens | Steps and evidence | Who fixes |
+|---|---|---|---|---|---|
+| QA-1 | | | | | Sion |
+
+## Before and after
+For a changed existing component: each pair by file name, what differs, and whether the spec asked for it.
+
+## Manual checks owed
+| Check | Who | Checklist page |
+|---|---|---|
+
+## Open questions
+## Assumptions
