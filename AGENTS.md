@@ -6,7 +6,9 @@ This repository designs digital services for Digital Health and Care Wales (DHCW
 - For anything new, run `grill-request` first, in the main conversation.
 - `sion-sass`, `tesni-test` and `ceri-contrast` are agents, because they change code or must stay independent. Sion and Tesni work only in a fresh copy of the design system under `work/<story-id>/build/`, never commit or push, and are bound by the hooks in `.claude/hooks/`. Run `node .claude/hooks/test-hooks.js` to check the hooks still work.
 - Product-specific conventions (UI stack, tags, work item IDs, test style) live in `context/products/<name>.md` (WIS, PRISM). The request and brief name the product, and each skill reads that profile before it starts. Copy `context/products/_template.md` for a new product.
-- Skills have persona names (Griff Grill, Gethin Gherkin, Nia Navigation, Carys Copy, Huw Eye, Wendy Wireframe, Ceri Contrast, Sion Sass, Tesni Test). The roles are in `deliver-story`.
+- Skills have persona names (Griff Grill, Gethin Gherkin, Nia Navigation, Carys Copy, Huw Eye, Wendy Wireframe, Ceri Contrast, Ffion Feature, Sion Sass, Tesni Test). The roles are in `deliver-story`.
+- A whole screen, or anything bigger than one story, is a **feature** (`work/FT-nnn/`): designed once as a whole, then split into stories in `work/FT-nnn/stories/ST-nnn/` by `split-feature`. `deliver-story` has the steps.
+- After the design review step, `share-prototype` collates the design into one offline HTML file in `work/<id>/share/` that people can email. Rebuild it whenever the design changes.
 
 ## Rules every skill and agent follows
 

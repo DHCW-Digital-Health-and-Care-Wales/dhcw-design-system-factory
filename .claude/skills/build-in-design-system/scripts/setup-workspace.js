@@ -4,6 +4,7 @@
  * Usage:
  *   node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]
  *
+ *   <story-id> is a story folder under work/: ST-123, or FT-001/stories/ST-123 for a story split from a feature.
  * Creates work/<story-id>/build/design-system (a shallow clone of the public repository),
  * installs its dependencies, and rebuilds its generated files once so you can see which of
  * them were already out of date on the branch. Nothing here is ever committed or pushed.
@@ -30,12 +31,12 @@ const ref = refIndex >= 0 ? args[refIndex + 1] : null;
 const storyId = args.find((a, i) => !a.startsWith("--") && !(refIndex >= 0 && i === refIndex + 1));
 const flag = (name) => args.includes(name);
 
-if (!storyId || !/^[A-Za-z0-9._-]+$/.test(storyId)) {
+if (!storyId || !/^[A-Za-z0-9._-]+(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId)) {
   console.error("Usage: node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]");
   process.exit(2);
 }
 
-const buildDir = path.join(FACTORY_ROOT, "work", storyId, "build");
+const buildDir = path.join(FACTORY_ROOT, "work", ...storyId.split("/"), "build");
 const workCopy = path.join(buildDir, "design-system");
 const baselineCopy = path.join(buildDir, "baseline");
 

@@ -81,6 +81,23 @@ const testerCases = [
   [w("ST-1", "story.feature"), 2],
   [path.join(root, "AGENTS.md"), 2],
 ];
+/* A story split from a feature: work/FT-1/stories/ST-2/... gets the same rules as work/ST-1/... */
+const nds = (...p) => w("FT-1", "stories", "ST-2", "build", "design-system", ...p);
+testerCases.push(
+  [nds("specs", "tests", "css", "x.test.js"), 0],
+  [w("FT-1", "stories", "ST-2", "build", "qa-report.md"), 0],
+  [nds("src", "components", "x", "macro.njk"), 2],
+  [w("FT-1", "stories", "ST-2", "story.feature"), 2],
+  [w("FT-1", "ui-spec.md"), 2],
+);
+developerCases.push(
+  [nds("src", "components", "x", "macro.njk"), 0],
+  [w("FT-1", "stories", "ST-2", "build", "dev-notes.md"), 0],
+  [nds("specs", "tests", "css", "x.test.js"), 2],
+  [nds("preview", "testing", "x.html"), 2],
+  [w("FT-1", "stories", "ST-2", "build", "qa-report.md"), 2],
+);
+for (const [p, want] of developerCases.slice(-5)) expect("developer write " + p.replace(root, "<factory>"), run(writeHook, { tool_name: "Edit", cwd: root, tool_input: { file_path: p } }, ["--developer"]), want);
 for (const [p, want] of testerCases) expect("tester write " + p.replace(root, "<factory>"), run(writeHook, { tool_name: "Write", cwd: root, tool_input: { file_path: p } }, ["--tester"]), want);
 
 console.log(bad ? `\n${bad} FAILED` : "\nAll hook checks passed");

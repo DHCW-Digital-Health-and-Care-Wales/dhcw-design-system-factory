@@ -2,6 +2,7 @@
 
 **Requester:** <role or team, not a personal email>
 **Product:** <a file name in context/products/, or none>
+**Level:** story | feature (a whole screen, designed once and then split into stories)
 **Work item:** <tracker ID if one exists, never a guess>
 **Status:** Ready for Gethin | Handed over with open questions
 

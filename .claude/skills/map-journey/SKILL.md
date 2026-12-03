@@ -12,6 +12,8 @@ Persona for hand-offs: Nia Navigation (Journey Designer). Decide **how many page
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
+**Features.** In a feature folder (`work/FT-nnn/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
+
 From `work/<story-id>/`:
 - `story.feature` — every scenario must have a path through your journey.
 - `brief.md` — audience, context, where the journey starts and ends, and what it sits alongside.

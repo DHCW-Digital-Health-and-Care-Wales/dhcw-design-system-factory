@@ -25,6 +25,8 @@ This skill changes test files. Run it through the `tesni-test` agent, whose hook
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
+**Stories split from a feature.** For `work/FT-nnn/stories/ST-nnn/`, the story's own files are `story.feature` and `story.md` in that folder; the design (`brief.md`, `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`) is in the feature folder two levels up, and covers the whole screen. Build or test only what this story's scenarios and `story.md` list. Use `FT-nnn/stories/ST-nnn` as the story ID in the scripts, and the story folder wherever this skill says `work/<story-id>/`.
+
 From `work/<story-id>/`:
 - `story.feature`: every scenario, with its `@automated` or `@manual` tag.
 - `journey.md` and `ui-spec.md`: their "design checks" and "journey checks" Gherkin.

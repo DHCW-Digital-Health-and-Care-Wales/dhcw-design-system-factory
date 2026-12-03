@@ -1,6 +1,6 @@
 ---
 name: deliver-story
-description: Run the DHCW design pipeline for a story, from grilled request through story, journey, content, UI spec, wireframes, accessibility review, build, tests and patch, stopping at each person-review gate. Use when asked to deliver, run or continue a story end to end, or to say what step is next for work/<story-id>/.
+description: Run the DHCW design pipeline for a story or a feature (a whole screen), from grilled request through story, journey, content, UI spec, wireframes, accessibility review, shareable prototype, split into stories, build, tests and patch, stopping at each person-review gate. Use when asked to deliver, run or continue a story or feature end to end, or to say what step is next for work/<id>/.
 argument-hint: <story-id>
 ---
 
@@ -20,7 +20,8 @@ Each step reads everything produced before it and must not contradict it. If som
 | 4 | `content-design` | Carys Copy (Content Designer) | `content.md` | |
 | 5 | `design-pages` | Huw Eye (UI Designer) | `ui-spec.md` | |
 | 6 | `wireframes` | Wendy Wireframe (Wireframer) | `wireframes/` | |
-| 7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | **Person reviews the design** |
+| 7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | |
+| 7b | `share-prototype` | Wendy Wireframe (Wireframer) | `share/<id>-wireframes.html`, plus `share/<id>-prototype.html` for a design system component | **Person reviews the design**, and can send the file to others |
 | 8 | `build-in-design-system` | Sion Sass (Component Developer) | `build/design-system/`, `build/dev-notes.md` | |
 | 9 | `test-in-design-system` | Tesni Test (Quality Assurer) | tests, `build/qa-report.md` | Defects go back to step 8; repeat until ready |
 | 10 | `accessibility-review` (audit), `design-pages` (review), `content-design` (review) | Ceri, Huw, Carys | audit section, review notes | |
@@ -28,10 +29,36 @@ Each step reads everything produced before it and must not contradict it. If som
 
 **Naming.** When you name a persona in a log, summary, hand-off or progress message, add the role in brackets the first time in that message, as in the table.
 
-**Products.** `request.md` names a product, and `context/products/<name>.md` says how it differs from the defaults. If the profile says the product's code isn't built in the design system (WIS), the pipeline ends at the person-review gate after step 7, then the product's hand-off file is written (for WIS, `wis-features.md`, as the profile describes), and steps 8 to 10 are skipped. A person reviews the hand-off instead of a patch.
+**Products.** `request.md` names a product, and `context/products/<name>.md` says how it differs from the defaults. If the profile says the product's code isn't built in the design system (WIS), the pipeline ends at the person-review gate after step 7b, then the product's hand-off file is written (for WIS, `wis-features.md`, as the profile describes), and steps 8 to 10 are skipped. A person reviews the hand-off instead of a patch.
 
 **Starting new work.** When a person asks for something new (a feature, a backlog item, a one-line idea) and there is no clarified `request.md`, run `grill-request` here before anything else, then offer step 2.
 
+**A whole screen, or several stories' worth of change.** Run it as a **feature** (below), not as one big story. `grill-request` suggests this when a request covers a whole screen, more than one user goal, or roughly more than 10 scenarios.
+
+**Rebuilding the shared file.** Whenever a design file changes after step 7b (a person's change at the review, a fix from Ceri), rebuild the wireframes and run `share-prototype` again, so the file people pass round matches the design.
+
 **Resuming.** Look at which files exist in `work/<story-id>/` to find the next step. Read `references/work-folder.md` for what each file is.
+
+## Features: a whole screen
+
+A feature lives in `work/FT-nnn/`. It's designed **once, as a whole screen**, then split into stories that each deliver part of that design. Each story lives in `work/FT-nnn/stories/ST-nnn/`.
+
+| # | Skill | Persona (role) | Produces, in `work/FT-nnn/` | Then |
+|---|---|---|---|---|
+| F1 | `grill-request` | Griff Grill (Requirements Coach) | `request.md` (*Level: feature*) | |
+| F2 | `write-story` (feature) | Gethin Gherkin (Story Writer) | `feature.feature`, `brief.md` | **Person reviews and answers open questions** |
+| F3 | `map-journey` | Nia Navigation (Journey Designer) | `journey.md` | |
+| F4 | `content-design` | Carys Copy (Content Designer) | `content.md` | |
+| F5 | `design-pages` | Huw Eye (UI Designer) | `ui-spec.md` | |
+| F6 | `wireframes` | Wendy Wireframe (Wireframer) | `wireframes/` | |
+| F7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | |
+| F8 | `share-prototype` | Wendy Wireframe (Wireframer) | `share/FT-nnn-wireframes.html` | **Person reviews the whole screen's design** |
+| F9 | `split-feature` | Ffion Feature (Feature Splitter) | `feature.md`; per story `stories/ST-nnn/story.feature`, `story.md`, and `wis-features.md` for WIS | **Person reviews the split** |
+
+After F9, each story goes on separately, in slice order from `feature.md`:
+- **WIS** (and any product whose profile says it isn't built in the design system): the stories are the hand-off. A person creates the Azure DevOps Feature from `feature.md` and a User Story under it from each `story.md`, and gives `wis-features.md` to the test automation team. No build steps.
+- **Built in the design system:** each story runs steps 8 to 11 with its own folder as the story ID, for example `setup-workspace.js FT-001/stories/ST-020`. Sion and Tesni read the story's `story.feature` and `story.md`, and the design files in the feature folder.
+
+If the review of the split changes the design, go back to the step that owns it (F3 to F7), then F8 and F9 again. `split-feature` never changes the design itself.
 
 **Handing over.** At each stop, say what was produced, list the blocking open questions, and name the next step.

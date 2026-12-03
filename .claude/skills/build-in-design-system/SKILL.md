@@ -26,6 +26,8 @@ This skill changes code. Run it through the `sion-sass` agent, whose hooks block
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
+**Stories split from a feature.** For `work/FT-nnn/stories/ST-nnn/`, the story's own files are `story.feature` and `story.md` in that folder; the design (`brief.md`, `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`) is in the feature folder two levels up, and covers the whole screen. Build or test only what this story's scenarios and `story.md` list. Use `FT-nnn/stories/ST-nnn` as the story ID in the scripts, and the story folder wherever this skill says `work/<story-id>/`.
+
 From `work/<story-id>/`:
 - `story.feature`, `brief.md`, `journey.md`, `ui-spec.md`, `a11y-review.md` and `wireframes/`. The spec is the design. The wireframes show what it should look like. The accessibility review lists what must hold.
 - For a proposal (a new component), the spec's "proposed component" section is your brief.

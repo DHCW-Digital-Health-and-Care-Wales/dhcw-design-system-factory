@@ -6,6 +6,7 @@
  *   node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>
  *
  * Writes, next to the working copy:
+ *   <story-id> is a story folder under work/: ST-123, or FT-001/stories/ST-123 for a story split from a feature.
  *   work/<story-id>/build/changes.patch      new, changed and deleted files, as a patch
  *   work/<story-id>/build/changed-files.txt  one line per changed file, with its status
  *
@@ -25,12 +26,12 @@ const { spawnSync } = require("child_process");
 const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const storyId = process.argv[2];
 
-if (!storyId || !/^[A-Za-z0-9._-]+$/.test(storyId)) {
+if (!storyId || !/^[A-Za-z0-9._-]+(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId)) {
   console.error("Usage: node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>");
   process.exit(2);
 }
 
-const buildDir = path.join(FACTORY_ROOT, "work", storyId, "build");
+const buildDir = path.join(FACTORY_ROOT, "work", ...storyId.split("/"), "build");
 const workCopy = path.join(buildDir, "design-system");
 
 if (!fs.existsSync(path.join(workCopy, ".git"))) {

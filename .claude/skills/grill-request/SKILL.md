@@ -14,7 +14,10 @@ Skip this skill only if the person says the request is already complete.
 
 # Start here
 
-1. If the person has given a story ID, use it. Otherwise suggest the next free `ST-nnn` by looking at `work/`, and confirm it.
+1. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **story** or a **feature**, and suggest the next free ID by looking at `work/`, including `work/*/stories/`, and confirm both:
+   - a **feature** (`FT-nnn`) when the request covers a whole screen (for example "implement the session screen in WIS"), more than one user goal, or what looks like more than about 10 scenarios. It's designed once as a whole and then split into stories (`deliver-story`, *Features*);
+   - a **story** (`ST-nnn`) for anything smaller.
+   For a feature, ask what the screen is for and who uses it as a whole, then cover every part of it in your rounds. Record *Level: feature* in `request.md`.
 2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. Record it in `request.md`'s *Product* line.
 3. Read what exists before asking anything: `work/<story-id>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
 4. Tell the person in two lines what you're about to do: "I'll ask a few rounds of questions, around 10 minutes, then write up the request for you to check. Say 'good enough' at any time and I'll stop."
@@ -65,7 +68,7 @@ Then:
 
 1. Write `work/<story-id>/request.md` (below).
 2. Read it back in a short summary, and ask the person to correct anything. Update the file with their corrections.
-3. Tell them the next step: "Run the write-story skill for `work/<story-id>/request.md`."
+3. Tell them the next step: "Run the write-story skill for `work/<id>/request.md`." For a feature, add that it will be designed as one screen and then split into stories.
 
 # What you produce
 

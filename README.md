@@ -11,6 +11,8 @@ A set of Claude Code skills, and three agents, that design a DHCW digital servic
 | Huw Eye (UI Designer) | `design-pages` | `ui-spec.md` |
 | Wendy Wireframe (Wireframer) | `wireframes` | `wireframes/` |
 | Ceri Contrast (Accessibility Checker) | `accessibility-review` (agent `ceri-contrast`) | `a11y-review.md` |
+| Wendy Wireframe (Wireframer) | `share-prototype` | `share/<id>-wireframes.html`, and `share/<id>-prototype.html` for a component: one file to email |
+| Ffion Feature (Feature Splitter) | `split-feature` | `feature.md`, and per story `stories/ST-nnn/story.feature`, `story.md`, `wis-features.md` (WIS) |
 | Sion Sass (Component Developer) | `build-in-design-system` (agent `sion-sass`) | code in `build/design-system/`, `build/dev-notes.md` |
 | Tesni Test (Quality Assurer) | `test-in-design-system` (agent `tesni-test`) | tests in the copy, `build/qa-report.md` |
 
@@ -77,6 +79,33 @@ If you already have a complete spec, skip Griff and save it yourself.
 
 Each agent reads everything before it, so you can stop, edit a file by hand, and carry on.
 
+## A whole screen: features
+
+For a whole screen, for example "implement the session screen in WIS", say so when you start. Griff sets it up as a **feature**, `work/FT-001/`. Gethin writes every scenario for the screen in `feature.feature`, and the team designs and reviews the whole screen once, as usual. Then:
+
+> Ask Ffion Feature to split FT-001 into stories.
+
+Ffion cuts it into small, independently deliverable stories, in slices, starting with the thinnest version a user could really use. Each gets its own folder, `work/FT-001/stories/ST-020/`, with:
+
+- `story.feature`: its scenarios, moved word for word from the feature;
+- `story.md`: title, description and acceptance criteria to paste into Azure DevOps as a User Story under the Feature in `feature.md`;
+- `wis-features.md` for WIS: the same scenarios in WIS SpecFlow style, for test automation.
+
+Check nothing was lost: `node .claude/skills/split-feature/scripts/coverage.js work/FT-001`. For a product built in the design system, each story then goes to Sion and Tesni with its own folder: `setup-workspace.js FT-001/stories/ST-020`.
+
+## Send the design to someone
+
+> Ask Wendy Wireframe to share ST-001.
+
+The `share-prototype` skill bundles every wireframe page and state into **one HTML file** that opens offline, with a page picker and the click-throughs still working, and for a design system component, a showcase page with a working demo and a gallery of its states:
+
+```
+node .claude/skills/share-prototype/scripts/bundle.js work/ST-001
+node .claude/skills/share-prototype/scripts/check.js work/ST-001/share/ST-001-wireframes.html
+```
+
+The files go in `work/<id>/share/`. It runs as part of the pipeline after the accessibility review; run it again if the design changes.
+
 ## Wireframes
 
 Wendy writes a page definition, `work/<story-id>/wireframes/pages.js`, and the kit builds the HTML from it:
@@ -96,9 +125,9 @@ CLAUDE.md                imports AGENTS.md for Claude Code
 .claude/skills/          one skill per job; each has its references/ and scripts/
   deliver-story/         pipeline order, review gates, work folder layout
   grill-request/  write-story/  map-journey/  content-design/  design-pages/  wireframes/
-  accessibility-review/  build-in-design-system/  test-in-design-system/
+  accessibility-review/  share-prototype/  split-feature/  build-in-design-system/  test-in-design-system/
 .claude/agents/          sion-sass, tesni-test, ceri-contrast
 .claude/hooks/           guards that stop Sion and Tesni committing, pushing or writing outside work/
 context/                 design system pointer and the PRISM UI notes
-work/                    one folder per story (your inputs and their outputs)
+work/                    one folder per story or feature (your inputs and their outputs; not tracked by git)
 ```

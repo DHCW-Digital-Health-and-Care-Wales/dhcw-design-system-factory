@@ -82,6 +82,17 @@ Feature: Record a vaccination given in a school session
       Then her record shows one HPV vaccination today
 ```
 
+# Features: a whole screen
+
+When `request.md` says *Level: feature* (the folder is `work/FT-nnn/`), write **`feature.feature`** instead of `story.feature`, and `brief.md` as usual. Everything above still applies, plus:
+
+- The feature description is the screen-level need: one named user, the goal of the whole screen, and why.
+- Cover the whole screen: every rule, every unhappy path, failures, access, Welsh, accessibility and clinical safety, for every part of it. Group scenarios by `Rule:`, one rule per business rule or part of the screen. Ffion Feature (Feature Splitter) later splits along these rules, so a rule that mixes two concerns makes a messy split.
+- **Every scenario must stand on its own**: its own `Given` for the context it needs, nothing it depends on from another scenario. Keep `Background` to what really every scenario shares. Scenarios move into different stories later, word for word.
+- Scenario names must be unique across the whole file, because they're how the split is checked.
+- Tag the feature `@FT-nnn`, not `@ST-nnn`. Stories get their own tags when they're split.
+- Don't split it into stories yourself, and don't number or order the rules as a delivery plan. That happens after the design review.
+
 # Rules for good stories
 
 **The story**
