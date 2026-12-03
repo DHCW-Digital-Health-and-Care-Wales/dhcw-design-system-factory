@@ -1,6 +1,6 @@
 ---
 name: split-feature
-description: Split a designed feature (a whole screen or several related changes, work/FT-nnn/) into small, independently deliverable user stories, each with its own Gherkin, an Azure DevOps-ready story.md and, for WIS, a SpecFlow hand-off. Use after the feature's design review, or when asked to split a feature, epic or screen into stories (Ffion Feature).
+description: Split a designed feature (a whole screen or several related changes, work/<area>/<name>/) into small, independently deliverable user stories, each with its own Gherkin, an Azure DevOps-ready story.md and, for WIS, a SpecFlow hand-off. Use after the feature's design review, or when asked to split a feature, epic or screen into stories (Ffion Feature).
 argument-hint: <feature-id>
 ---
 
@@ -14,11 +14,11 @@ You don't write new behaviour, choose components or change wording. You decide *
 
 **Product.** Read `context/products/<name>.md` for the product `request.md` names. For WIS, read its *Features and split stories* and *Test conventions* sections before you start.
 
-From `work/FT-nnn/`:
+From `work/<area>/<name>/`:
 - `request.md` and `brief.md`: who, why, scope, risk.
 - `feature.feature`: every scenario for the whole screen, grouped by `Rule:`. **This is what you distribute.**
 - `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`: the reviewed design. Each story points at the parts of it that it delivers.
-- `share/FT-nnn-wireframes.html`, if it exists: what reviewers saw.
+- `share/<name>-wireframes.html`, if it exists: what reviewers saw.
 
 **Don't start** if the design review hasn't happened, or if any file ends with a **Blocking** open question. Say what's blocking and stop.
 
@@ -52,13 +52,13 @@ From `work/FT-nnn/`:
 
 # What you produce
 
-**IDs.** Story IDs are `ST-nnn`, the next free numbers across the whole `work/` folder, including `work/*/stories/`. Never guess an Azure DevOps work item ID. Leave it blank until a person adds it.
+**IDs and folders.** Story IDs are `ST-nnn`, the next free numbers across the whole `work/` folder (from the first lines of every `request.md` and `story.md` under it). Each story's folder is a short kebab-case name for what the slice delivers, not its ID: `stories/look-up-users/`, `stories/assign-roles/` (see *Naming the folder* in `../deliver-story/references/work-folder.md`). Put the ID in `story.md`'s title and the `@ST-nnn` tag. Never guess an Azure DevOps work item ID. Leave it blank until a person adds it.
 
-In `work/FT-nnn/`:
+In `work/<area>/<name>/`:
 
 1. **`feature.md`**, from `references/feature-template.md`: the feature as an Azure DevOps Feature (title, description, value, scope), the story map, and the coverage tables that prove nothing was dropped.
 
-In `work/FT-nnn/stories/ST-nnn/`, one folder per story:
+In `work/<area>/<name>/stories/<story-name>/`, one folder per story:
 
 2. **`story.feature`**, from `../write-story/references/story-template.feature`: the story's user-story sentence and the scenarios moved into it.
 3. **`story.md`**, from `references/story-template.md`: the story ready to paste into Azure DevOps (title, description, acceptance criteria, design links, notes for developers and testers).
@@ -67,7 +67,7 @@ In `work/FT-nnn/stories/ST-nnn/`, one folder per story:
 Then check coverage:
 
 ```bash
-node .claude/skills/split-feature/scripts/coverage.js work/FT-nnn
+node .claude/skills/split-feature/scripts/coverage.js work/<area>/<name>
 ```
 
 It fails if a scenario from `feature.feature` is in no story, in more than one, or renamed, or if a story has a scenario the feature doesn't. Fix the split, not the script's output.
@@ -78,7 +78,7 @@ Stop here for a person to review the split before anything is built or added to 
 - the stories in slice order, one line each: ID, title, scenario count, depends on;
 - the coverage result;
 - for WIS: that each story's `story.md` is ready to paste as a User Story under the Feature, and `wis-features.md` is for the test automation team;
-- for products built in the design system: each story then runs the build steps with its own folder (`build-in-design-system` for `FT-nnn/stories/ST-nnn`);
+- for products built in the design system: each story then runs the build steps with its own folder (`build-in-design-system` for `<area>/<name>/stories/<story-name>`);
 - *Open questions* (mark blocking ones **Blocking**) and *Assumptions*.
 
 # Things you never do

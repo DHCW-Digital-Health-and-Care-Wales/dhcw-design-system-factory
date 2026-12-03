@@ -2,7 +2,7 @@
  * Checks a shared prototype file works on its own, offline, before anyone sends it.
  *
  * Usage (from the factory root):
- *   node .claude/skills/share-prototype/scripts/check.js work/<story-id>/share/<file>.html [--ds <folder>] [--shots <folder>]
+ *   node .claude/skills/share-prototype/scripts/check.js work/<area>/<name>/share/<file>.html [--ds <folder>] [--shots <folder>]
  *
  * Every request that isn't the file itself is blocked, so anything that still needs the internet
  * shows up. At 375px and 1280px it checks: no requests left the file, no script errors, the design

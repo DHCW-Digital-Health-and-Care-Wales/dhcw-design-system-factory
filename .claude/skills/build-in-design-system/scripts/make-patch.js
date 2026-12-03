@@ -6,9 +6,10 @@
  *   node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>
  *
  * Writes, next to the working copy:
- *   <story-id> is a story folder under work/: ST-123, or FT-001/stories/ST-123 for a story split from a feature.
- *   work/<story-id>/build/changes.patch      new, changed and deleted files, as a patch
- *   work/<story-id>/build/changed-files.txt  one line per changed file, with its status
+ *   <story-id> is a work folder under work/, <area>/<name>: design-system/auto-complete, or
+ *   wis/user-management/stories/look-up-users for a story split from a feature.
+ *   work/<area>/<name>/build/changes.patch      new, changed and deleted files, as a patch
+ *   work/<area>/<name>/build/changed-files.txt  one line per changed file, with its status
  *
  * Only real content changes are listed: files that differ only in line endings are ignored.
  * Files that BASELINE.txt says were already out of date on the branch are labelled, so a
@@ -26,7 +27,7 @@ const { spawnSync } = require("child_process");
 const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const storyId = process.argv[2];
 
-if (!storyId || !/^[A-Za-z0-9._-]+(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId)) {
+if (!storyId || (!/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId) || storyId.split("/").some((s) => /^\.+$/.test(s)))) {
   console.error("Usage: node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>");
   process.exit(2);
 }

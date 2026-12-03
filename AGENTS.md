@@ -2,13 +2,14 @@
 
 This repository designs digital services for Digital Health and Care Wales (DHCW) using the DHCW design system, and builds and tests changes to that design system. The work is split into skills in `.claude/skills/`, run in a fixed order so each piece is designed, checked and tested before anyone depends on it.
 
-- `deliver-story` holds the pipeline order, the person-review gates and the `work/<story-id>/` layout. Use it to run or resume a story.
+- `deliver-story` holds the pipeline order, the person-review gates and the `work/<area>/<name>/` layout. Use it to run or resume a story.
 - For anything new, run `grill-request` first, in the main conversation.
-- `sion-sass`, `tesni-test` and `ceri-contrast` are agents, because they change code or must stay independent. Sion and Tesni work only in a fresh copy of the design system under `work/<story-id>/build/`, never commit or push, and are bound by the hooks in `.claude/hooks/`. Run `node .claude/hooks/test-hooks.js` to check the hooks still work.
+- `sion-sass`, `tesni-test` and `ceri-contrast` are agents, because they change code or must stay independent. Sion and Tesni work only in a fresh copy of the design system under `work/<area>/<name>/build/`, never commit or push, and are bound by the hooks in `.claude/hooks/`. Run `node .claude/hooks/test-hooks.js` to check the hooks still work.
 - Product-specific conventions (UI stack, tags, work item IDs, test style) live in `context/products/<name>.md` (WIS, PRISM). The request and brief name the product, and each skill reads that profile before it starts. Copy `context/products/_template.md` for a new product.
 - Skills have persona names (Griff Grill, Gethin Gherkin, Nia Navigation, Carys Copy, Huw Eye, Wendy Wireframe, Ceri Contrast, Ffion Feature, Sion Sass, Tesni Test). The roles are in `deliver-story`.
-- A whole screen, or anything bigger than one story, is a **feature** (`work/FT-nnn/`): designed once as a whole, then split into stories in `work/FT-nnn/stories/ST-nnn/` by `split-feature`. `deliver-story` has the steps.
-- After the design review step, `share-prototype` collates the design into one offline HTML file in `work/<id>/share/` that people can email. Rebuild it whenever the design changes.
+- A whole screen, or anything bigger than one story, is a **feature** (`work/<area>/<name>/`): designed once as a whole, then split into stories in `work/<area>/<name>/stories/<story-name>/` by `split-feature`. `deliver-story` has the steps.
+- Work folders are grouped by area and given a short name: `work/design-system/<name>/` for design system work with no product, or `work/<product>/<name>/` (for example `work/wis/user-management/`). The ID (`ST-nnn`, `FT-nnn`) lives in `request.md` and the tags, not the folder name. `deliver-story/references/work-folder.md` has the rules.
+- After the design review step, `share-prototype` collates the design into one offline HTML file in `work/<area>/<name>/share/` that people can email. Rebuild it whenever the design changes.
 
 ## Rules every skill and agent follows
 

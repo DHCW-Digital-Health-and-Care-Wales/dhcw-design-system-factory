@@ -4,7 +4,7 @@ For Sion Sass (Component Developer) and Tesni Test (Quality Assurer). It describ
 
 **Snapshot.** Mapped from a fresh clone of `main` at commit `ac40073`, release `v1.4.0`, on 2 December 2026. 881 tracked files. Repository: https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system (public, MIT licence; the written content is under the Open Government Licence). Package name: `dhcw-design-system`.
 
-**Always check this map against your own clone.** The repository changes daily and every merge to `main` makes a release. After `setup-workspace.js` runs, compare `work/<story-id>/build/BASELINE.txt` with the commit above. If it's newer, trust the clone over this file and note what differed in your report. If something here is wrong, say so in your report so the map can be corrected.
+**Always check this map against your own clone.** The repository changes daily and every merge to `main` makes a release. After `setup-workspace.js` runs, compare `work/<area>/<name>/build/BASELINE.txt` with the commit above. If it's newer, trust the clone over this file and note what differed in your report. If something here is wrong, say so in your report so the map can be corrected.
 
 ---
 

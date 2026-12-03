@@ -5,11 +5,11 @@
  * the page and state; links, buttons and forms that click through in the wireframes still do.
  *
  * Usage (from the factory root):
- *   node .claude/skills/share-prototype/scripts/bundle.js work/<story-id> [--out <file>] [--title "<title>"] [--ds <folder>] [--tag <release tag>]
+ *   node .claude/skills/share-prototype/scripts/bundle.js work/<area>/<name> [--out <file>] [--title "<title>"] [--ds <folder>] [--tag <release tag>]
  *
- *   work/<story-id>   a story or feature folder with a wireframes/ folder (FT-001, ST-123, or
- *                     FT-001/stories/ST-123). Pages and their order come from wireframes/index.html.
- *   --out             defaults to work/<story-id>/share/<story-id>-wireframes.html
+ *   work/<area>/<name>   a story or feature folder with a wireframes/ folder (design-system/auto-complete,
+ *                     wis/user-management, or wis/user-management/stories/look-up-users). Pages and their order come from wireframes/index.html.
+ *   --out             defaults to work/<area>/<name>/share/<story-id>-wireframes.html
  *   --ds, --tag       as for the wireframe kit: the design system clone whose preview/dist files are
  *                     inlined, and the release tag the pages reference. Defaults: ../nhsw-component-library
  *                     and DS_TAG in context/dhcw-design-system.md.
@@ -28,7 +28,7 @@ const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const target = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
 if (!target) {
-  console.error('Usage: node .claude/skills/share-prototype/scripts/bundle.js work/<story-id> [--out <file>] [--title "<title>"] [--ds <folder>] [--tag <tag>]');
+  console.error('Usage: node .claude/skills/share-prototype/scripts/bundle.js work/<area>/<name> [--out <file>] [--title "<title>"] [--ds <folder>] [--tag <tag>]');
   process.exit(2);
 }
 

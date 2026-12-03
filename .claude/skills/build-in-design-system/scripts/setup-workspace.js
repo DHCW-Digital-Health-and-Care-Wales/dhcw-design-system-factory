@@ -4,13 +4,14 @@
  * Usage:
  *   node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]
  *
- *   <story-id> is a story folder under work/: ST-123, or FT-001/stories/ST-123 for a story split from a feature.
- * Creates work/<story-id>/build/design-system (a shallow clone of the public repository),
+ *   <story-id> is a work folder under work/, <area>/<name>: design-system/auto-complete, or
+ *   wis/user-management/stories/look-up-users for a story split from a feature.
+ * Creates work/<area>/<name>/build/design-system (a shallow clone of the public repository),
  * installs its dependencies, and rebuilds its generated files once so you can see which of
  * them were already out of date on the branch. Nothing here is ever committed or pushed.
  *
  *   --ref <name>          clone this tag or branch instead of the default branch (main)
- *   --baseline            also make work/<story-id>/build/baseline, an untouched second copy,
+ *   --baseline            also make work/<area>/<name>/build/baseline, an untouched second copy,
  *                         so new tests can be shown to fail before the change (red) and
  *                         pass after it (green)
  *   --no-install          skip "npm ci" (and the rebuild)
@@ -31,7 +32,7 @@ const ref = refIndex >= 0 ? args[refIndex + 1] : null;
 const storyId = args.find((a, i) => !a.startsWith("--") && !(refIndex >= 0 && i === refIndex + 1));
 const flag = (name) => args.includes(name);
 
-if (!storyId || !/^[A-Za-z0-9._-]+(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId)) {
+if (!storyId || (!/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId) || storyId.split("/").some((s) => /^\.+$/.test(s)))) {
   console.error("Usage: node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id> [--ref <tag-or-branch>] [--baseline] [--no-install] [--install-browsers]");
   process.exit(2);
 }

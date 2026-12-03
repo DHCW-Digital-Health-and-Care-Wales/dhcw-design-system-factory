@@ -1,12 +1,12 @@
 ---
 name: deliver-story
-description: Run the DHCW design pipeline for a story or a feature (a whole screen), from grilled request through story, journey, content, UI spec, wireframes, accessibility review, shareable prototype, split into stories, build, tests and patch, stopping at each person-review gate. Use when asked to deliver, run or continue a story or feature end to end, or to say what step is next for work/<id>/.
-argument-hint: <story-id>
+description: Run the DHCW design pipeline for a story or a feature (a whole screen), from grilled request through story, journey, content, UI spec, wireframes, accessibility review, shareable prototype, split into stories, build, tests and patch, stopping at each person-review gate. Use when asked to deliver, run or continue a story or feature end to end, or to say what step is next for work/<area>/<name>/.
+argument-hint: <area>/<name> or story ID
 ---
 
 # Deliver a story
 
-You own the order and the hand-offs. Each step is a skill. Run it in a sub-agent that is told to follow that skill for `work/<story-id>/`, except `grill-request`, which runs here because it asks the person questions. Sion, Tesni and Ceri have dedicated agents (`sion-sass`, `tesni-test`, `ceri-contrast`); use those.
+You own the order and the hand-offs. Each step is a skill. Run it in a sub-agent that is told to follow that skill for `work/<area>/<name>/`, except `grill-request`, which runs here because it asks the person questions. Sion, Tesni and Ceri have dedicated agents (`sion-sass`, `tesni-test`, `ceri-contrast`); use those.
 
 Each step reads everything produced before it and must not contradict it. If something upstream looks wrong, it raises an open question and doesn't change it. Stop and hand back to a person whenever a step ends with open questions it marks **Blocking**.
 
@@ -21,7 +21,7 @@ Each step reads everything produced before it and must not contradict it. If som
 | 5 | `design-pages` | Huw Eye (UI Designer) | `ui-spec.md` | |
 | 6 | `wireframes` | Wendy Wireframe (Wireframer) | `wireframes/` | |
 | 7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | |
-| 7b | `share-prototype` | Wendy Wireframe (Wireframer) | `share/<id>-wireframes.html`, plus `share/<id>-prototype.html` for a design system component | **Person reviews the design**, and can send the file to others |
+| 7b | `share-prototype` | Wendy Wireframe (Wireframer) | `share/<name>-wireframes.html`, plus `share/<name>-prototype.html` for a design system component | **Person reviews the design**, and can send the file to others |
 | 8 | `build-in-design-system` | Sion Sass (Component Developer) | `build/design-system/`, `build/dev-notes.md` | |
 | 9 | `test-in-design-system` | Tesni Test (Quality Assurer) | tests, `build/qa-report.md` | Defects go back to step 8; repeat until ready |
 | 10 | `accessibility-review` (audit), `design-pages` (review), `content-design` (review) | Ceri, Huw, Carys | audit section, review notes | |
@@ -37,13 +37,13 @@ Each step reads everything produced before it and must not contradict it. If som
 
 **Rebuilding the shared file.** Whenever a design file changes after step 7b (a person's change at the review, a fix from Ceri), rebuild the wireframes and run `share-prototype` again, so the file people pass round matches the design.
 
-**Resuming.** Look at which files exist in `work/<story-id>/` to find the next step. Read `references/work-folder.md` for what each file is.
+**Resuming.** Look at which files exist in `work/<area>/<name>/` to find the next step. Read `references/work-folder.md` for what each file is, and for how work folders are named. If you're given an ID rather than a folder, find the folder whose `request.md` or `story.md` starts with that ID.
 
 ## Features: a whole screen
 
-A feature lives in `work/FT-nnn/`. It's designed **once, as a whole screen**, then split into stories that each deliver part of that design. Each story lives in `work/FT-nnn/stories/ST-nnn/`.
+A feature lives in `work/<area>/<name>/`. It's designed **once, as a whole screen**, then split into stories that each deliver part of that design. Each story lives in `work/<area>/<name>/stories/<story-name>/`.
 
-| # | Skill | Persona (role) | Produces, in `work/FT-nnn/` | Then |
+| # | Skill | Persona (role) | Produces, in `work/<area>/<name>/` | Then |
 |---|---|---|---|---|
 | F1 | `grill-request` | Griff Grill (Requirements Coach) | `request.md` (*Level: feature*) | |
 | F2 | `write-story` (feature) | Gethin Gherkin (Story Writer) | `feature.feature`, `brief.md` | **Person reviews and answers open questions** |
@@ -52,12 +52,12 @@ A feature lives in `work/FT-nnn/`. It's designed **once, as a whole screen**, th
 | F5 | `design-pages` | Huw Eye (UI Designer) | `ui-spec.md` | |
 | F6 | `wireframes` | Wendy Wireframe (Wireframer) | `wireframes/` | |
 | F7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | |
-| F8 | `share-prototype` | Wendy Wireframe (Wireframer) | `share/FT-nnn-wireframes.html` | **Person reviews the whole screen's design** |
-| F9 | `split-feature` | Ffion Feature (Feature Splitter) | `feature.md`; per story `stories/ST-nnn/story.feature`, `story.md`, and `wis-features.md` for WIS | **Person reviews the split** |
+| F8 | `share-prototype` | Wendy Wireframe (Wireframer) | `share/<name>-wireframes.html` | **Person reviews the whole screen's design** |
+| F9 | `split-feature` | Ffion Feature (Feature Splitter) | `feature.md`; per story `stories/<story-name>/story.feature`, `story.md`, and `wis-features.md` for WIS | **Person reviews the split** |
 
 After F9, each story goes on separately, in slice order from `feature.md`:
 - **WIS** (and any product whose profile says it isn't built in the design system): the stories are the hand-off. A person creates the Azure DevOps Feature from `feature.md` and a User Story under it from each `story.md`, and gives `wis-features.md` to the test automation team. No build steps.
-- **Built in the design system:** each story runs steps 8 to 11 with its own folder as the story ID, for example `setup-workspace.js FT-001/stories/ST-020`. Sion and Tesni read the story's `story.feature` and `story.md`, and the design files in the feature folder.
+- **Built in the design system:** each story runs steps 8 to 11 with its own folder as the story ID, for example `setup-workspace.js wis/user-management/stories/look-up-users`. Sion and Tesni read the story's `story.feature` and `story.md`, and the design files in the feature folder.
 
 If the review of the split changes the design, go back to the step that owns it (F3 to F7), then F8 and F9 again. `split-feature` never changes the design itself.
 

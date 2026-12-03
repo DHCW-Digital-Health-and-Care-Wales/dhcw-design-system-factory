@@ -60,11 +60,14 @@ process.stdin.on("end", () => {
   if (!inside) block(`${resolved} is outside the work folder. These agents may only change files under ${WORK_ROOT}.`);
   if (resolved.split(path.sep).includes(".git")) block(`${resolved} is inside a .git folder.`);
 
-  /* A story folder is work/<story-id>/, or work/<feature-id>/stories/<story-id>/ for a story split
-     from a feature. The rules below apply to the path inside that story folder. */
+  /* A story folder is work/<area>/<name>/ (for example work/design-system/auto-complete/), or
+     work/<area>/<name>/stories/<story-name>/ for a story split from a feature. Older folders sit
+     directly under work/. Whatever the depth, the rules below only concern the story's build/
+     folder, so they apply to the path from the first build/ segment on. A path with no build/
+     segment is a design file, which neither agent may change. */
   const parts = relative.split(path.sep);
-  const storyDepth = parts[1] === "stories" && parts.length > 3 ? 3 : 1;
-  const withinStory = parts.slice(storyDepth).join("/");
+  const buildAt = parts.indexOf("build", 1);
+  const withinStory = buildAt > 0 ? parts.slice(buildAt).join("/") : parts[parts.length - 1];
 
   if (mode === "developer" && DEVELOPER_DENY.some((re) => re.test(withinStory))) {
     block(`${withinStory} is test material. Sion Sass doesn't edit tests: list what needs changing in dev-notes.md for Tesni Test.`);

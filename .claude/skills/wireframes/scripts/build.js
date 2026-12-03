@@ -2,17 +2,17 @@
  * Builds a story's wireframes from its page definitions.
  *
  * Usage:
- *   node .claude/skills/wireframes/scripts/build.js work/<story-id>/wireframes/pages.js [--ds <design system folder>] [--tag <release tag>]
+ *   node .claude/skills/wireframes/scripts/build.js work/<area>/<name>/wireframes/pages.js [--ds <design system folder>] [--tag <release tag>]
  *
  *   --ds    a checkout of the design system that has had "npm install" run in it. Defaults to
  *           ../nhsw-component-library, next to this repository. Only src/ and the nunjucks
- *           package are used. A story's working copy, work/<id>/build/design-system, also works.
+ *           package are used. A story's working copy, work/<area>/<name>/build/design-system, also works.
  *   --tag   the release the pages load their styles from. Defaults to DS_TAG in
  *           context/dhcw-design-system.md.
  *
  * It copies wf.css and wf.js into the wireframes folder, then runs the page definitions, which
  * write one HTML file per page and state, plus index.html. Run it again whenever the spec changes.
- * work/ST-001/wireframes/pages.js is a worked example of a page definition, and lib.js lists the
+ * work/design-system/auto-complete/wireframes/pages.js is a worked example of a page definition, and lib.js lists the
  * helpers it can use.
  */
 const fs = require("fs");
@@ -25,7 +25,7 @@ const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i 
 const definition = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
 
 if (!definition) {
-  console.error("Usage: node .claude/skills/wireframes/scripts/build.js work/<story-id>/wireframes/pages.js [--ds <folder>] [--tag <tag>]");
+  console.error("Usage: node .claude/skills/wireframes/scripts/build.js work/<area>/<name>/wireframes/pages.js [--ds <folder>] [--tag <tag>]");
   process.exit(2);
 }
 

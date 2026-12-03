@@ -1,6 +1,6 @@
 # Brief — <story-id>
 
-Gethin Gherkin fills this in alongside the story, in `work/<story-id>/brief.md`. A person reviews both **before** Nia Navigation starts. Every field marked *Required* that's left empty becomes a question back to you, not a guess: the cheapest place to fix a misunderstanding is here, not in code review.
+Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.md`. A person reviews both **before** Nia Navigation starts. Every field marked *Required* that's left empty becomes a question back to you, not a guess: the cheapest place to fix a misunderstanding is here, not in code review.
 
 ---
 
@@ -8,7 +8,7 @@ Gethin Gherkin fills this in alongside the story, in `work/<story-id>/brief.md`.
 
 - **Story ID:**
 - **Product:** (a file name in `context/products/`, or none) and its work item ID, if one exists
-- **Story file:** `work/<story-id>/story.feature`
+- **Story file:** `work/<area>/<name>/story.feature`
 - **As a** … **I need to** … **so that** … (copied from the feature description)
 
 ## 2. Users and context  *(Required)*

@@ -14,9 +14,9 @@ You don't make design decisions. Every component, word and state comes from `ui-
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-**Features.** In a feature folder (`work/FT-nnn/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
+**Features.** In a feature folder (`work/<area>/<name>/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
 
-From `work/<story-id>/`:
+From `work/<area>/<name>/`:
 - `journey.md` — page IDs, templates, titles, the journey map and routing rules.
 - `ui-spec.md` — components in DOM order, content in English and Welsh, and every state.
 - `story.feature` — to check every scenario can be walked through.
@@ -34,13 +34,13 @@ Everything you need is in `.claude/skills/wireframes/scripts/`. Use it; don't wr
 | `test.js` | Checks every file in a browser at 375px and 1280px, and takes screenshots. |
 | `wf.css`, `wf.js` | Wireframe-only styles and behaviour: notes markers, English/Welsh switch, low-fidelity mode, modal overlay, click-through. Never edit these in a story folder. |
 
-Worked examples: `work/ST-001/wireframes/pages.js` (public and staff pages, a modal over each, a signed-out page) and `work/ST-002/wireframes/pages.js` (the proposed language switch). Read one before you start.
+Worked examples: `work/design-system/auto-complete/wireframes/pages.js` (a component in several pages and states) and `work/wis/vaccine-batch-numbers/wireframes/pages.js` (a WIS staff screen). Read one before you start.
 
 Both scripts need a design system checkout with its packages installed. The default is the clone next to this repository, `..\nhsw-component-library`; pass `--ds <folder>` to use another, such as a story's own `build/design-system`. If no checkout has `node_modules`, ask for one rather than hand-writing the markup. On Windows PowerShell, run `node` directly; it doesn't need `npm`.
 
 # What you produce
 
-In `work/<story-id>/wireframes/`:
+In `work/<area>/<name>/wireframes/`:
 
 - `pages.js` — the page definition: one function that receives the kit and writes every file. It is the source of the wireframes; the HTML is its output. Keep it, so the wireframes can be rebuilt when the spec changes.
 - `index.html` — the Mermaid journey map copied unchanged from `journey.md` (`kit.mermaidFrom`), then a table of every page and state in journey order.
@@ -51,15 +51,15 @@ In `work/<story-id>/wireframes/`:
 # How to build
 
 1. Read `ui-spec.md` and `journey.md`, and one of the worked `pages.js` files.
-2. Write `work/<story-id>/wireframes/pages.js`. For each page, in the spec's DOM order:
+2. Write `work/<area>/<name>/wireframes/pages.js`. For each page, in the spec's DOM order:
    - Render each component with `kit.macro(folder, macroName, params)`, using the params from the spec. This runs the design system's own Nunjucks setup, so the markup is exact. Components with no macro, such as the patient header, use static markup from the design system's guidance examples. Don't invent classes or attributes, and keep everything wireframe-only in `wf-` classes.
    - Give every visible string a Welsh slot with `kit.cy(html, [strings], label)`. It puts `data-cy=""` on each string, so the Welsh view shows `[CY: needs translation]` until a translation is supplied. If a string you list isn't found in the markup, the build reports it and exits with an error; fix that rather than ignoring it. Put `data-cy` only on elements whose content is plain text.
    - Add `data-wf-note="n"` to the wrapper of anything worth explaining (a form group, a section, a button), and a matching numbered entry in the page's `notes`: what it is, why, and which part of `ui-spec.md` it comes from.
    - Wire up the links and buttons so the wireframes click through the journey: forms submit to the next page in the routing rules, "change" links go where Nia says, back links go to the previous page, and `data-wf-href` and `data-wf-escape` make a modal's button and Escape key go somewhere. Link each page's notes panel to its other states through `other`.
    - Use realistic fictional data from the story's examples, never real people or NHS numbers.
    - Where the spec doesn't cover something you need, put a `<div class="wf-gap">Not in the spec: …</div>` there and list it under *Open questions*.
-3. Build: `node .claude/skills/wireframes/scripts/build.js work/<story-id>/wireframes/pages.js`
-4. Test: `node .claude/skills/wireframes/scripts/test.js work/<story-id>/wireframes`
+3. Build: `node .claude/skills/wireframes/scripts/build.js work/<area>/<name>/wireframes/pages.js`
+4. Test: `node .claude/skills/wireframes/scripts/test.js work/<area>/<name>/wireframes`
 
 If the spec changes, edit `pages.js` and build again. Never edit the generated HTML by hand: the next build would overwrite it.
 
@@ -67,7 +67,7 @@ If the spec changes, edit `pages.js` and build again. Never edit the generated H
 
 `test.js` checks that no `{{` placeholders are left, every internal link points to a file that exists, the design system's styles load, there are no script errors or sideways scrolling, each page has one h1, a modal fits the screen, its button and Escape click through, the Warning button hides the overlay, and switching to Welsh changes every marked string. It fails the run if any check fails.
 
-It can't see overlapping text, wrong button colours or missing spacing. Open the screenshots it saves in `work/<story-id>/wireframe-shots/` and look at them yourself before handing over, at least one page at each width. Also check, from the story, anything the script doesn't know about, such as error summaries receiving focus on load in error states.
+It can't see overlapping text, wrong button colours or missing spacing. Open the screenshots it saves in `work/<area>/<name>/wireframe-shots/` and look at them yourself before handing over, at least one page at each width. Also check, from the story, anything the script doesn't know about, such as error summaries receiving focus on load in error states.
 
 If you can't run Node or a browser, say so and list the checks a person should do.
 

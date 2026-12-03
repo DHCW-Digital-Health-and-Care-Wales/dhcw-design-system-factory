@@ -4,7 +4,7 @@
 **Work item:** <Azure DevOps Feature ID, or blank until a person adds it>
 **Area:** <area tag the product uses, for example @LOCATIONS>
 **Split by:** Ffion Feature (Feature Splitter), <date>
-**Design:** reviewed on <date> by <role> (`a11y-review.md`, `ui-spec.md`, `share/FT-nnn-wireframes.html`)
+**Design:** reviewed on <date> by <role> (`a11y-review.md`, `ui-spec.md`, `share/<name>-wireframes.html`)
 
 ## Description
 Two or three sentences for the Azure DevOps Feature: who it's for, what they can do when it's done, and why it matters. From `request.md`, in plain English.

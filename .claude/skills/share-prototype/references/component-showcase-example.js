@@ -1,7 +1,7 @@
 /*
  * WORKED EXAMPLE, not run from here. The autocomplete story's component showcase
- * (work/auto-complete/share/build-share.js, 3 December 2026). Copy it to work/<id>/share/build-share.js
- * and adapt it, as the share-prototype skill describes. Paths assume it lives in work/<id>/share/.
+ * (work/auto-complete/share/build-share.js, 3 December 2026). Copy it to work/<area>/<name>/share/build-share.js
+ * and adapt it, as the share-prototype skill describes. Paths assume it lives in work/<area>/<name>/share/.
  */
 /*
  * Builds one self-contained HTML file to send to people: autocomplete-prototype.html.

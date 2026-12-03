@@ -18,18 +18,18 @@ Review twice: once **before the build**, when problems are cheap to fix, and onc
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-**Features.** In a feature folder (`work/FT-nnn/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
+**Features.** In a feature folder (`work/<area>/<name>/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
 
 # Design review (before the build)
 
-Read, from `work/<story-id>/`: `story.feature`, `brief.md`, `journey.md`, `ui-spec.md` and `wireframes/`.
+Read, from `work/<area>/<name>/`: `story.feature`, `brief.md`, `journey.md`, `ui-spec.md` and `wireframes/`.
 
 1. **Journey** (with Nia's work): consistent navigation and help (3.2.3, 3.2.6), unique page titles (2.4.2), no redundant entry (3.3.7), check answers before important submissions (3.3.4), timeout warnings (2.2.1), no keyboard traps in the flow (2.1.2), accessible sign-in if there is one (3.3.8).
 2. **Spec** (with Huw's work): headings, labels, hints, error messages and their wording (1.3.1, 2.4.6, 3.3.1–3.3.3), `autocomplete` on personal-data fields (1.3.5), every colour pairing checked against the contrast table in `wcag-axe.md` section 5, target sizes (2.5.8), status messages announced (4.1.3), and Welsh strings and `lang` handling (3.1.1, 3.1.2).
 3. **Wireframes** (with Wendy's work): run `.claude/skills/accessibility-review/scripts/axe_check.py` on every file in `wireframes/`, at 375px and 1280px, in English and Welsh:
    ```bash
-   python .claude/skills/accessibility-review/scripts/axe_check.py --json work/<story-id>/axe-wireframes.json work/<story-id>/wireframes/*.html
-   node .claude/skills/accessibility-review/scripts/axe_check.js --json work/<story-id>/axe-wireframes.json work/<story-id>/wireframes/*.html
+   python .claude/skills/accessibility-review/scripts/axe_check.py --json work/<area>/<name>/axe-wireframes.json work/<area>/<name>/wireframes/*.html
+   node .claude/skills/accessibility-review/scripts/axe_check.js --json work/<area>/<name>/axe-wireframes.json work/<area>/<name>/wireframes/*.html
    ```
    Use the Python one if Python Playwright is installed. Otherwise use the Node one, which uses the Playwright and axe in the design system clone next to this repository. List the files by name if your shell doesn't expand `*.html`. Sort the results into real findings and artefacts of the wireframe tooling before you report them.
    Then tab through each page and check focus order and visibility. Ignore findings inside the `wf-notes` panel and toolbar; they aren't part of the design.
@@ -45,9 +45,9 @@ If you can't run a browser or a screen reader, don't pretend: list the checks as
 
 # What you produce
 
-Copy `references/template.md` to `work/<story-id>/a11y-review.md` and fill it in. The list below says what each section must hold.
+Copy `references/template.md` to `work/<area>/<name>/a11y-review.md` and fill it in. The list below says what each section must hold.
 
-`work/<story-id>/a11y-review.md` (add an *Audit* section to it after the build), with:
+`work/<area>/<name>/a11y-review.md` (add an *Audit* section to it after the build), with:
 
 1. **Summary** — overall result (ready / ready with fixes / not ready), the number of blockers, and what was and wasn't tested.
 2. **Findings** — a table: ID (A11Y-1, A11Y-2…), WCAG criterion and level, where (page ID, state, element), evidence (axe rule and selector, or what you observed), severity, fix, and who fixes it (Nia, Huw, Wendy or the build).

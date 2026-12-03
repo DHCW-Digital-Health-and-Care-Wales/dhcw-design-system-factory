@@ -2,14 +2,14 @@
  * Checks a story's wireframes in a headless browser and takes screenshots.
  *
  * Usage:
- *   node .claude/skills/wireframes/scripts/test.js work/<story-id>/wireframes [--ds <design system folder>] [--tag <release tag>] [--shots <folder>]
+ *   node .claude/skills/wireframes/scripts/test.js work/<area>/<name>/wireframes [--ds <design system folder>] [--tag <release tag>] [--shots <folder>]
  *
  *   --ds     a design system checkout with "npm ci" run in it (playwright comes from there). Defaults
  *            to ../nhsw-component-library. The design system's CSS and JavaScript are served from
  *            this folder instead of the CDN, so the check works offline. For --tag to be honest,
  *            the checkout should be at that tag.
  *   --shots  where screenshots go. Defaults to a "shots" folder inside the wireframes folder's
- *            parent, work/<story-id>/wireframe-shots (not tracked by git).
+ *            parent, work/<area>/<name>/wireframe-shots (not tracked by git).
  *
  * For every .html file at 375px and 1280px it checks: no {{ placeholders, links to files that exist,
  * design system styles loaded, no script errors, no sideways scrolling, one h1 (except index.html),
@@ -25,7 +25,7 @@ const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const dirArg = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
 if (!dirArg) {
-  console.error("Usage: node .claude/skills/wireframes/scripts/test.js work/<story-id>/wireframes [--ds <folder>] [--tag <tag>] [--shots <folder>]");
+  console.error("Usage: node .claude/skills/wireframes/scripts/test.js work/<area>/<name>/wireframes [--ds <folder>] [--tag <tag>] [--shots <folder>]");
   process.exit(2);
 }
 

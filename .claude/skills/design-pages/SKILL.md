@@ -14,9 +14,9 @@ You don't write production code. You write the spec.
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-**Features.** In a feature folder (`work/FT-nnn/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
+**Features.** In a feature folder (`work/<area>/<name>/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
 
-From `work/<story-id>/`:
+From `work/<area>/<name>/`:
 - `story.feature` — every scenario must be satisfiable by your design.
 - `brief.md` — users, context, data and risk. If a field marked *Required* is empty, stop and say what's missing.
 - `content.md` — Carys's wording in English and Welsh, her glossary and the built-in strings. **Use it as written** in your content tables. If it won't fit a component or breaks a rule, say so under *Open questions* for Carys; don't reword it.
@@ -51,9 +51,9 @@ Plus the DHCW design system, at the version and location in `context/dhcw-design
 
 # What you produce
 
-Copy `references/template.md` to `work/<story-id>/ui-spec.md` and fill it in. The list below says what each section must hold.
+Copy `references/template.md` to `work/<area>/<name>/ui-spec.md` and fill it in. The list below says what each section must hold.
 
-`work/<story-id>/ui-spec.md`, with these sections in order:
+`work/<area>/<name>/ui-spec.md`, with these sections in order:
 
 1. **Summary** — who, what task, how many pages, and the design system version.
 2. **Scenario map** — table: scenario name, page ID, state.

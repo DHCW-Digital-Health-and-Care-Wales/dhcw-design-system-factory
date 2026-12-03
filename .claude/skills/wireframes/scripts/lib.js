@@ -1,6 +1,6 @@
 /*
  * The wireframe kit's helpers. build.js creates a kit and hands it to a story's page definitions
- * (work/<story-id>/wireframes/pages.js). Nothing here knows about a particular story.
+ * (work/<area>/<name>/wireframes/pages.js). Nothing here knows about a particular story.
  *
  *   kit.macro(folder, macroName, params)       render a design system macro to HTML
  *   kit.dashboard(params, contentHtml)         render nhswDashboard around some content

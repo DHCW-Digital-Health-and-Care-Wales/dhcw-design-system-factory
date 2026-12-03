@@ -6,9 +6,10 @@
  *        [--selector "#panel-examples"] [--widths 320,375,1280] [--out <folder>]
  *        [--before <folder>] [--after <folder>]
  *
- *   <story-id> is a story folder under work/: ST-123, or FT-001/stories/ST-123 for a story split from a feature.
- * By default "before" is work/<story-id>/build/baseline and "after" is
- * work/<story-id>/build/design-system. Each copy's preview site is built and served on its own
+ *   <story-id> is a work folder under work/, <area>/<name>: design-system/auto-complete, or
+ *   wis/user-management/stories/look-up-users for a story split from a feature.
+ * By default "before" is work/<area>/<name>/build/baseline and "after" is
+ * work/<area>/<name>/build/design-system. Each copy's preview site is built and served on its own
  * port, so both need their packages installed. Files are written as
  * <out>/<page>-<width>-before.png and <out>/<page>-<width>-after.png.
  */
@@ -31,8 +32,8 @@ if ((!storyId && !(option("--before") && option("--after") && option("--out"))) 
   process.exit(2);
 }
 
-if (storyId && !/^[A-Za-z0-9._-]+(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId)) {
-  console.error(`Not a story folder: ${storyId}. Use ST-123, or FT-001/stories/ST-123 for a story split from a feature.`);
+if (storyId && (!/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?(\/stories\/[A-Za-z0-9._-]+)?$/.test(storyId) || storyId.split("/").some((s) => /^\.+$/.test(s)))) {
+  console.error(`Not a story folder: ${storyId}. Use <area>/<name>, such as design-system/auto-complete, or wis/user-management/stories/look-up-users for a story split from a feature.`);
   process.exit(2);
 }
 const buildDir = storyId ? path.join(FACTORY_ROOT, "work", ...storyId.split("/"), "build") : null;

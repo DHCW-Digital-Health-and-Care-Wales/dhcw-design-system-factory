@@ -2,10 +2,10 @@
  * Checks a feature's split into stories lost nothing.
  *
  * Usage (from the factory root):
- *   node .claude/skills/split-feature/scripts/coverage.js work/FT-nnn
+ *   node .claude/skills/split-feature/scripts/coverage.js work/<area>/<name>
  *
- * Reads the scenario names in work/FT-nnn/feature.feature and in every
- * work/FT-nnn/stories/<story>/story.feature, and fails if a feature scenario is in no story or in
+ * Reads the scenario names in work/<area>/<name>/feature.feature and in every
+ * work/<area>/<name>/stories/<story-name>/story.feature, and fails if a feature scenario is in no story or in
  * more than one, or if a story has a scenario the feature doesn't (usually a renamed one). Also
  * checks each story folder has story.feature and story.md, and wis-features.md when the product is
  * WIS. Names are compared exactly, apart from surrounding spaces.
@@ -14,7 +14,7 @@ const fs = require("fs");
 const path = require("path");
 
 const dirArg = process.argv[2];
-if (!dirArg) { console.error("Usage: node .claude/skills/split-feature/scripts/coverage.js work/FT-nnn"); process.exit(2); }
+if (!dirArg) { console.error("Usage: node .claude/skills/split-feature/scripts/coverage.js work/<area>/<name>"); process.exit(2); }
 const dir = path.resolve(dirArg);
 const featureFile = path.join(dir, "feature.feature");
 if (!fs.existsSync(featureFile)) { console.error(`No feature.feature in ${dir}.`); process.exit(2); }

@@ -44,14 +44,14 @@ WIS UI tests are SpecFlow with NUnit and Selenium. Feature files sit in `specs/t
 | Step style | Imperative and UI-worded: `When I click on the Add location button` | `story.feature` stays declarative (see `write-story`). The hand-off below gives the WIS wording |
 | Test data | Quoted values such as `'9196855037'` | Only test NHS numbers, as the factory rule says |
 
-**Hand-off to WIS test automation.** When a story is ready for WIS, add `work/<story-id>/wis-features.md` (for a story split from a feature, `work/FT-nnn/stories/ST-nnn/wis-features.md`, written by `split-feature`): for each `@automated` scenario, the same scenario rewritten in WIS style (UI wording from `ui-spec.md` and `content.md`, page and control names, the health board `Background` step), with the tags from the table. Existing step phrasings are in the feature files; reuse one when it fits and mark new ones **new step**.
+**Hand-off to WIS test automation.** When a story is ready for WIS, add `work/<area>/<name>/wis-features.md` (for a story split from a feature, `work/<area>/<name>/stories/<story-name>/wis-features.md`, written by `split-feature`): for each `@automated` scenario, the same scenario rewritten in WIS style (UI wording from `ui-spec.md` and `content.md`, page and control names, the health board `Background` step), with the tags from the table. Existing step phrasings are in the feature files; reuse one when it fits and mark new ones **new step**.
 
 ## Features and split stories
 
-Most WIS work is a whole screen or a change across one, so it usually runs as a **feature** (`deliver-story`, *Features*): designed once in `work/FT-nnn/`, then split by `split-feature` into stories in `work/FT-nnn/stories/ST-nnn/`.
+Most WIS work is a whole screen or a change across one, so it usually runs as a **feature** (`deliver-story`, *Features*): designed once in `work/<area>/<name>/`, then split by `split-feature` into stories in `work/<area>/<name>/stories/<story-name>/`.
 
 - **Azure DevOps.** `feature.md` becomes a **Feature** work item; each `story.md` becomes a **User Story** with that Feature as its parent. A person creates them and records the IDs in `feature.md` and `story.md` (*Work item*, *Parent*). Agents never guess an ID.
-- **What to paste where.** `story.md` title → *Title*; *User story* and *Description* → *Description*; *Acceptance criteria* → *Acceptance Criteria*. Attach or link `share/FT-nnn-wireframes.html` on the Feature, so the team can see the screen.
+- **What to paste where.** `story.md` title → *Title*; *User story* and *Description* → *Description*; *Acceptance criteria* → *Acceptance Criteria*. Attach or link `share/<name>-wireframes.html` on the Feature, so the team can see the screen.
 - **Tags.** Each story's `story.feature` is tagged `@ST-nnn @FT-nnn` plus the area tag. Once the User Story ID is known, add `@US_<id>` to every scenario in that story's `wis-features.md`.
 - **One `wis-features.md` per story**, holding only that story's `@automated` scenarios, in the WIS style below. Scenario names stay exactly as in `story.feature`.
 - **Definition of done** items `story.md` adds for WIS: new strings in the matching `.resx` pair with a key, `[CY: needs translation]` where Welsh is missing; the role and seeded data each scenario needs; scenarios automated in SpecFlow under the area's `Features/` folder.

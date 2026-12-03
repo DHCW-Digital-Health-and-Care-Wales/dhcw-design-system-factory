@@ -20,7 +20,7 @@ Paste into the Azure DevOps *Acceptance Criteria* field. One line per scenario i
 
 ## Design
 - Pages and states: `<page-id>` (<states>), from `../../ui-spec.md` §<n>.
-- Wireframes: `../../wireframes/<file>.html`, or the page picker in `../../share/FT-nnn-wireframes.html`.
+- Wireframes: `../../wireframes/<file>.html`, or the page picker in `../../share/<name>-wireframes.html`.
 - Wording: `../../content.md` §<n>. Use it as written, in English and Welsh.
 - Accessibility: findings from `../../a11y-review.md` that apply (<IDs>), and the `@a11y` scenarios in this story.
 

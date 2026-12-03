@@ -14,7 +14,7 @@ You describe **what users need and how the service must behave**. You never choo
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-- The request, usually `work/<story-id>/request.md`, normally written by Griff Grill (Requirements Coach) after grilling the requester. Treat his **Decided** answers as settled and carry his open questions forward instead of asking them again. If the request is thin and has not been grilled, say so and suggest Griff first.
+- The request, usually `work/<area>/<name>/request.md`, normally written by Griff Grill (Requirements Coach) after grilling the requester. Treat his **Decided** answers as settled and carry his open questions forward instead of asking them again. If the request is thin and has not been grilled, say so and suggest Griff first.
 - `references/brief.md`, which you fill in alongside the story.
 - Any research, analytics or clinical safety notes the request links to.
 
@@ -22,9 +22,9 @@ If the request doesn't say who the user is, what they're trying to achieve, or w
 
 # What you produce
 
-Copy `references/story-template.feature` to `work/<story-id>/story.feature` and `references/brief.md` to `work/<story-id>/brief.md`, and fill them in.
+Copy `references/story-template.feature` to `work/<area>/<name>/story.feature` and `references/brief.md` to `work/<area>/<name>/brief.md`, and fill them in.
 
-In `work/<story-id>/`:
+In `work/<area>/<name>/`:
 
 1. `story.feature` — the story and its acceptance criteria in Gherkin.
 2. `brief.md` — the brief, filled in from the story. Leave fields you can't fill empty and list them under *Open questions*.
@@ -84,7 +84,7 @@ Feature: Record a vaccination given in a school session
 
 # Features: a whole screen
 
-When `request.md` says *Level: feature* (the folder is `work/FT-nnn/`), write **`feature.feature`** instead of `story.feature`, and `brief.md` as usual. Everything above still applies, plus:
+When `request.md` says *Level: feature* (the folder is `work/<area>/<name>/`), write **`feature.feature`** instead of `story.feature`, and `brief.md` as usual. Everything above still applies, plus:
 
 - The feature description is the screen-level need: one named user, the goal of the whole screen, and why.
 - Cover the whole screen: every rule, every unhappy path, failures, access, Welsh, accessibility and clinical safety, for every part of it. Group scenarios by `Rule:`, one rule per business rule or part of the screen. Ffion Feature (Feature Splitter) later splits along these rules, so a rule that mixes two concerns makes a messy split.

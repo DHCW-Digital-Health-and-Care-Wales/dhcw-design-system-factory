@@ -12,7 +12,7 @@ You don't change the design. Everything in the file comes from the wireframes, `
 
 # Inputs
 
-From `work/<id>/` (a story `ST-nnn`, a feature `FT-nnn`, or a split story `FT-nnn/stories/ST-nnn`):
+From `work/<area>/<name>/` (a story or feature folder `<area>/<name>`, or a split story `<area>/<name>/stories/<story-name>`):
 - `wireframes/` with its `index.html`, built and tested by the `wireframes` skill. If they're out of date with `ui-spec.md`, rebuild them first.
 - `ui-spec.md`, `content.md`, `story.feature` (or `feature.feature`) and `a11y-review.md`, for the showcase text and the open decisions.
 
@@ -20,7 +20,7 @@ From `work/<id>/` (a story `ST-nnn`, a feature `FT-nnn`, or a split story `FT-nn
 
 # What you produce
 
-In `work/<id>/share/`:
+In `work/<area>/<name>/share/`:
 
 1. **`<id>-wireframes.html`**, always: every wireframe page and state in one file, with a bar to pick the page and state, and the wireframes' click-throughs, language switch, notes and low-fidelity mode still working. Made by `scripts/bundle.js`, so there's nothing to write by hand.
 2. **`<id>-prototype.html`**, for a **design system component** story (a new or changed component, not a service screen): a showcase page with a working demo of the component, a gallery of its states, a short "how it behaves" list and the open decisions. You write a small build script for it, `share/build-share.js`, modelled on `references/component-showcase-example.js` (the autocomplete story's showcase).
@@ -31,7 +31,7 @@ In `work/<id>/share/`:
 **1. The wireframe bundle (every story and feature)**
 
 ```bash
-node .claude/skills/share-prototype/scripts/bundle.js work/<id>
+node .claude/skills/share-prototype/scripts/bundle.js work/<area>/<name>
 ```
 
 It reads the pages and their order from `wireframes/index.html`, inlines the design system's CSS and scripts from the clone next to this repository (at `DS_TAG`), the kit's `wf.css` and `wf.js`, any story-specific stand-in files and images, and stores the design system CSS once. Pages load into a frame from that store, and navigation to another wireframe file switches page in the bar instead. The journey map on `index.html` isn't included, because Mermaid needs the internet; the bar's page list replaces the index.
@@ -40,7 +40,7 @@ It ends with an error, listing them, if anything is **missing** or still points 
 
 **2. The component showcase (design system components only)**
 
-1. Copy `references/component-showcase-example.js` to `work/<id>/share/build-share.js` and adapt it:
+1. Copy `references/component-showcase-example.js` to `work/<area>/<name>/share/build-share.js` and adapt it:
    - Render the component's markup with the design system's own macros (`nhswLabel`, `nhswHint`, `nhswErrorMessage`, `nhswButton` and so on), exactly as `ui-spec.md` sets out. If the component is proposed (no macro yet), reuse the markup function from the wireframes' `pages.js`, and the wireframes' stand-in CSS and JS files, as the example does.
    - **Demo:** one or two working examples on realistic, fictional data from the story, with a line telling people what to try.
    - **States:** one card per state in `ui-spec.md` that someone reviewing it would want to see, each starting in that state and still interactive. Give every example its own ids.
@@ -48,16 +48,16 @@ It ends with an error, listing them, if anything is **missing** or still points 
    - **Still being decided:** an inset text naming any open decision that changes what people see, especially **Blocking** accessibility findings in `a11y-review.md`. Don't hide them.
    - Use only design system classes for the page itself (`nhsw-h1`… `nhsw-h5`, `nhsw-body`, `nhsw-body-s`, `nhsw-lede-text`, `nhsw-inset-text`, the grid). Check a class exists in `preview/dist/nhsw.css` before you use it. Page-only layout (the gallery grid, cards) goes in a `proto-` class in the page's own style block.
    - Inline everything: the design system CSS and `nhsw-behaviours.min.js` from `preview/dist/`, the logo as a data URI, the stand-in files and the data. No `<link>` or `<script src>` to anything outside the file.
-2. Run it from the factory root: `node work/<id>/share/build-share.js`. It should report "external references: none".
+2. Run it from the factory root: `node work/<area>/<name>/share/build-share.js`. It should report "external references: none".
 
 **3. Check both files**
 
 ```bash
-node .claude/skills/share-prototype/scripts/check.js work/<id>/share/<id>-wireframes.html
-node .claude/skills/share-prototype/scripts/check.js work/<id>/share/<id>-prototype.html
+node .claude/skills/share-prototype/scripts/check.js work/<area>/<name>/share/<name>-wireframes.html
+node .claude/skills/share-prototype/scripts/check.js work/<area>/<name>/share/<name>-prototype.html
 ```
 
-With every request outside the file blocked, at 375px and 1280px, it checks for script errors, that the design system styles loaded, one `h1`, no sideways scrolling, and, for the bundle, every page and state and a click-through. It saves screenshots in `work/<id>/share/shots/`. **Look at them**: the script can't see a broken layout. Then open the bundle and use the component or journey once yourself, for example choose an option and submit.
+With every request outside the file blocked, at 375px and 1280px, it checks for script errors, that the design system styles loaded, one `h1`, no sideways scrolling, and, for the bundle, every page and state and a click-through. It saves screenshots in `work/<area>/<name>/share/shots/`. **Look at them**: the script can't see a broken layout. Then open the bundle and use the component or journey once yourself, for example choose an option and submit.
 
 If the shell has no browser, say so, and list these checks as owed. Don't send a file nobody has opened.
 

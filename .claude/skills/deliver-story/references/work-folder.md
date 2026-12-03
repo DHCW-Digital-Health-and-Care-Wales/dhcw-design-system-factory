@@ -1,9 +1,9 @@
 # The work folder
 
-Everything for one story sits in one folder:
+Everything for one story sits in one folder, grouped by area and given a short name (see *Naming the folder*, below):
 
 ```
-work/<story-id>/
+work/<area>/<name>/
   request.md         grill-request: the clarified request, with the original wording kept in it
   story.feature      write-story: user story and behaviour scenarios
   brief.md           write-story: users, context, data, risk (from its references/brief.md)
@@ -33,20 +33,36 @@ work/<story-id>/
 A feature is designed once, then split into stories (see `deliver-story`, *Features*):
 
 ```
-work/FT-<nnn>/
+work/<area>/<name>/            for example work/wis/user-management/
   request.md         grill-request, with Level: feature
   feature.feature    write-story: every scenario for the whole screen, grouped by Rule
   brief.md  journey.md  content.md  ui-spec.md  wireframes/  a11y-review.md  share/
                      as for a story, for the whole screen
   feature.md         split-feature: the Azure DevOps Feature, story map and coverage tables
   stories/
-    ST-<nnn>/
+    <story-name>/              for example stories/look-up-users/
       story.feature  split-feature: this story's scenarios, moved word for word from feature.feature
       story.md       split-feature: the User Story, ready to paste into Azure DevOps
       wis-features.md  WIS only: this story's scenarios in WIS SpecFlow style
       build/         only for products built in the design system, as for a story
 ```
 
-A story inside a feature has no design files of its own: the design is in the feature folder, two levels up. Scripts that take a story ID take `FT-001/stories/ST-020` for one of these.
+A story inside a feature has no design files of its own: the design is in the feature folder, two levels up. Scripts that take a story ID take its folder under `work/`, such as `wis/user-management/stories/look-up-users`, for one of these.
 
-Story IDs look like `ST-123`; feature IDs look like `FT-001`. Story numbers are unique across the whole `work/` folder, including stories inside features. Page IDs, set by `map-journey` and used by every step after it, are short kebab-case names such as `record-vaccination`.
+## Naming the folder
+
+Work is grouped by where it lands, then given a short name: `work/<area>/<name>/`.
+
+- **`<area>`** is where the change lands:
+  - `design-system` for a component, pattern or style in the DHCW design system that no one product owns (Product: none), for example `work/design-system/auto-complete/`;
+  - otherwise the product, named as its profile in `context/products/` without `.md`, for example `wis` or `prism`: `work/wis/user-management/`.
+  A product request that also needs a new design system component stays in the product's area; the component gets its own `design-system` folder when it's grilled as its own piece of work.
+- **`<name>`** is a shorthand for the work: lower-case kebab-case, two to four words, naming the screen, component or capability rather than the change (`user-management`, `auto-complete`, `vaccine-batch-numbers`, not `add-user-management-screen-to-wis`). Leave out the area (`wis/user-management`, not `wis/wis-user-management`) and the ID.
+- **Stories split from a feature** go in `stories/<story-name>/` inside the feature folder, named the same way after what the slice delivers, for example `work/wis/user-management/stories/look-up-users/`.
+- Names are unique within their area. If one is taken, ask whether the new work builds on it; if not, pick a more specific name.
+- The **story or feature ID** (`ST-nnn`, `FT-nnn`) still exists: it's in the first line of `request.md` (and `story.md`), and in the `@ST-nnn` / `@FT-nnn` tags. Only the folder uses the shorthand. When a person or skill refers to work by ID, find its folder by searching `request.md` and `story.md` files under `work/`.
+- Folders made before this convention (directly under `work/`, such as `work/auto-complete/`) still work; move them into their area when convenient.
+
+## IDs
+
+Story IDs look like `ST-123`; feature IDs look like `FT-001`. Story numbers are unique across the whole `work/` folder, including stories inside features: find the next free number from the first lines of every `request.md` and `story.md` under `work/`. Page IDs, set by `map-journey` and used by every step after it, are short kebab-case names such as `record-vaccination`.

@@ -1,6 +1,6 @@
 ---
 name: grill-request
-description: Grill the requester in short rounds of multiple-choice questions and write work/<story-id>/request.md. The front door for ALL new work: a one-liner, vague idea, backlog title or stakeholder query. Run in the main conversation, before write-story (Griff Grill). Not for writing stories, designing screens or code.
+description: Grill the requester in short rounds of multiple-choice questions and write work/<area>/<name>/request.md. The front door for ALL new work: a one-liner, vague idea, backlog title or stakeholder query. Run in the main conversation, before write-story (Griff Grill). Not for writing stories, designing screens or code.
 argument-hint: [story-id or idea]
 ---
 
@@ -14,12 +14,13 @@ Skip this skill only if the person says the request is already complete.
 
 # Start here
 
-1. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **story** or a **feature**, and suggest the next free ID by looking at `work/`, including `work/*/stories/`, and confirm both:
+1. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **story** or a **feature**, and suggest the next free ID from the first lines of every `request.md` and `story.md` under `work/`, and confirm both:
    - a **feature** (`FT-nnn`) when the request covers a whole screen (for example "implement the session screen in WIS"), more than one user goal, or what looks like more than about 10 scenarios. It's designed once as a whole and then split into stories (`deliver-story`, *Features*);
    - a **story** (`ST-nnn`) for anything smaller.
    For a feature, ask what the screen is for and who uses it as a whole, then cover every part of it in your rounds. Record *Level: feature* in `request.md`.
 2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. Record it in `request.md`'s *Product* line.
-3. Read what exists before asking anything: `work/<story-id>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
+2b. **Name the work folder** as `work/<area>/<name>/`, following *Naming the folder* in `../deliver-story/references/work-folder.md`: the area is `design-system` when the product is none, otherwise the product's profile name (`wis`, `prism`); the name is a two-to-four-word kebab-case shorthand for the screen or component. Suggest it alongside the ID and confirm both in the same question, for example "`FT-004`, in `work/wis/user-management/`". The ID goes in `request.md`'s first line; only the folder uses the shorthand.
+3. Read what exists before asking anything: `work/<area>/<name>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
 4. Tell the person in two lines what you're about to do: "I'll ask a few rounds of questions, around 10 minutes, then write up the request for you to check. Say 'good enough' at any time and I'll stop."
 5. Play back your understanding in one or two sentences, and ask them to correct it. Then start grilling.
 
@@ -66,19 +67,19 @@ Stop when the checks below pass, or the person says it's good enough.
 
 Then:
 
-1. Write `work/<story-id>/request.md` (below).
+1. Write `work/<area>/<name>/request.md` (below).
 2. Read it back in a short summary, and ask the person to correct anything. Update the file with their corrections.
-3. Tell them the next step: "Run the write-story skill for `work/<id>/request.md`." For a feature, add that it will be designed as one screen and then split into stories.
+3. Tell them the next step: "Run the write-story skill for `work/<area>/<name>/request.md`." For a feature, add that it will be designed as one screen and then split into stories.
 
 # What you produce
 
-`work/<story-id>/request.md`: the initial request the other agents work from. If the file already held a request or spec, keep it word for word under *Original request, as received*, and build on it. Never delete someone else's wording.
+`work/<area>/<name>/request.md`: the initial request the other agents work from. If the file already held a request or spec, keep it word for word under *Original request, as received*, and build on it. Never delete someone else's wording.
 
-Copy `references/template.md` to `work/<story-id>/request.md` and fill it in. Leave no section out: write "none" or "not applicable" where that's the answer.
+Copy `references/template.md` to `work/<area>/<name>/request.md` and fill it in. Leave no section out: write "none" or "not applicable" where that's the answer.
 
 # Rules
 
 - Use realistic but fictional examples. Never ask for or record real patient details or NHS numbers.
 - Record what was said, not what you wish had been said.
-- Only write `work/<story-id>/request.md`.
+- Only write `work/<area>/<name>/request.md`.
 - Record decisions as **Decided: …** and strike through answered questions, following the rule in `AGENTS.md`.

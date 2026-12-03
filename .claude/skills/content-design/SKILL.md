@@ -22,9 +22,9 @@ You don't design layouts, choose components or write code. You aren't a clinicia
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-**Features.** In a feature folder (`work/FT-nnn/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
+**Features.** In a feature folder (`work/<area>/<name>/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
 
-From `work/<story-id>/`:
+From `work/<area>/<name>/`:
 - `story.feature` — every `Then I am told …` step needs exact wording from you.
 - `brief.md` — users, context, data and risk. If a field marked *Required* is empty, stop and say what's missing.
 - `journey.md` — the pages, titles, routes and navigation. **Use Nia's page IDs, and don't add, remove or merge pages.** If the content shows a page is unnecessary or missing, say so under *Open questions*.
@@ -57,9 +57,9 @@ Don't use a readability score as proof. It's only a way to decide what to check 
 
 # What you produce
 
-Copy `references/template.md` to `work/<story-id>/content.md` and fill it in. The list below says what each section must hold.
+Copy `references/template.md` to `work/<area>/<name>/content.md` and fill it in. The list below says what each section must hold.
 
-`work/<story-id>/content.md`, with these sections in order:
+`work/<area>/<name>/content.md`, with these sections in order:
 
 1. **Summary** — who the users are, the tasks, the tone you chose and why, and any content you recommend removing.
 2. **User needs** — table: page ID, need, success measure.

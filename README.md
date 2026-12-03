@@ -11,14 +11,14 @@ A set of Claude Code skills, and three agents, that design a DHCW digital servic
 | Huw Eye (UI Designer) | `design-pages` | `ui-spec.md` |
 | Wendy Wireframe (Wireframer) | `wireframes` | `wireframes/` |
 | Ceri Contrast (Accessibility Checker) | `accessibility-review` (agent `ceri-contrast`) | `a11y-review.md` |
-| Wendy Wireframe (Wireframer) | `share-prototype` | `share/<id>-wireframes.html`, and `share/<id>-prototype.html` for a component: one file to email |
-| Ffion Feature (Feature Splitter) | `split-feature` | `feature.md`, and per story `stories/ST-nnn/story.feature`, `story.md`, `wis-features.md` (WIS) |
+| Wendy Wireframe (Wireframer) | `share-prototype` | `share/<name>-wireframes.html`, and `share/<name>-prototype.html` for a component: one file to email |
+| Ffion Feature (Feature Splitter) | `split-feature` | `feature.md`, and per story `stories/<story-name>/story.feature`, `story.md`, `wis-features.md` (WIS) |
 | Sion Sass (Component Developer) | `build-in-design-system` (agent `sion-sass`) | code in `build/design-system/`, `build/dev-notes.md` |
 | Tesni Test (Quality Assurer) | `test-in-design-system` (agent `tesni-test`) | tests in the copy, `build/qa-report.md` |
 
 The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gates and folder layout are in the `deliver-story` skill; ask for it to run or resume a story end to end. You can still ask for a persona by name and the matching skill applies.
 
-**Sion and Tesni never commit or push.** They work in a fresh copy of the design system inside `work/<story-id>/build/`, never in your own clone. A person reviews the patch they produce and applies it. Hooks in `.claude/hooks/` block git writes, `gh`, publishing, and writes outside `work/`.
+**Sion and Tesni never commit or push.** They work in a fresh copy of the design system inside `work/<area>/<name>/build/`, never in your own clone. A person reviews the patch they produce and applies it. Hooks in `.claude/hooks/` block git writes, `gh`, publishing, and writes outside `work/`.
 
 ## Set up
 
@@ -36,7 +36,7 @@ The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gat
 
 ## Start with Griff
 
-For anything new, just say what you want in Claude Code, for example "I need a way to stop reports being published twice". The `grill-request` skill (Griff Grill, Requirements Coach) grills you in a few short rounds of multiple-choice questions, with a suggested answer each time, then writes `work/<story-id>/request.md` for you to check. Every other agent works from that file. Say "good enough" to stop early.
+For anything new, just say what you want in Claude Code, for example "I need a way to stop reports being published twice". The `grill-request` skill (Griff Grill, Requirements Coach) grills you in a few short rounds of multiple-choice questions, with a suggested answer each time, then writes `work/<area>/<name>/request.md` for you to check. Every other agent works from that file. Say "good enough" to stop early.
 
 ## Try it with a spec
 
@@ -44,36 +44,36 @@ If you already have a complete spec, skip Griff and save it yourself.
 
 1. Create a folder for the work and save your spec in it:
    ```
-   work\ST-001\request.md
+   work\design-system\auto-complete\request.md
    ```
 2. In Claude Code, ask for the first step:
-   > Ask Gethin Gherkin to write the story for `work/ST-001/request.md`.
+   > Ask Gethin Gherkin to write the story for `work/design-system/auto-complete/request.md`.
 3. Read his story and answer his open questions. This is the point where changes are cheapest.
 4. Carry on down the line, one agent at a time:
-   > Ask Nia Navigation to map the journey for ST-001.
+   > Ask Nia Navigation to map the journey for `design-system/auto-complete`.
    >
-   > Ask Carys Copy to write the content for ST-001.
+   > Ask Carys Copy to write the content for `design-system/auto-complete`.
    >
-   > Ask Huw Eye to design the pages for ST-001.
+   > Ask Huw Eye to design the pages for `design-system/auto-complete`.
    >
-   > Ask Wendy Wireframe to build the wireframes for ST-001.
+   > Ask Wendy Wireframe to build the wireframes for `design-system/auto-complete`.
    >
-   > Ask Ceri Contrast to review ST-001.
-5. Open `work/ST-001/wireframes/index.html` in a browser to click through the design, and review the design before anyone builds it.
+   > Ask Ceri Contrast to review `design-system/auto-complete`.
+5. Open `work/design-system/auto-complete/wireframes/index.html` in a browser to click through the design, and review the design before anyone builds it.
 6. Make the working copy of the design system, then ask for the build:
    ```
-   node .claude/skills/build-in-design-system/scripts/setup-workspace.js ST-001
+   node .claude/skills/build-in-design-system/scripts/setup-workspace.js design-system/auto-complete
    ```
-   > Ask Sion Sass to build ST-001.
+   > Ask Sion Sass to build `design-system/auto-complete`.
    >
-   > Ask Tesni Test to test ST-001.
+   > Ask Tesni Test to test `design-system/auto-complete`.
 
    Defects Tesni finds go back to Sion, and they repeat until Tesni reports the work is ready. Ceri then audits the built component, Huw checks it against his spec and Carys checks its wording.
-7. Review the result. `work/ST-001/build/changes.patch` holds every change and `qa-report.md` says what was tested. Apply it to your own clone when you are happy:
+7. Review the result. `work/design-system/auto-complete/build/changes.patch` holds every change and `qa-report.md` says what was tested. Apply it to your own clone when you are happy:
    ```
    cd ..\nhsw-component-library
    git checkout -b my-branch
-   git apply ..\dhcw-service-factory\work\ST-001\build\changes.patch
+   git apply ..\dhcw-service-factory\work\design-system\auto-complete\build\changes.patch
    ```
    Then review, commit and push it yourself. `git apply --check` first shows whether the patch applies cleanly.
 
@@ -81,41 +81,41 @@ Each agent reads everything before it, so you can stop, edit a file by hand, and
 
 ## A whole screen: features
 
-For a whole screen, for example "implement the session screen in WIS", say so when you start. Griff sets it up as a **feature**, `work/FT-001/`. Gethin writes every scenario for the screen in `feature.feature`, and the team designs and reviews the whole screen once, as usual. Then:
+For a whole screen, for example "implement the session screen in WIS", say so when you start. Griff sets it up as a **feature**, `work/wis/user-management/`. Gethin writes every scenario for the screen in `feature.feature`, and the team designs and reviews the whole screen once, as usual. Then:
 
-> Ask Ffion Feature to split FT-001 into stories.
+> Ask Ffion Feature to split `wis/user-management` into stories.
 
-Ffion cuts it into small, independently deliverable stories, in slices, starting with the thinnest version a user could really use. Each gets its own folder, `work/FT-001/stories/ST-020/`, with:
+Ffion cuts it into small, independently deliverable stories, in slices, starting with the thinnest version a user could really use. Each gets its own folder, `work/wis/user-management/stories/look-up-users/`, with:
 
 - `story.feature`: its scenarios, moved word for word from the feature;
 - `story.md`: title, description and acceptance criteria to paste into Azure DevOps as a User Story under the Feature in `feature.md`;
 - `wis-features.md` for WIS: the same scenarios in WIS SpecFlow style, for test automation.
 
-Check nothing was lost: `node .claude/skills/split-feature/scripts/coverage.js work/FT-001`. For a product built in the design system, each story then goes to Sion and Tesni with its own folder: `setup-workspace.js FT-001/stories/ST-020`.
+Check nothing was lost: `node .claude/skills/split-feature/scripts/coverage.js work/wis/user-management`. For a product built in the design system, each story then goes to Sion and Tesni with its own folder: `setup-workspace.js wis/user-management/stories/look-up-users`.
 
 ## Send the design to someone
 
-> Ask Wendy Wireframe to share ST-001.
+> Ask Wendy Wireframe to share `design-system/auto-complete`.
 
 The `share-prototype` skill bundles every wireframe page and state into **one HTML file** that opens offline, with a page picker and the click-throughs still working, and for a design system component, a showcase page with a working demo and a gallery of its states:
 
 ```
-node .claude/skills/share-prototype/scripts/bundle.js work/ST-001
-node .claude/skills/share-prototype/scripts/check.js work/ST-001/share/ST-001-wireframes.html
+node .claude/skills/share-prototype/scripts/bundle.js work/design-system/auto-complete
+node .claude/skills/share-prototype/scripts/check.js work/design-system/auto-complete/share/auto-complete-wireframes.html
 ```
 
-The files go in `work/<id>/share/`. It runs as part of the pipeline after the accessibility review; run it again if the design changes.
+The files go in `work/<area>/<name>/share/`. It runs as part of the pipeline after the accessibility review; run it again if the design changes.
 
 ## Wireframes
 
-Wendy writes a page definition, `work/<story-id>/wireframes/pages.js`, and the kit builds the HTML from it:
+Wendy writes a page definition, `work/<area>/<name>/wireframes/pages.js`, and the kit builds the HTML from it:
 
 ```
-node .claude/skills/wireframes/scripts/build.js work/ST-001/wireframes/pages.js
-node .claude/skills/wireframes/scripts/test.js work/ST-001/wireframes
+node .claude/skills/wireframes/scripts/build.js work/design-system/auto-complete/wireframes/pages.js
+node .claude/skills/wireframes/scripts/test.js work/design-system/auto-complete/wireframes
 ```
 
-If the spec changes, edit `pages.js` and build again. Screenshots from the test go in `work/<story-id>/wireframe-shots/` (not tracked by git). Add `--ds <folder>` if the design system clone is somewhere else.
+If the spec changes, edit `pages.js` and build again. Screenshots from the test go in `work/<area>/<name>/wireframe-shots/` (not tracked by git). Add `--ds <folder>` if the design system clone is somewhere else.
 
 ## What's in here
 

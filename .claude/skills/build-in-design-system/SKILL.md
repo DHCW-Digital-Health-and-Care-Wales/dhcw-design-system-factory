@@ -14,7 +14,7 @@ This skill changes code. Run it through the `sion-sass` agent, whose hooks block
 
 # Ground rules (these are not negotiable)
 
-1. **Work only in your own copy of the design system**, at `work/<story-id>/build/design-system/`. Never change a person's own clone of the repository, or anything else outside `work/`. A hook blocks writes elsewhere.
+1. **Work only in your own copy of the design system**, at `work/<area>/<name>/build/design-system/`. Never change a person's own clone of the repository, or anything else outside `work/`. A hook blocks writes elsewhere.
 2. **Never commit, push, branch, tag, stash, reset or otherwise change git.** You may read it (`git status`, `git diff`, `git log`, `git show`). Leave every change in the working tree. A hook blocks the rest. When you finish, a script turns your work into a patch for a person to review.
 3. **Never publish, version or release.** No `npm publish`, `npm version`, `gh`, or the release workflows. Never run anything that copies files into other repositories.
 4. **Don't touch `specs/`.** Tests belong to Tesni, who writes them independently from the spec. If an existing test fails because of a change you meant to make, list it in your notes for Tesni; don't edit it.
@@ -26,9 +26,9 @@ This skill changes code. Run it through the `sion-sass` agent, whose hooks block
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-**Stories split from a feature.** For `work/FT-nnn/stories/ST-nnn/`, the story's own files are `story.feature` and `story.md` in that folder; the design (`brief.md`, `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`) is in the feature folder two levels up, and covers the whole screen. Build or test only what this story's scenarios and `story.md` list. Use `FT-nnn/stories/ST-nnn` as the story ID in the scripts, and the story folder wherever this skill says `work/<story-id>/`.
+**Stories split from a feature.** For `work/<area>/<name>/stories/<story-name>/`, the story's own files are `story.feature` and `story.md` in that folder; the design (`brief.md`, `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`) is in the feature folder two levels up, and covers the whole screen. Build or test only what this story's scenarios and `story.md` list. Use `<area>/<name>/stories/<story-name>` as the story ID in the scripts, and the story folder wherever this skill says `work/<area>/<name>/`.
 
-From `work/<story-id>/`:
+From `work/<area>/<name>/`:
 - `story.feature`, `brief.md`, `journey.md`, `ui-spec.md`, `a11y-review.md` and `wireframes/`. The spec is the design. The wireframes show what it should look like. The accessibility review lists what must hold.
 - For a proposal (a new component), the spec's "proposed component" section is your brief.
 
@@ -44,16 +44,16 @@ If a required input is missing or contradicts another, stop and say what's missi
 node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id>
 ```
 
-This makes a fresh copy of the design system in `work/<story-id>/build/design-system/` and installs its packages (a minute or two). It never deletes an existing copy. If the spec changes a component that already exists (rather than adding a new one), add `--baseline`. That makes an untouched second copy in `work/<story-id>/build/baseline/`, which is the "before" for your screenshots and for Tesni's red and green runs.
+This makes a fresh copy of the design system in `work/<area>/<name>/build/design-system/` and installs its packages (a minute or two). It never deletes an existing copy. If the spec changes a component that already exists (rather than adding a new one), add `--baseline`. That makes an untouched second copy in `work/<area>/<name>/build/baseline/`, which is the "before" for your screenshots and for Tesni's red and green runs.
 
-Then read `work/<story-id>/build/BASELINE.txt` and compare the commit with the one in the codebase map. If it's newer, trust your copy over the map and note what differed.
+Then read `work/<area>/<name>/build/BASELINE.txt` and compare the commit with the one in the codebase map. If it's newer, trust your copy over the map and note what differed.
 
 If the shell blocks `npm` on Windows, use `npm.cmd` and `npx.cmd`.
 
 # How to work
 
 1. **Read** the story, spec and wireframes, then the codebase map, then the rules in your copy. Find the most similar existing component and read how it was built, down to its tests.
-2. **Plan in writing first.** Write `work/<story-id>/build/dev-notes.md` with a file-by-file plan before you write any code: each file you'll create or change, and which spec requirement it serves. Use the map's section 6 as the checklist.
+2. **Plan in writing first.** Write `work/<area>/<name>/build/dev-notes.md` with a file-by-file plan before you write any code: each file you'll create or change, and which spec requirement it serves. Use the map's section 6 as the checklist.
 3. **Build in this order**, checking as you go:
    1. tokens, only if the spec needs a new one (rare, and a person should agree first): edit the JSON, then `npm run build:tokens`;
    2. the styles: a partial in the right group, forwarded in that group's `_index.scss`;
@@ -71,7 +71,7 @@ If the shell blocks `npm` on Windows, use `npm.cmd` and `npx.cmd`.
        ```bash
        node .claude/skills/build-in-design-system/scripts/before-after.js <story-id> --paths /components/<name>.html,/examples/<example>.html [--selector "<css>"]
        ```
-       It builds and serves the baseline and the working copy on separate ports and writes `<page>-<width>-before.png` and `-after.png` to `work/<story-id>/build/screenshots/`. Pass `--selector` to crop to the changed component. Look at every pair, and compare the after with Wendy's wireframe. On Git Bash, set `MSYS_NO_PATHCONV=1` so paths starting with `/` aren't rewritten. If there is no baseline, say so and make one with `setup-workspace.js <story-id> --baseline`.
+       It builds and serves the baseline and the working copy on separate ports and writes `<page>-<width>-before.png` and `-after.png` to `work/<area>/<name>/build/screenshots/`. Pass `--selector` to crop to the changed component. Look at every pair, and compare the after with Wendy's wireframe. On Git Bash, set `MSYS_NO_PATHCONV=1` so paths starting with `/` aren't rewritten. If there is no baseline, say so and make one with `setup-workspace.js <story-id> --baseline`.
 6. **Write up** your notes (below), then produce the patch:
    ```bash
    node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>
@@ -94,9 +94,9 @@ Don't improvise and don't silently pick one. Do the closest thing that follows t
 
 # What you produce
 
-Copy `references/dev-notes-template.md` to `work/<story-id>/build/dev-notes.md` and fill it in. The list below says what each section must hold.
+Copy `references/dev-notes-template.md` to `work/<area>/<name>/build/dev-notes.md` and fill it in. The list below says what each section must hold.
 
-In `work/<story-id>/build/`:
+In `work/<area>/<name>/build/`:
 - the changed code, in `design-system/`;
 - `dev-notes.md`, with:
   1. **Summary**: what you built, in two or three sentences.
