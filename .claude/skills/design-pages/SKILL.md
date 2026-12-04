@@ -38,6 +38,9 @@ Plus the DHCW design system, at the version and location in `context/dhcw-design
 - Every `Then I am told …` step in the story gets exact wording in both languages, taken from Carys's *Scenario wording*.
 - Include the design system's built-in strings ("Back", "There is a problem", the hidden "Error: " prefix, character count messages) in the content table, so they get translated.
 - Allow for longer Welsh text: no fixed widths around English wording.
+- **One subject per box.** A card, panel or section holds one thing, under one heading. Don't nest a sub-heading and its own content inside another card: give it its own card or section at the same level. Keep what people can only look at apart from what they can change (for example, read-only items from another health board get their own card, not a block under an action button).
+- **Give each value its own place.** Two values about one item (a location and its health board, a code and its description) go in separate table columns or summary list rows, never joined in one bullet or line.
+- **Leave the design system's spacing alone.** Use body-size text for anything that sits between a heading and a table or button; small text (`nhsw-body-s`) only for genuinely secondary notes, never as a way to fit more in. Nothing sits directly under a button without the component's own spacing.
 
 # How to work
 

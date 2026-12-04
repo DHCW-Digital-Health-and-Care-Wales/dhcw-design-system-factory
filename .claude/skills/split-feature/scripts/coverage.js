@@ -45,22 +45,40 @@ const stories = fs.existsSync(storiesDir) ? fs.readdirSync(storiesDir).filter((d
 if (!stories.length) problem("no story folders in stories/");
 if (!fs.existsSync(path.join(dir, "feature.md"))) problem("no feature.md");
 
+/* IDs come from the first line of feature.md / request.md ("# FT-001: ...") and story.md ("# ST-001: ..."),
+   because folders are short names (work/<area>/<name>/stories/<story-name>/). Older folders named after
+   their ID still work: the folder name is the fallback. */
+const idFrom = (file, re) => {
+  if (!fs.existsSync(file)) return null;
+  const m = fs.readFileSync(file, "utf8").match(re);
+  return m ? m[1] : null;
+};
+const featureId = idFrom(path.join(dir, "feature.md"), /^#\s*(FT-\d+)/m) || idFrom(path.join(dir, "request.md"), /^#\s*(FT-\d+)/m) || path.basename(dir);
+
 const where = new Map(feature.map((n) => [n, []]));
 for (const s of stories) {
+  const storyMd = path.join(storiesDir, s, "story.md");
+  if (!fs.existsSync(storyMd)) problem(`${s}: no story.md`);
+  const storyId = idFrom(storyMd, /^#\s*(ST-\d+)/m) || s;
+  /* An enabling story (for example API work the requester asked to track on its own) has no screen
+     scenarios of its own; it says so in story.md and is skipped here. */
+  if (fs.existsSync(storyMd) && /\*\*Enabling story:\*\*\s*yes/i.test(fs.readFileSync(storyMd, "utf8"))) {
+    console.log(`${s} (${storyId}): enabling story, no feature scenarios`);
+    continue;
+  }
   const sf = path.join(storiesDir, s, "story.feature");
   if (!fs.existsSync(sf)) { problem(`${s}: no story.feature`); continue; }
-  if (!fs.existsSync(path.join(storiesDir, s, "story.md"))) problem(`${s}: no story.md`);
   if (product === "wis" && !fs.existsSync(path.join(storiesDir, s, "wis-features.md"))) problem(`${s}: no wis-features.md (product is WIS)`);
   const text = fs.readFileSync(sf, "utf8");
-  if (!new RegExp(`@${s}\\b`).test(text)) problem(`${s}: story.feature isn't tagged @${s}`);
-  if (!new RegExp(`@${path.basename(dir)}\\b`).test(text)) problem(`${s}: story.feature isn't tagged @${path.basename(dir)}`);
+  if (!new RegExp(`@${storyId}\\b`).test(text)) problem(`${s}: story.feature isn't tagged @${storyId}`);
+  if (!new RegExp(`@${featureId}\\b`).test(text)) problem(`${s}: story.feature isn't tagged @${featureId}`);
   const own = names(sf);
   if (!own.length) problem(`${s}: no scenarios`);
   for (const n of own) {
     if (where.has(n)) where.get(n).push(s);
     else problem(`${s} has "${n}", which isn't in feature.feature (renamed or new?)`);
   }
-  console.log(`${s}: ${own.length} scenarios`);
+  console.log(`${s} (${storyId}): ${own.length} scenarios`);
 }
 for (const [n, in_] of where) {
   if (!in_.length) problem(`not in any story: "${n}"`);

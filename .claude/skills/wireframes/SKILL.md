@@ -65,6 +65,8 @@ If the spec changes, edit `pages.js` and build again. Never edit the generated H
 
 # Check your work
 
+**Look for crowding.** In the screenshots, check every card and section: one heading and one subject each, nothing nested inside another card, no heading or text touching a button above it, and no two values run together on one line. If you find any, it's a spec problem: fix it with Huw's rules (`design-pages`, *One subject per box*), update `ui-spec.md` and rebuild, rather than squeezing it in the wireframe.
+
 `test.js` checks that no `{{` placeholders are left, every internal link points to a file that exists, the design system's styles load, there are no script errors or sideways scrolling, each page has one h1, a modal fits the screen, its button and Escape click through, the Warning button hides the overlay, and switching to Welsh changes every marked string. It fails the run if any check fails.
 
 It can't see overlapping text, wrong button colours or missing spacing. Open the screenshots it saves in `work/<area>/<name>/wireframe-shots/` and look at them yourself before handing over, at least one page at each width. Also check, from the story, anything the script doesn't know about, such as error summaries receiving focus on load in error states.

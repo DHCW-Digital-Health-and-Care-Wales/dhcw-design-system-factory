@@ -85,5 +85,5 @@ Stop here for a person to review the split before anything is built or added to 
 
 - Never change the design, the wording or a scenario's `When` and `Then`. Raise it as an open question for the persona who owns it.
 - Never leave a scenario out, or put it in two stories.
-- Never create a story whose only value is technical, or one for accessibility, Welsh or testing on its own.
+- Never create a story whose only value is technical, or one for accessibility, Welsh or testing on its own. The one exception: when `request.md` records that the requester wants a piece of enabling work (such as new API endpoints) tracked as its own story. Write its `story.md` with `**Enabling story:** yes`, acceptance criteria for the endpoints, and the screen stories that need it; it has no `story.feature`, and `coverage.js` skips it.
 - Never invent work item IDs, estimates or dates.
