@@ -150,7 +150,7 @@ function inspectFolder(dir, isSplitStory = false) {
   const storyMdText = readText(path.join(dir, "story.md"));
   const featMdText = readText(path.join(dir, "feature.md"));
   const hasFeatureGherkin = fs.existsSync(path.join(dir, "feature.feature"));
-  const levelMatch = reqText && reqText.match(/\*\*Level:\*\*\s*(feature|story)/i);
+  const levelMatch = reqText && reqText.match(/\*\*Level:\*\*\s*(feature|story|patch)/i);
   const level = isSplitStory
     ? "split-story"
     : (levelMatch ? levelMatch[1].toLowerCase() : hasFeatureGherkin || featMdText ? "feature" : "story");
@@ -279,6 +279,19 @@ function inspectFolder(dir, isSplitStory = false) {
     if (files.legacySpec) nextStep = "triage-legacy (legacy triage)";
     else if (files.intake) nextStep = "grill-request (quality-check intake.md -> request.md)";
     else nextStep = "grill-request (request clarifier)";
+  } else if (level === "patch") {
+    if (!files.gherkin) nextStep = "write-story (patch fast lane -> story.feature only)";
+    else if (!isBuiltInDesignSystem(product)) {
+      nextStep = product === "wis" && !files.wisHandOff
+        ? "write wis-features.md -> person reviews patch hand-off"
+        : "person reviews request.md & story.feature -> product hand-off";
+    } else if (!files.devNotes) {
+      nextStep = "person reviews story.feature -> build-in-design-system (with --baseline)";
+    } else if (!files.qaReport) {
+      nextStep = "test-in-design-system (component tester)";
+    } else {
+      nextStep = "person reviews build/changes.patch";
+    }
   } else if (!files.gherkin || !files.brief) {
     nextStep = "write-story (story writer)";
   } else if (!files.journey) {

@@ -154,5 +154,67 @@ expect("cli copilot dev design deny", copilotWriteDeny.permissionDecision === "d
 expect("cli copilot multi-replace specs deny", copilotMultiDeny.permissionDecision === "deny" ? 2 : 0, 2);
 expect("cli copilot read_file AGENTS.md allow", copilotReadAllow.stdout === "" && copilotReadAllow.status === 0 ? 0 : 2, 0);
 
+/* Reviewer write-lock modes (--accessibility-reviewer and --clinical-reviewer). */
+const a11yCases = [
+  [w("wis", "y", "a11y-review.md"), 0],
+  [w("wis", "y", "axe-wireframes.json"), 0],
+  [w("wis", "y", "axe-build.json"), 0],
+  [w("wis", "y", "ui-spec.md"), 2],
+  [w("wis", "y", "wireframes", "pages.js"), 2],
+  [w("wis", "y", "clinical-safety.md"), 2],
+  [ds("src", "x.scss"), 2],
+];
+for (const [p, want] of a11yCases) {
+  const got = checkWrite({ tool_name: "Write", cwd: root, tool_input: { file_path: p } }, "accessibility-reviewer", root) ? 2 : 0;
+  expect("a11y-reviewer write " + p.replace(root, "<factory>"), got, want);
+}
+
+const clinicalCases = [
+  [w("cypris", "z", "clinical-safety.md"), 0],
+  [w("cypris", "z", "a11y-review.md"), 2],
+  [w("cypris", "z", "ui-spec.md"), 2],
+  [w("cypris", "z", "request.md"), 2],
+  [ds("src", "x.scss"), 2],
+];
+for (const [p, want] of clinicalCases) {
+  const got = checkWrite({ tool_name: "Edit", cwd: root, tool_input: { file_path: p } }, "clinical-reviewer", root) ? 2 : 0;
+  expect("clinical-reviewer write " + p.replace(root, "<factory>"), got, want);
+}
+
+/* Workspace mode (--workspace): allows factory files, blocks sibling repos, _design-system and .git. */
+const workspaceCases = [
+  [path.join(root, "AGENTS.md"), 0],
+  [w("wis", "y", "request.md"), 0],
+  ["C:\\Users\\jo126787\\Documents\\GitHub\\nhsw-component-library\\src\\x.scss", 2],
+  [w("_design-system", "v1.4.0", "src", "x.scss"), 2],
+  [path.join(root, ".git", "config"), 2],
+];
+for (const [p, want] of workspaceCases) {
+  const got = checkWrite({ tool_name: "Edit", cwd: root, tool_input: { file_path: p } }, "workspace", root) ? 2 : 0;
+  expect("workspace write " + p.replace(root, "<factory>"), got, want);
+}
+
+/* Shell file-write bypass checks across developer, tester, reviewer and workspace modes. */
+const shellWriteCases = [
+  ["developer", 'node -e "fs.writeFileSync(\'specs/bad.js\', \'x\')"', 2],
+  ["developer", "echo hacked > work/design-system/x/ui-spec.md", 2],
+  ["developer", "Set-Content -Path work/design-system/x/build/design-system/specs/x.test.js -Value bad", 2],
+  ["developer", "cp foo.js work/design-system/x/build/design-system/specs/x.test.js", 2],
+  ["developer", "npm test && npm run build:css", 0],
+  ["developer", "node .claude/skills/build-in-design-system/scripts/make-patch.js design-system/x > $null", 0],
+  ["tester", "cp work/design-system/x/build/design-system/specs/x.test.js work/design-system/x/build/baseline/specs/x.test.js", 0],
+  ["tester", "cp work/design-system/x/build/design-system/specs/x.test.js work/design-system/x/build/design-system/src/x.js", 2],
+  ["clinical-reviewer", "echo ok > work/cypris/z/ui-spec.md", 2],
+  ["workspace", "Set-Content -Path ../nhsw-component-library/src/x.scss -Value bad", 2],
+  ["workspace", "node .claude/skills/deliver-story/scripts/status.js", 0],
+];
+for (const [mode, cmd, want] of shellWriteCases) {
+  const got = checkWrite({ tool_name: "Bash", cwd: root, tool_input: { command: cmd } }, mode, root) ? 2 : 0;
+  expect(`shell [${mode}] ${cmd}`, got, want);
+}
+
+expect("cli claude dev shell write block", spawnHook(writeHook, { tool_name: "Bash", cwd: root, tool_input: { command: "echo x > work/design-system/x/ui-spec.md" } }, ["--developer"]).status, 2);
+expect("cli agy workspace external write deny", JSON.parse(spawnHook(writeHook, { hookEventName: "PreToolUse", cwd: root, toolCall: { name: "edit_file", args: { Path: path.resolve(root, "..", "nhsw-component-library", "src", "x.scss") } } }, ["--workspace"]).stdout || "{}").decision === "deny" ? 2 : 0, 2);
+
 console.log(bad ? `\n${bad} FAILED` : "\nAll hook checks passed");
 process.exit(bad ? 1 : 0);

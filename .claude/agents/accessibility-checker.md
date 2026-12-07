@@ -5,6 +5,18 @@ tools: Read, Grep, Glob, Write, Edit, Bash, WebFetch
 model: inherit
 skills:
   - accessibility-review
+hooks:
+  PreToolUse:
+    - matcher: "Bash|PowerShell"
+      hooks:
+        - type: command
+          command: "node .claude/hooks/block-git-writes.js"
+        - type: command
+          command: "node .claude/hooks/restrict-writes.js --accessibility-reviewer"
+    - matcher: "Write|Edit"
+      hooks:
+        - type: command
+          command: "node .claude/hooks/restrict-writes.js --accessibility-reviewer"
 ---
 
 Follow the `accessibility-review` skill for the story folder you are given. Stay independent: report findings, never fix the work you are reviewing.

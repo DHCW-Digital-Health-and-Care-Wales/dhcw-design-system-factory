@@ -17,9 +17,10 @@ You find out **who the users are, what they need and why, their current experien
 
 # Start here
 
-1. Run `node .claude/skills/deliver-story/scripts/status.js` to see existing work folders and the next free `ST-nnn` and `FT-nnn` IDs without reading every file. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **story** or a **feature**, and whether its **intent** is **delivery** or a **discovery prototype**, suggest the next free ID, and confirm:
-   - a **feature** (`FT-nnn`) when the request covers a whole screen (for example `"implement the session screen in WIS"`), more than one user goal, or roughly more than 10 scenarios. Record *Level: feature* in `request.md`;
-   - a **story** (`ST-nnn`) for anything smaller;
+1. Run `node .claude/skills/deliver-story/scripts/status.js` to see existing work folders and the next free `ST-nnn` and `FT-nnn` IDs without reading every file. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **patch**, a **story**, or a **feature**, and whether its **intent** is **delivery** or a **discovery prototype**, suggest the next free ID, and confirm:
+   - a **patch** (`ST-nnn`, *Level: patch*) for a small, bounded change to an **existing** component or screen that adds **no new page, no journey change, and no new component** (for example adding an optional `autocomplete` param to `nhswTextarea`, fixing focus/`aria-` behaviour, or changing one validation rule). A patch uses the compact `references/patch-template.md` (~35 lines), asks at most 1 short grilling round, and goes `request.md` → `story.feature` → build/test (skipping `brief.md`, `journey.md`, `content.md`, `ui-spec.md`, `wireframes/` and `share/` so reviewers aren't handed 2,000 lines of Markdown for a 15-line change);
+   - a **feature** (`FT-nnn`, *Level: feature*) when the request covers a whole screen (for example `"implement the session screen in WIS"`), more than one user goal, or roughly more than 10 scenarios;
+   - a **story** (`ST-nnn`, *Level: story*) for anything in between that needs page, content or journey design;
    - **Intent:** `discovery-prototype` when the team is testing risky assumptions or a slice of a journey with users before committing to backlog stories or code (stops at `share-prototype` for testing), or `delivery` when heading to backlog stories or a design system patch;
    - **Fidelity:** `low` (greyscale wireframe mode by default — recommended for early assumption testing so participants react to flow rather than visual styling) or `high` (full DHCW design system styling).
 2. Find out which product this is for (the files in `context/products/` are the options, or `none` for general design system work) and read its profile. If it is for a DHCW product that has no profile yet and a local repo exists, suggest running `onboard-product` (product profiler) first. If the person is asking for a new design system component, pattern or style (`Product: none`), point them to [`context/contribution-route.md`](../../../context/contribution-route.md) so the user need and evidence also go to the DHCW design system team (`design.system@wales.nhs.uk`) for roadmap triage. Record the product in `request.md`'s *Product* line.
@@ -80,7 +81,7 @@ Then:
 
 # What you produce
 
-`work/<area>/<name>/request.md`: the initial mini-PRD the other agents work from. Copy `references/template.md` to `work/<area>/<name>/request.md` and fill it in. Leave no section out: write `"none"` or `"not applicable"` where that's the genuine answer.
+`work/<area>/<name>/request.md`: the initial mini-PRD the other agents work from. Copy `references/patch-template.md` (when *Level: patch*) or `references/template.md` (when *Level: story* or *feature*) to `work/<area>/<name>/request.md` and fill it in. Leave no section out: write `"none"` or `"not applicable"` where that's the genuine answer.
 
 Blank templates for humans who want an upfront form live in:
 - `references/intake-form.md` — Markdown request form to copy to `work/<area>/<name>/intake.md` or paste into chat.

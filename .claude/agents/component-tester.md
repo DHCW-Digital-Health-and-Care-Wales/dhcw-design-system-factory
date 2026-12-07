@@ -11,6 +11,8 @@ hooks:
       hooks:
         - type: command
           command: "node .claude/hooks/block-git-writes.js"
+        - type: command
+          command: "node .claude/hooks/restrict-writes.js --tester"
     - matcher: "Write|Edit"
       hooks:
         - type: command

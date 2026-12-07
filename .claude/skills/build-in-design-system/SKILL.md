@@ -29,7 +29,8 @@ This skill changes code. Run it through the `component-builder` agent, whose hoo
 **Stories split from a feature.** For `work/<area>/<name>/stories/<story-name>/`, the story's own files are `story.feature` and `story.md` in that folder; the design (`brief.md`, `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`) is in the feature folder two levels up, and covers the whole screen. Build or test only what this story's scenarios and `story.md` list. Use `<area>/<name>/stories/<story-name>` as the story ID in the scripts, and the story folder wherever this skill says `work/<area>/<name>/`.
 
 From `work/<area>/<name>/`:
-- `story.feature`, `brief.md`, `journey.md`, `ui-spec.md`, `a11y-review.md` and `wireframes/`. The spec is the design. The wireframes show what it should look like. The accessibility review lists what must hold.
+- **Standard story or split story:** `story.feature`, `brief.md`, `journey.md`, `ui-spec.md`, `a11y-review.md` and `wireframes/`. The spec is the design. The wireframes show what it should look like. The accessibility review lists what must hold.
+- **Fast-lane patch (`Level: patch` in `request.md`):** `request.md` and `story.feature` only (`brief.md`, `journey.md`, `content.md`, `ui-spec.md` and `wireframes/` are intentionally omitted). Run `setup-workspace.js <story-id> --baseline` so before-and-after checks have a baseline copy.
 - For a proposal (a new component), the spec's "proposed component" section is your brief.
 
 Plus:

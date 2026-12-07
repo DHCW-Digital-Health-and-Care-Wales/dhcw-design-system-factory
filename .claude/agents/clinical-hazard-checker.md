@@ -5,6 +5,18 @@ tools: Read, Grep, Glob, Write, Edit
 model: inherit
 skills:
   - clinical-safety-review
+hooks:
+  PreToolUse:
+    - matcher: "Bash|PowerShell"
+      hooks:
+        - type: command
+          command: "node .claude/hooks/block-git-writes.js"
+        - type: command
+          command: "node .claude/hooks/restrict-writes.js --clinical-reviewer"
+    - matcher: "Write|Edit"
+      hooks:
+        - type: command
+          command: "node .claude/hooks/restrict-writes.js --clinical-reviewer"
 ---
 
 Follow the `clinical-safety-review` skill for the story or feature folder you are given. Stay independent: report hazards and missing controls for a Clinical Safety Officer to review, and never edit the design or code you are reviewing.

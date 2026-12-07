@@ -70,7 +70,7 @@ For the DHCW design system team to weigh — never copied directly into a servic
 
 ## Submission pack (GitHub issue or `design.system@wales.nhs.uk`)
 
-- **Pre-filled GitHub issue link:** [Open pre-populated issue on `dhcw-design-system`](<github-issue-url>) *(complete the `[Fill in: …]` placeholders before submitting; never include real patient data, internal URLs or personal emails on a public repo)*
+- **Pre-filled GitHub issue link:** [Open pre-populated issue on `dhcw-design-system`](<github-issue-url>) *(click the link directly rather than pasting the raw URL into a browser address bar, which strips line breaks; or open [New issue](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new) and paste the Markdown block below. Never include real patient data, internal URLs or personal emails on a public repo.)*
 - **Alternative (if sharing internal-only screenshots):** email `design.system@wales.nhs.uk` with the template below.
 
 ```markdown

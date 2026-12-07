@@ -108,20 +108,32 @@ let tableCandidate = flags.candidate;
 const gapsSec = sourceSpec.split(/^##+\s+Gaps\b/im)[1];
 if (gapsSec) {
   const gapsBody = gapsSec.split(/^##+\s+/m)[0];
+  const hasTypeCol = /\|\s*Need\s*\|\s*Gap type/i.test(gapsBody);
   const words = gapName.split("-").filter((w) => w.length > 2);
   for (const line of gapsBody.split(/\r?\n/)) {
     if (!line.trim().startsWith("|") || /---/.test(line) || /\|\s*Need\s*\|/i.test(line)) continue;
     if (words.some((w) => line.toLowerCase().includes(w))) {
       const cols = line.split("|").map((c) => c.trim()).filter(Boolean);
+      const closestIdx = hasTypeCol ? 2 : 1;
+      const candIdx = hasTypeCol ? 3 : 2;
       if (!tableNeed && cols[0]) tableNeed = cols[0];
-      if (!tableClosest && cols[1]) tableClosest = cols[1];
-      if (!tableCandidate && cols[2]) tableCandidate = cols[2];
+      if (!tableClosest && cols[closestIdx]) tableClosest = cols[closestIdx];
+      if (!tableCandidate && cols[candIdx]) tableCandidate = cols[candIdx];
       break;
     }
   }
 }
 
-const storyId = nextFreeStoryId();
+const outDir = path.join(WORK_ROOT, "design-system", gapName);
+const outPath = path.join(outDir, "request.md");
+const existingOutId = extractExistingId(outPath);
+
+function extractExistingId(p) {
+  const m = readText(p).match(/^#\s*(ST-\d+)\b/m);
+  return m ? m[1] : null;
+}
+
+const storyId = existingOutId || nextFreeStoryId();
 const dsTag = typeof readDsTag === "function" ? readDsTag() : "v1.4.0";
 const today = new Date().toISOString().slice(0, 10);
 const shortTitle = flags.title || gapName.split("-").map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
@@ -130,9 +142,14 @@ const closestText = tableClosest || "Checked component registry and tokens; none
 const candidateText = tableCandidate || "To be reviewed by the DHCW design system team against NHS.UK, GOV.UK and W3C ARIA patterns.";
 const serviceLabel = product !== "none" ? product.toUpperCase() : sourceRel;
 
+const strictEncode = (s) => encodeURIComponent(String(s || "")).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+
 const ghIssueTitle = `Proposal (${flags.type}): ${shortTitle}`;
+/* Join with CRLF (%0D%0A) and use bold section headings rather than leading ## hashes:
+ * pasting a URL into Chrome/Edge's address bar (or an SSO redirect) can strip encoded newlines,
+ * which would otherwise turn everything after a leading ## into one giant heading. */
 const ghIssueBody = [
-  "## Summary of user need",
+  "**Summary of user need**",
   needSummary,
   "",
   `- **Gap type:** ${flags.type}`,
@@ -140,22 +157,22 @@ const ghIssueBody = [
   `- **Design system version checked:** \`${dsTag}\``,
   `- **DHCW service or team:** ${serviceLabel}`,
   "",
-  "## Why existing DHCW design system items cannot meet this need",
+  "**Why existing DHCW design system items cannot meet this need**",
   `- **Existing items checked:** ${closestText}`,
   "- **What goes wrong for users if forced into existing items:** [Fill in: concrete usability, accessibility, clinical safety or Welsh impact]",
   `- **Candidate public-sector reference:** ${candidateText}`,
   "",
-  "## Users, context and evidence",
+  "**Users, context and evidence**",
   "- **Who needs this and how often:** [Fill in: user group, setting, frequency]",
   "- **Evidence or other DHCW services sharing this need:** [Fill in: research findings, support tickets, incidents, or 'Discovery assumption']",
   "",
-  "## Accessibility, inclusion and Welsh/English",
+  "**Accessibility, inclusion and Welsh/English**",
   "- **Access and inclusion considerations:** [Fill in: keyboard, screen readers, voice control, 400% zoom, shared screen]",
   "- **Welsh and English considerations:** [Fill in: parameterised strings, plural forms, longer Welsh labels]",
   "",
-  "> Public repository reminder: never include real patient details, NHS numbers, internal URLs or personal staff emails.",
-].join("\n");
-const ghIssueUrl = `https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new?title=${encodeURIComponent(ghIssueTitle)}&body=${encodeURIComponent(ghIssueBody)}`;
+  "_Public repository reminder: never include real patient details, NHS numbers, internal URLs or personal staff emails._",
+].join("\r\n");
+const ghIssueUrl = `https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new?title=${strictEncode(ghIssueTitle)}&body=${strictEncode(ghIssueBody)}`;
 
 let content = readText(TEMPLATE_PATH);
 content = content
@@ -181,9 +198,6 @@ content = content
   .replace(/<NHS\.UK \/ GOV\.UK \/ ARIA or none>/g, candidateText)
   .replace(/- \*\*NHS\.UK \/ GOV\.UK \/ MOJ \/ W3C ARIA candidate:\*\* …/, `- **NHS.UK / GOV\.UK / MOJ / W3C ARIA candidate:** ${candidateText}`);
 
-const outDir = path.join(WORK_ROOT, "design-system", gapName);
-const outPath = path.join(outDir, "request.md");
-
 if (flags.dryRun) {
   console.log(`[dry-run] Would write ${path.relative(FACTORY_ROOT, outPath).split(path.sep).join("/")} (${storyId}, ${flags.type})\n`);
   console.log(content);
@@ -199,7 +213,7 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(outPath, content, "utf8");
 console.log(`Created design system ${flags.type} request: work/design-system/${gapName}/request.md (${storyId})`);
 console.log("Next steps:");
-console.log(`  1. Open the pre-populated GitHub issue link in work/design-system/${gapName}/request.md (fill in the [Fill in: ...] placeholders), or email design.system@wales.nhs.uk if attaching internal screenshots.`);
-console.log(`     ${ghIssueUrl}`);
+console.log(`  1. Ctrl+click "Open pre-populated issue" inside work/design-system/${gapName}/request.md (or click the link inside the wireframe .wf-gap box) — do not copy-paste the encoded URL into a browser address bar, as browsers strip line breaks pasted into the address bar.`);
+console.log(`     Alternatively, open https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new and paste the Markdown block from work/design-system/${gapName}/request.md (or email design.system@wales.nhs.uk if attaching internal screenshots).`);
 console.log(`  2. Keep a visible .wf-gap placeholder in work/${sourceRel}/wireframes/ (never invent components or styles).`);
 console.log(`  3. If building the ${flags.type} in this factory, run grill-request on design-system/${gapName} first.`);

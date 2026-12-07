@@ -44,6 +44,7 @@ if (!filePath) {
 
 const text = fs.readFileSync(filePath, "utf8");
 const isClarifiedRequest = /Agent:\s*Request clarifier\s*\(`grill-request`\)/i.test(text) || /^##\s+Original request/im.test(text);
+const isPatchLevel = /\*\*Level:\*\*\s*patch\b/i.test(text);
 
 function wordCount(s) {
   return (s.replace(/[`>*_#\-|\[\]()]/g, " ").trim().match(/\S+/g) || []).length;
@@ -93,7 +94,14 @@ for (const m of text.matchAll(/\b(\d{3})[\s-]?(\d{3})[\s-]?(\d{4})\b/g)) {
   issues.push({ area: "Privacy check", reason: `Possible 10-digit identifier "${m[0]}" — verify it is fictional (never record real NHS numbers).` });
 }
 
-/* 3. Check the 6 core DHCW UCD themes against thin-answer smells. */
+/* 3. For Level: patch (fast lane), check the 3 compact patch sections instead of all 6 discovery themes. */
+const PATCH_THEMES = [
+  { name: "The need and change", headingRe: /the need|change/i, fallbackRe: /\b(existing|change|affected)\b/i, minWords: 10 },
+  { name: "Scope and rules", headingRe: /scope|rules/i, fallbackRe: /\b(target component|in:|out:)\b/i, minWords: 10 },
+  { name: "Safety, accessibility and Welsh impact", headingRe: /clinical safety|accessibility|welsh/i, fallbackRe: /\b(wcag|welsh|safety|no text change)\b/i, minWords: 8 },
+];
+
+/* 4. Check the 6 core DHCW UCD themes against thin-answer smells (full story/feature). */
 const THEMES = [
   {
     name: "Users and frequency",
@@ -173,7 +181,8 @@ const THEMES = [
   },
 ];
 
-for (const theme of THEMES) {
+const activeThemes = isPatchLevel ? PATCH_THEMES : THEMES;
+for (const theme of activeThemes) {
   const matched = sections.filter((s) => theme.headingRe.test(s.heading));
   const combined = matched.length
     ? matched.map((s) => s.text).join("\n")
@@ -218,10 +227,10 @@ if (asJson) {
   process.exit(issues.length ? 1 : 0);
 }
 
-console.log(`Intake quality check: ${result.file} (${isClarifiedRequest ? "clarified request.md" : "raw intake — needs grill-request -> request.md"})`);
-if (solid.length) console.log(`Solid (${solid.length}/6): ${solid.join(", ")}`);
+console.log(`Intake quality check: ${result.file} (${isPatchLevel ? "Level: patch" : isClarifiedRequest ? "clarified request.md" : "raw intake — needs grill-request -> request.md"})`);
+if (solid.length) console.log(`Solid (${solid.length}/${activeThemes.length}): ${solid.join(", ")}`);
 if (!issues.length) {
-  console.log("All 6 UCD themes have substantive answers.");
+  console.log(`All ${activeThemes.length} required ${isPatchLevel ? "patch" : "UCD"} themes have substantive answers.`);
   process.exit(0);
 }
 console.log(`\nFollow-up needed (${issues.length}):`);

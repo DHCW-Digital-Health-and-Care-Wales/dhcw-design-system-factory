@@ -141,6 +141,7 @@ function createKit({ ds, out, tag }) {
       ? { name: opts, type: "component", need: maybeNeed || "" }
       : Object.assign({ type: "component", need: "", closest: "", service: "", requestPath: "" }, opts || {});
     const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const strictEncode = (s) => encodeURIComponent(String(s || "")).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
     const rawName = String(info.name || "gap");
     const rawKind = String(info.type || "component");
     const slug = esc(rawName);
@@ -148,8 +149,10 @@ function createKit({ ds, out, tag }) {
     const reqRef = esc(info.requestPath || `work/design-system/${slug}/request.md`);
     const needHtml = info.need ? ` ${esc(info.need)}` : "";
     const issueTitle = `Proposal (${rawKind}): ${rawName}`;
+    /* Use CRLF (%0D%0A) and bold section labels (never leading ## hashes, which turn the whole body
+     * into one giant heading if a browser address bar or SSO redirect strips line breaks). */
     const issueBody = [
-      "## Summary of user need",
+      "**Summary of user need**",
       info.need || "[Fill in: describe what users are trying to achieve, in plain user terms]",
       "",
       `- **Gap type:** ${rawKind}`,
@@ -157,22 +160,22 @@ function createKit({ ds, out, tag }) {
       `- **Design system version checked:** ${tag}`,
       `- **DHCW service or team:** ${info.service || "[Fill in: product or team, e.g. WIS / CYPrIS / PRISM]"}`,
       "",
-      "## Why existing DHCW design system items cannot meet this need",
+      "**Why existing DHCW design system items cannot meet this need**",
       `- **Existing items checked:** ${info.closest || "[Fill in: e.g. nhswTable, nhswRadios, nhswSummaryList]"}`,
       "- **What goes wrong for users if forced into existing items:** [Fill in: usability, accessibility, clinical safety or Welsh impact]",
       "",
-      "## Users, context and evidence",
+      "**Users, context and evidence**",
       "- **Who needs this and how often:** [Fill in: user group, setting, frequency]",
       "- **Evidence or other DHCW services sharing this need:** [Fill in: research, tickets, incidents, or 'Discovery assumption']",
       "",
-      "## Accessibility, inclusion and Welsh/English",
+      "**Accessibility, inclusion and Welsh/English**",
       "- **Access and inclusion considerations:** [Fill in: keyboard, screen readers, zoom, shared screen]",
       "- **Welsh and English considerations:** [Fill in: parameterised strings, plural forms, longer Welsh labels]",
       "",
-      "> Public repository reminder: never include real patient details, NHS numbers, internal URLs or personal staff emails.",
-    ].join("\n");
-    const ghUrl = `https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
-    const mailUrl = `mailto:design.system@wales.nhs.uk?subject=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+      "_Public repository reminder: never include real patient details, NHS numbers, internal URLs or personal staff emails._",
+    ].join("\r\n");
+    const ghUrl = `https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new?title=${strictEncode(issueTitle)}&body=${strictEncode(issueBody)}`;
+    const mailUrl = `mailto:design.system@wales.nhs.uk?subject=${strictEncode(issueTitle)}&body=${strictEncode(issueBody)}`;
     return `<div class="wf-gap" role="region" aria-label="Design system gap: ${slug}">`
       + `<strong>Design system gap (${kind}: <code>${slug}</code>).</strong>${needHtml} `
       + `No ${kind} in DHCW design system ${esc(tag)} meets this need yet, so nothing has been invented here. `

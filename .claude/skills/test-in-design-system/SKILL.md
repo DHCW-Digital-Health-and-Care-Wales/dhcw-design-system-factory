@@ -29,10 +29,8 @@ This skill changes test files. Run it through the `component-tester` agent, whos
 
 From `work/<area>/<name>/`:
 - `story.feature`: every scenario, with its `@automated` or `@manual` tag.
-- `journey.md` and `ui-spec.md`: their "design checks" and "journey checks" Gherkin.
-- `a11y-review.md`: its accessibility scenarios.
+- `journey.md`, `ui-spec.md`, `a11y-review.md` and `wireframes/` *(when present — omitted on `Level: patch`, where `request.md` and `story.feature` define the full change)*.
 - `build/dev-notes.md`: what the component builder built, where it deviated from the spec, and which existing tests need updating.
-- `wireframes/`: what it should look like.
 
 Plus:
 - `../build-in-design-system/references/codebase-map.md`: **read its section 5 (tests) and section 7 (commands) first.**

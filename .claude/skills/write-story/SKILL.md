@@ -25,9 +25,12 @@ If `request.md` doesn't say who the user is, what they're trying to achieve, or 
 - **Validation prototype** (`Intent: discovery-prototype`, `Fidelity: high`): full scenario coverage for the journey slice or screen being validated ahead of user research and CSO review.
 - **Delivery** (`Intent: delivery`, `Fidelity: high`): full INVEST / whole-screen scenario coverage ready for story splitting or build.
 
+**Patches (`Level: patch` — fast lane):**
+- When `request.md` sets `**Level:** patch` (a small, bounded change with no new page, journey change or new component), write **only `story.feature`** (1 to 5 focused scenarios proving the change and regression safety) and **skip `brief.md`** — downstream steps go straight to build and test (or backlog hand-off). If while writing the scenarios you discover the change actually needs a new page, component or multi-page flow, stop and raise `**Blocking:** escalate from Level: patch to Level: story`.
+
 # What you produce
 
-Copy `references/story-template.feature` to `work/<area>/<name>/story.feature` and `references/brief.md` to `work/<area>/<name>/brief.md`, and fill them in.
+Copy `references/story-template.feature` to `work/<area>/<name>/story.feature` and (unless `Level: patch`) `references/brief.md` to `work/<area>/<name>/brief.md`, and fill them in.
 
 In `work/<area>/<name>/`:
 
