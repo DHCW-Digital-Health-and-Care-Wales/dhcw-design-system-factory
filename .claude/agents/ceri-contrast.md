@@ -2,7 +2,7 @@
 name: ceri-contrast
 description: Ceri Contrast, the accessibility specialist. Reviews journeys, specs, wireframes and built pages against WCAG 2.2 AA, runs axe-core and lists the manual checks still owed. Runs the accessibility-review skill as an independent reviewer. Use after Wendy (design review) and after the build (audit), or when asked about accessibility, WCAG, contrast or axe.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebFetch
-model: opus
+model: inherit
 skills:
   - accessibility-review
 ---

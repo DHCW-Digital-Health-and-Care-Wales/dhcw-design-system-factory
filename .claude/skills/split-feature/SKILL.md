@@ -17,7 +17,8 @@ You don't write new behaviour, choose components or change wording. You decide *
 From `work/<area>/<name>/`:
 - `request.md` and `brief.md`: who, why, scope, risk.
 - `feature.feature`: every scenario for the whole screen, grouped by `Rule:`. **This is what you distribute.**
-- `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md`: the reviewed design. Each story points at the parts of it that it delivers.
+- `journey.md`, `content.md`, `ui-spec.md`, `wireframes/`, `a11y-review.md` (and `clinical-safety.md`, if present): the reviewed design. Each story points at the parts of it that it delivers.
+- `legacy-spec.md`, if present (legacy modernisation): carry its coexistence and parallel-running constraints (section 8) into `feature.md` *Risks*, and check whether section 7 + `request.md` call for an enabling API story.
 - `share/<name>-wireframes.html`, if it exists: what reviewers saw.
 
 **Don't start** if the design review hasn't happened, or if any file ends with a **Blocking** open question. Say what's blocking and stop.
@@ -64,10 +65,11 @@ In `work/<area>/<name>/stories/<story-name>/`, one folder per story:
 3. **`story.md`**, from `references/story-template.md`: the story ready to paste into Azure DevOps (title, description, acceptance criteria, design links, notes for developers and testers).
 4. **`wis-features.md`**, for WIS only: the story's `@automated` scenarios rewritten in WIS SpecFlow style, as `context/products/wis.md` describes (one file per story, not per feature).
 
-Then check coverage:
+Then check coverage (and legacy parity, if `legacy-spec.md` exists):
 
 ```bash
 node .claude/skills/split-feature/scripts/coverage.js work/<area>/<name>
+node .claude/skills/characterise-legacy/scripts/parity.js work/<area>/<name>
 ```
 
 It fails if a scenario from `feature.feature` is in no story, in more than one, or renamed, or if a story has a scenario the feature doesn't. Fix the split, not the script's output.

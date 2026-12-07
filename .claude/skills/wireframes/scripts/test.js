@@ -19,8 +19,8 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { FACTORY_ROOT, readDsTag, findDesignSystem, toFileUrl } = require("../../../lib/design-system");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const dirArg = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
@@ -30,26 +30,29 @@ if (!dirArg) {
 }
 
 const DIR = path.resolve(dirArg);
-const DS = path.resolve(option("--ds") || path.join(FACTORY_ROOT, "..", "nhsw-component-library"));
 const SHOTS = path.resolve(option("--shots") || path.join(DIR, "..", "wireframe-shots"));
-let tag = option("--tag");
+const tag = option("--tag") || readDsTag(FACTORY_ROOT);
 if (!tag) {
-  const notes = fs.readFileSync(path.join(FACTORY_ROOT, "context", "dhcw-design-system.md"), "utf8");
-  const match = notes.match(/DS_TAG`\):\*\*\s*`(v\d+\.\d+\.\d+[^`]*)`/);
-  if (!match) { console.error("Couldn't find DS_TAG in context/dhcw-design-system.md. Pass --tag."); process.exit(2); }
-  tag = match[1];
+  console.error("Couldn't find DS_TAG in context/dhcw-design-system.md. Pass --tag.");
+  process.exit(2);
 }
+const DS = findDesignSystem({
+  explicit: option("--ds"),
+  factoryRoot: FACTORY_ROOT,
+  tag,
+  required: ["preview/dist/nhsw.css", "node_modules/playwright"],
+});
 
 let chromium;
 try { ({ chromium } = require(path.join(DS, "node_modules", "playwright"))); }
-catch { console.error(`Playwright isn't installed in ${DS}.\nRun "npm ci" in it (and "npx playwright install chromium"), or pass --ds <folder>.`); process.exit(2); }
+catch { try { ({ chromium } = require("playwright")); } catch { console.error(`Playwright isn't installed in ${DS}.\nRun "npm ci" in it (and "npx playwright install chromium"), or pass --ds <folder>.`); process.exit(2); } }
 
 fs.mkdirSync(SHOTS, { recursive: true });
 const CDN = `https://cdn.jsdelivr.net/gh/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system@${tag}/`;
 const pages = fs.readdirSync(DIR).filter((f) => f.endsWith(".html")).sort();
 let failures = 0;
 const fail = (m) => { failures++; console.log("  FAIL:", m); };
-const url = (file) => "file://" + path.join(DIR, file);
+const url = (file) => toFileUrl(path.join(DIR, file));
 
 (async () => {
   const browser = await chromium.launch();

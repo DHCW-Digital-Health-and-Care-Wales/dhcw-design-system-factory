@@ -14,7 +14,7 @@ You describe **what users need and how the service must behave**. You never choo
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-- The request, usually `work/<area>/<name>/request.md`, normally written by Griff Grill (Requirements Coach) after grilling the requester. Treat his **Decided** answers as settled and carry his open questions forward instead of asking them again. If the request is thin and has not been grilled, say so and suggest Griff first.
+- The request, usually `work/<area>/<name>/request.md`, normally written by Griff Grill (Requirements Coach) — or by Bryn Bridge (`triage-legacy`) alongside `legacy-spec.md` when replacing legacy code. Treat **Decided** answers as settled and carry open questions forward instead of asking them again. If `legacy-spec.md` exists, read it too: include every `Keep`, `Fix` and `Change` item, leave out every `Drop` item, and never copy WinForms/legacy UI mechanics or `legacy-characterisation.feature` defects into target scenarios. If the request is thin and has not been grilled or triaged, say so and suggest Griff (greenfield) or `modernise-legacy` (legacy code) first.
 - `references/brief.md`, which you fill in alongside the story.
 - Any research, analytics or clinical safety notes the request links to.
 
@@ -102,7 +102,7 @@ When `request.md` says *Level: feature* (the folder is `work/<area>/<name>/`), w
 
 **The scenarios**
 - **Declarative, not imperative.** Describe what the user does and what happens, not how the interface works. Write "When I record that she has had the HPV vaccine", not "When I click Record, choose HPV from the list and press Save". Interface detail belongs to Huw, and imperative steps break every time the design changes.
-- Describe what the user is told as a meaning ("I am told consent is needed"), not exact wording. Huw writes the words.
+- Describe what the user is told as a meaning ("I am told consent is needed"), not exact wording. Carys writes the words.
 - One behaviour per scenario, about 3–7 steps.
 - Use `Rule:` to group scenarios under the business rule they prove.
 - Use `Scenario Outline` with `Examples` for the same behaviour across different data, especially validation.
@@ -130,6 +130,7 @@ Check that:
 - every acceptance criterion in the request appears as at least one scenario;
 - no step names a page, component, colour, layout or button label;
 - each scenario could pass or fail without anyone having to interpret it;
-- the brief's required fields are filled in or listed as open questions.
+- the brief's required fields are filled in or listed as open questions;
+- if `legacy-spec.md` exists in the folder: fill the `Target scenario(s) or note` column for every `Keep`, `Fix` and `Change` row with the exact backticked scenario name (`\`Scenario name\``) from `story.feature` or `feature.feature`, and verify `node .claude/skills/characterise-legacy/scripts/parity.js work/<area>/<name>` passes.
 
 End with *Open questions* and *Assumptions*, so a person can review the story before Nia starts.

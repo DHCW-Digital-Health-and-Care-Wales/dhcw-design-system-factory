@@ -22,8 +22,8 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { FACTORY_ROOT, readDsTag, findDesignSystem } = require("../../../lib/design-system");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const target = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
@@ -39,14 +39,17 @@ if (!fs.existsSync(path.join(wfDir, "index.html"))) {
   process.exit(2);
 }
 const storyId = path.relative(path.join(FACTORY_ROOT, "work"), storyDir).split(path.sep).filter((p) => p !== "stories").pop() || path.basename(storyDir);
-const DS = path.resolve(option("--ds") || path.join(FACTORY_ROOT, "..", "nhsw-component-library"));
-let tag = option("--tag");
+const tag = option("--tag") || readDsTag(FACTORY_ROOT);
 if (!tag) {
-  const notes = fs.readFileSync(path.join(FACTORY_ROOT, "context", "dhcw-design-system.md"), "utf8");
-  const m = notes.match(/DS_TAG`\):\*\*\s*`(v\d+\.\d+\.\d+[^`]*)`/);
-  if (!m) { console.error("Couldn't find DS_TAG in context/dhcw-design-system.md. Pass --tag."); process.exit(2); }
-  tag = m[1];
+  console.error("Couldn't find DS_TAG in context/dhcw-design-system.md. Pass --tag.");
+  process.exit(2);
 }
+const DS = findDesignSystem({
+  explicit: option("--ds"),
+  factoryRoot: FACTORY_ROOT,
+  tag,
+  required: ["preview/dist/nhsw.css"],
+});
 const CDN = `https://cdn.jsdelivr.net/gh/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system@${tag}/`;
 const out = path.resolve(option("--out") || path.join(storyDir, "share", `${storyId}-wireframes.html`));
 

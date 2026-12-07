@@ -6,9 +6,9 @@ Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.m
 
 ## 1. Story  *(Required)*
 
-- **Story ID:**
+- **Story ID:** (`ST-nnn`, or `FT-nnn` for a feature)
 - **Product:** (a file name in `context/products/`, or none) and its work item ID, if one exists
-- **Story file:** `work/<area>/<name>/story.feature`
+- **Story file:** `work/<area>/<name>/story.feature` (or `feature.feature` for a feature)
 - **As a** … **I need to** … **so that** … (copied from the feature description)
 
 ## 2. Users and context  *(Required)*
@@ -58,4 +58,4 @@ Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.m
 
 ### What happens next
 
-Nia Navigation maps the journey (`journey.md`), Huw Eye designs each page (`ui-spec.md`), Wendy Wireframe builds clickable wireframes (`wireframes/`) and Ceri Contrast reviews accessibility (`a11y-review.md`). Sion Sass (Component Developer) then builds it in a fresh copy of the design system, and Tesni Test (Quality Assurer) writes and runs the tests. Nothing is committed or pushed by the agents: a person reviews the patch.
+Nia Navigation maps the journey (`journey.md`), Carys Copy writes the English and Welsh wording (`content.md`), Huw Eye designs each page (`ui-spec.md`), Wendy Wireframe builds clickable wireframes (`wireframes/`), Ceri Contrast reviews accessibility (`a11y-review.md`), Seren Safety reviews clinical hazards where patient care is affected (`clinical-safety.md`), and Wendy bundles an offline file to share (`share/`). After design review, features are split into stories by Ffion Feature (`split-feature`), and design-system work goes to Sion Sass (Component Developer) and Tesni Test (Quality Assurer). Nothing is committed or pushed by the agents: a person reviews the patch or backlog hand-off.

@@ -14,14 +14,18 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { FACTORY_ROOT, findDesignSystem, toFileUrl } = require("../../../lib/design-system");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const fileArg = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
 if (!fileArg) { console.error("Usage: node .claude/skills/share-prototype/scripts/check.js <file.html> [--ds <folder>] [--shots <folder>]"); process.exit(2); }
 const FILE = path.resolve(fileArg);
-const DS = path.resolve(option("--ds") || path.join(FACTORY_ROOT, "..", "nhsw-component-library"));
+const DS = findDesignSystem({
+  explicit: option("--ds"),
+  factoryRoot: FACTORY_ROOT,
+  required: ["node_modules/playwright"],
+});
 const SHOTS = path.resolve(option("--shots") || path.join(path.dirname(FILE), "shots"));
 
 let chromium;
@@ -58,7 +62,7 @@ async function checkDoc(frameOrPage, label, width) {
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error" && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) errors.push(m.text()); });
-    await page.goto("file://" + FILE);
+    await page.goto(toFileUrl(FILE));
     await page.waitForTimeout(1000);
     const isBundle = await page.locator("#wfb-pages").count();
     if (isBundle) {

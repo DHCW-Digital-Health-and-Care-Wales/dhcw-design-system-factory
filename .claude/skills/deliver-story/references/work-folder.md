@@ -4,7 +4,9 @@ Everything for one story sits in one folder, grouped by area and given a short n
 
 ```
 work/<area>/<name>/
-  request.md         grill-request: the clarified request, with the original wording kept in it
+  legacy-spec.md     characterise-legacy & triage-legacy: legacy rules (LR-*), queried defects (LD-*), obsolete items (LO-*) and dispositions (legacy modernisation only)
+  legacy-characterisation.feature  characterise-legacy: as-is characterisation BDD of legacy code before triage (legacy modernisation only)
+  request.md         grill-request (or triage-legacy): the clarified request, with the original wording kept in it
   story.feature      write-story: user story and behaviour scenarios
   brief.md           write-story: users, context, data, risk (from its references/brief.md)
   journey.md         map-journey: journey map, page inventory, navigation
@@ -14,6 +16,9 @@ work/<area>/<name>/
   wis-features.md    WIS only: scenarios rewritten in WIS test style, for test automation (see context/products/wis.md)
   a11y-review.md     accessibility-review: findings and manual checks
   axe-wireframes.json  accessibility-review: the axe output
+  clinical-safety.md clinical-safety-review: DCB0129-style clinical hazard review for Clinical Safety Officer sign-off (when clinical)
+  feedback-YYYY-MM-DD.md  apply-feedback: stakeholder or reviewer comments, decisions and files updated
+  translation-pack.md / .csv  prepare-translation: bilingual string table for translators, with screen context
   share/             share-prototype: <id>-wireframes.html (every page and state, one offline file),
                      <id>-prototype.html and build-share.js for a design system component, shots/
   build/

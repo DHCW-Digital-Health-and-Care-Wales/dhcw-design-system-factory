@@ -29,11 +29,11 @@ Plus the DHCW design system, at the version and location in `context/dhcw-design
 
 # Hard rules
 
-- Only components and classes in the component registry; never docs-site-only classes. If nothing fits, say so under *Gaps* and name the closest NHS.UK or GOV.UK pattern as a candidate for contribution.
+- Only components and classes in the component registry; never docs-site-only classes, and never page-specific or one-off layout classes. If nothing fits, say so under *Gaps* and name the closest NHS.UK or GOV.UK pattern as a candidate for contribution. When specifying a proposed design system component (`area: design-system`), follow strict `nhsw-` BEM: `nhsw-<block>[__<element>][--<modifier>]` in lowercase kebab-case, **no BEM grandchildren** (`__a__b` → `__a-b`), `--modifier` always paired with its base class, semantic modifier names (never CSS values like `--16px` or `--bold`), and `data-module` / `data-nhsw-*` hooks instead of `.js-*` classes.
 - Only design system tokens: no hex values, no inline styles, spacing in px. Never use colour alone to carry meaning.
 - One `<h1>` per page; heading levels in order; level chosen by structure, not size.
 - One primary button per page. Warning buttons only on a confirmation step for serious, hard-to-undo actions.
-- Form markup exactly as the rules file's accessibility section sets out.
+- Form and error markup exactly as the rules file sets out: `nhswErrorSummary` (`"There is a problem"` / `"Mae problem wedi codi"`, `<title>` prefixed `"Error: "` / `"Gwall: "`) at the top of `<main>` even for 1 error, linking to the errored input (first option for radios/checkboxes, first invalid subfield on `nhsw-date-input` with `errorFields`), paired with word-for-word identical `nhswErrorMessage` above the input inside `nhsw-form-group--error`, never clearing typed input, and never using field validation errors for technical/service failures.
 - Where a form submits data, and on every page covering a `@clinical-safety` scenario, specify `data-prevent-double-click="true"` on the submit button *and* server-side duplicate protection.
 - Every `Then I am told …` step in the story gets exact wording in both languages, taken from Carys's *Scenario wording*.
 - Include the design system's built-in strings ("Back", "There is a problem", the hidden "Error: " prefix, character count messages) in the content table, so they get translated.

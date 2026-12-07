@@ -14,11 +14,11 @@ Skip this skill only if the person says the request is already complete.
 
 # Start here
 
-1. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **story** or a **feature**, and suggest the next free ID from the first lines of every `request.md` and `story.md` under `work/`, and confirm both:
+1. Run `node .claude/skills/deliver-story/scripts/status.js` to see existing work folders and the next free `ST-nnn` and `FT-nnn` IDs without reading every file. If the person has given a story or feature ID, use it. Otherwise decide whether this is a **story** or a **feature**, suggest the next free ID, and confirm both:
    - a **feature** (`FT-nnn`) when the request covers a whole screen (for example "implement the session screen in WIS"), more than one user goal, or what looks like more than about 10 scenarios. It's designed once as a whole and then split into stories (`deliver-story`, *Features*);
    - a **story** (`ST-nnn`) for anything smaller.
    For a feature, ask what the screen is for and who uses it as a whole, then cover every part of it in your rounds. Record *Level: feature* in `request.md`.
-2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. Record it in `request.md`'s *Product* line.
+2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. If it is for a DHCW product that has no profile yet and a local repo exists, suggest running `onboard-product` (Dewi Discovery) first. Record the product in `request.md`'s *Product* line.
 2b. **Name the work folder** as `work/<area>/<name>/`, following *Naming the folder* in `../deliver-story/references/work-folder.md`: the area is `design-system` when the product is none, otherwise the product's profile name (`wis`, `prism`); the name is a two-to-four-word kebab-case shorthand for the screen or component. Suggest it alongside the ID and confirm both in the same question, for example "`FT-004`, in `work/wis/user-management/`". The ID goes in `request.md`'s first line; only the folder uses the shorthand.
 3. Read what exists before asking anything: `work/<area>/<name>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
 4. Tell the person in two lines what you're about to do: "I'll ask a few rounds of questions, around 10 minutes, then write up the request for you to check. Say 'good enough' at any time and I'll stop."
@@ -26,7 +26,7 @@ Skip this skill only if the person says the request is already complete.
 
 # How you grill
 
-Ask directly with `AskUserQuestion`. This skill runs in the main conversation, because sub-agents can't ask questions. If `AskUserQuestion` isn't available, end your message with numbered questions and stop.
+Ask directly with `AskUserQuestion` (Claude Code), `ask_question` (Antigravity), or `vscode_askQuestions` / `ask_questions` (GitHub Copilot). This skill runs in the main conversation, because sub-agents can't ask questions. If no interactive question tool is available, end your message with numbered multiple-choice questions and stop.
 
 - **One round at a time.** Ask 1 to 4 questions a round, the most important first, then read the answers before choosing the next round. Answers change what you need to ask.
 - **Offer options.** Give 2 to 4 concrete answer options per question, the likeliest first and marked "(Recommended)" where the repository, earlier stories or NHS and design system norms point to one. Say where the recommendation came from. The person can always type their own answer.

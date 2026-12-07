@@ -15,6 +15,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { FACTORY_ROOT, findDesignSystem, toFileUrl } = require("../../../lib/design-system");
 
 const argv = process.argv.slice(2);
 const opts = { width: "375,1280", lang: "both", json: null, ds: null };
@@ -32,7 +33,11 @@ if (!pages.length) {
   process.exit(2);
 }
 
-const ds = path.resolve(opts.ds || path.join(__dirname, "..", "..", "..", "..", "..", "nhsw-component-library"));
+const ds = findDesignSystem({
+  explicit: opts.ds,
+  factoryRoot: FACTORY_ROOT,
+  required: ["node_modules/playwright"],
+});
 
 function load(name) {
   try { return require(name); } catch (e) { /* try the design system clone */ }
@@ -60,7 +65,7 @@ const IGNORE = [".wf-notes", ".wf-toolbar", ".wf-gap"];
   let axeVersion = "";
 
   for (const target of pages) {
-    const url = /^https?:/.test(target) ? target : "file://" + path.resolve(target);
+    const url = /^https?:/.test(target) ? target : toFileUrl(target);
     for (const width of widths) {
       for (const lang of langs) {
         const context = await browser.newContext({ viewport: { width, height: 900 } });

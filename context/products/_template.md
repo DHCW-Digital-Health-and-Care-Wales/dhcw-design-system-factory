@@ -17,5 +17,8 @@ For stories that change <product> screens or behaviour. Read from <repository lo
 ## Test conventions
 - Tags, step style, test data and anything the factory must translate in `story.feature` or a hand-off file.
 
+## Features and split stories
+- Whether work usually runs as a whole-screen feature (`FT-nnn`) split by `split-feature`, how `feature.md` and `story.md` map to tracker items, any per-story test hand-off file, and definition-of-done additions.
+
 ## Things to know
 - Constraints, known bugs, data and roles a story needs, release flow.

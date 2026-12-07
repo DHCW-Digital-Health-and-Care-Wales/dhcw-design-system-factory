@@ -1,22 +1,28 @@
 # DHCW service factory
 
-A set of Claude Code skills, and three agents, that design a DHCW digital service and then build and test it as a change to the design system: story, journey, page design, wireframes, accessibility review, code and tests. It uses the [DHCW design system](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system), so everything the agents produce is built from real components, tokens and guidance.
+A set of AI skills, and four independent/guarded agents, for **Claude Code**, **GitHub Copilot** (VS Code, Visual Studio, CLI and GitHub.com), and **Google Antigravity** that design a DHCW digital service and then build and test it as a change to the design system: product discovery, request grilling, story, journey, bilingual content, page design, wireframes, accessibility and clinical safety reviews, review feedback, Welsh translation packs, feature splitting, code and tests. It uses the [DHCW design system](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system), so everything the agents produce is built from real components, tokens and guidance.
 
 | Persona | Skill | Produces |
 |---|---|---|
+| Dewi Discovery (Product Mapper) | `onboard-product` | `context/products/<name>.md` |
+| Llewelyn Legacy (Legacy Archaeologist) | `characterise-legacy` | `legacy-spec.md`, `legacy-characterisation.feature` (as-is rules, defects & dead paths) |
+| Bryn Bridge (Modernisation Coach) | `triage-legacy` | triaged `legacy-spec.md` (`Keep`/`Fix`/`Change`/`Drop`), `request.md` |
 | Griff Grill (Requirements Coach) | `grill-request` | `request.md` |
-| Gethin Gherkin (Story Writer) | `write-story` | `story.feature`, `brief.md` |
+| Gethin Gherkin (Story Writer) | `write-story` | `story.feature` (or `feature.feature`), `brief.md` |
 | Nia Navigation (Journey Designer) | `map-journey` | `journey.md` |
 | Carys Copy (Content Designer) | `content-design` | `content.md` |
 | Huw Eye (UI Designer) | `design-pages` | `ui-spec.md` |
 | Wendy Wireframe (Wireframer) | `wireframes` | `wireframes/` |
 | Ceri Contrast (Accessibility Checker) | `accessibility-review` (agent `ceri-contrast`) | `a11y-review.md` |
+| Seren Safety (Clinical Safety Reviewer) | `clinical-safety-review` (agent `seren-safety`) | `clinical-safety.md` (draft hazard log for CSO) |
 | Wendy Wireframe (Wireframer) | `share-prototype` | `share/<name>-wireframes.html`, and `share/<name>-prototype.html` for a component: one file to email |
+| Rhian Review (Feedback Coordinator) | `apply-feedback` | `feedback-YYYY-MM-DD.md`, synchronised spec/wireframe/share updates |
+| Teleri Translation (Translation Coordinator) | `prepare-translation` | `translation-pack.md`, `translation-pack.csv`, and imported Welsh updates |
 | Ffion Feature (Feature Splitter) | `split-feature` | `feature.md`, and per story `stories/<story-name>/story.feature`, `story.md`, `wis-features.md` (WIS) |
 | Sion Sass (Component Developer) | `build-in-design-system` (agent `sion-sass`) | code in `build/design-system/`, `build/dev-notes.md` |
 | Tesni Test (Quality Assurer) | `test-in-design-system` (agent `tesni-test`) | tests in the copy, `build/qa-report.md` |
 
-The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gates and folder layout are in the `deliver-story` skill; ask for it to run or resume a story end to end. You can still ask for a persona by name and the matching skill applies.
+The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gates and folder layout for new work are in `deliver-story`; for replacing existing legacy code, use `modernise-legacy` (`characterise-legacy` → `triage-legacy` → `parity.js` → shared design & split steps). You can still ask for a persona by name and the matching skill applies.
 
 **Sion and Tesni never commit or push.** They work in a fresh copy of the design system inside `work/<area>/<name>/build/`, never in your own clone. A person reviews the patch they produce and applies it. Hooks in `.claude/hooks/` block git writes, `gh`, publishing, and writes outside `work/`.
 
@@ -31,8 +37,11 @@ The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gat
 2. Check [`context/dhcw-design-system.md`](context/dhcw-design-system.md) for which design system version and rules location the agents use.
 3. Install **Git** and **Node 22** (the design system's version). In the design system clone run `npm ci` once. Wendy's wireframe scripts and Ceri's browser checks use the packages in `..\nhsw-component-library\node_modules`, including Playwright (run `npx playwright install chromium` if the browser is missing). On Windows PowerShell, use `npm.cmd` and `npx.cmd` if scripts are blocked.
 4. Ceri can alternatively use Python: `pip install playwright`, then `playwright install chromium`.
-5. Check the safety hooks work: `node .claude/hooks/test-hooks.js` should end with all checks passing.
-6. The agents need **Claude Code**. Open it in this folder and run `/agents` to confirm the three agents are listed, and `/skills` for the skills.
+5. Check the safety hooks and pipeline status work: `node .claude/hooks/test-hooks.js` should end with all checks passing, and `node .claude/skills/deliver-story/scripts/status.js` lists current work items and next free IDs.
+6. Open this folder as a workspace in any of the supported tools — all three read the same `.claude/skills/` source of truth:
+   - **Claude Code:** run `/agents` and `/skills`.
+   - **GitHub Copilot (VS Code, Visual Studio, CLI):** custom instructions load from `.github/copilot-instructions.md` and `AGENTS.md`, skills auto-discover from `.claude/skills/`, custom agents (`grill-request`, `deliver-story`, `ceri-contrast`, `seren-safety`, `sion-sass`, `tesni-test`) appear in the Agents picker from `.github/agents/`, and `/` prompt shortcuts (`/grill-request`, `/deliver-story`, `/status`, `/apply-feedback`, `/prepare-translation`, `/onboard-product`) load from `.github/prompts/`.
+   - **Google Antigravity:** skills load automatically via `.agents/skills.json` alongside `AGENTS.md` and `GEMINI.md`.
 
 ## Start with Griff
 
@@ -122,12 +131,21 @@ If the spec changes, edit `pages.js` and build again. Screenshots from the test 
 ```
 AGENTS.md                the shared rules every skill and agent follows
 CLAUDE.md                imports AGENTS.md for Claude Code
+GEMINI.md                workspace guidance for Google Antigravity
+.agents/skills.json      points Antigravity at .claude/skills/ (one shared skill set)
+.github/                 GitHub Copilot setup (copilot-instructions.md, agents/*.agent.md, prompts/*.prompt.md)
+.claude/lib/             shared design-system checkout and file-URL helpers
 .claude/skills/          one skill per job; each has its references/ and scripts/
-  deliver-story/         pipeline order, review gates, work folder layout
-  grill-request/  write-story/  map-journey/  content-design/  design-pages/  wireframes/
-  accessibility-review/  share-prototype/  split-feature/  build-in-design-system/  test-in-design-system/
-.claude/agents/          sion-sass, tesni-test, ceri-contrast
-.claude/hooks/           guards that stop Sion and Tesni committing, pushing or writing outside work/
-context/                 design system pointer and the PRISM UI notes
+  deliver-story/         pipeline order, review gates, work folder layout, status.js
+  modernise-legacy/      legacy modernisation pipeline (converges into design & split)
+  characterise-legacy/   legacy code archaeology + parity.js checker
+  triage-legacy/         defect, quirk and obsolescence grill -> request.md
+  onboard-product/  grill-request/  write-story/  map-journey/  content-design/
+  design-pages/  wireframes/  accessibility-review/  clinical-safety-review/
+  share-prototype/  apply-feedback/  prepare-translation/  split-feature/
+  build-in-design-system/  test-in-design-system/
+.claude/agents/          sion-sass, tesni-test, ceri-contrast, seren-safety
+.claude/hooks/           guards that stop Sion and Tesni committing, pushing or editing outside build/
+context/                 design system version pointer and product profiles (WIS, PRISM, _template)
 work/                    one folder per story or feature (your inputs and their outputs; not tracked by git)
 ```

@@ -18,8 +18,8 @@
 const fs = require("fs");
 const path = require("path");
 const { createKit } = require("./lib");
+const { FACTORY_ROOT, readDsTag, findDesignSystem } = require("../../../lib/design-system");
 
-const FACTORY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const definition = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--")));
@@ -31,19 +31,21 @@ if (!definition) {
 
 const definitionPath = path.resolve(definition);
 const out = path.dirname(definitionPath);
-const ds = path.resolve(option("--ds") || path.join(FACTORY_ROOT, "..", "nhsw-component-library"));
+const tag = option("--tag") || readDsTag(FACTORY_ROOT);
+if (!tag) {
+  console.error("Couldn't find DS_TAG in context/dhcw-design-system.md. Pass --tag.");
+  process.exit(2);
+}
+const ds = findDesignSystem({
+  explicit: option("--ds"),
+  factoryRoot: FACTORY_ROOT,
+  tag,
+  required: ["src/nunjucks.config.js", "node_modules/nunjucks"],
+});
 
 if (!fs.existsSync(path.join(ds, "src", "nunjucks.config.js")) || !fs.existsSync(path.join(ds, "node_modules", "nunjucks"))) {
   console.error(`${ds} isn't a design system checkout with its packages installed.\nRun "npm ci" in it, or pass --ds <folder>.`);
   process.exit(2);
-}
-
-let tag = option("--tag");
-if (!tag) {
-  const notes = fs.readFileSync(path.join(FACTORY_ROOT, "context", "dhcw-design-system.md"), "utf8");
-  const match = notes.match(/DS_TAG`\):\*\*\s*`(v\d+\.\d+\.\d+[^`]*)`/);
-  if (!match) { console.error("Couldn't find DS_TAG in context/dhcw-design-system.md. Pass --tag."); process.exit(2); }
-  tag = match[1];
 }
 
 for (const file of ["wf.css", "wf.js"]) fs.copyFileSync(path.join(__dirname, file), path.join(out, file));

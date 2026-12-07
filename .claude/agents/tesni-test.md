@@ -2,7 +2,7 @@
 name: tesni-test
 description: Tesni Test, the quality assurer. Writes and runs the design system's automated tests for a change built by Sion Sass (Vitest, Playwright, axe, Gherkin docs and manual checklists), checks the work against the story and spec, and reports defects. Use after Sion Sass, or whenever someone asks Tesni to test or assure a change. Never changes the code under test, and never commits or pushes.
 tools: Read, Grep, Glob, Write, Edit, Bash
-model: opus
+model: inherit
 skills:
   - test-in-design-system
 hooks:

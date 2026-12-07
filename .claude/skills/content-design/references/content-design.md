@@ -144,14 +144,26 @@ Also avoid: "occur", "clinician" (say what they do: nurse, GP), "FAQs", "pledge"
 - **Hints** only where research shows they're needed: jargon, the format ("For example, 999 123 4567"), what you'll do with the data, the consequence of a choice. Don't add "Select the answer that applies to you" to radios. Do add "Select all that apply" to checkboxes.
 - **Don't ask for a title** (Mr, Mrs, Ms). Ask about sex or gender only with a stated reason, and use the right word (section 7).
 - **Optional vs required.** Ask only for what you need, so few fields are optional. Where one is, mark it "(optional)" in the label.
-- **Errors** (GOV.UK pattern, matches the DHCW system):
-  - Describe what happened and tell users how to fix it. Plain, positive, direct.
-  - Match the label: label "What is your date of birth?" gives "Enter your date of birth".
-  - Be specific. Never "This field is required", "An error occurred" or "Select an option".
-  - Same wording beside the field and in the error summary; each must make sense out of context.
-  - Avoid "invalid", "illegal", "forbidden", "you forgot", "please", "sorry", "oops".
-  - Summary title: "There is a problem".
-  - Patterns: empty → "Enter your first name" / "Select yes if…"; too long → "Name must be 35 characters or less"; wrong format → "Enter your NHS number in the correct format, like 999 123 4567".
+- **Errors** (GOV.UK Design System, NHS digital service manual and DHCW design system):
+  - Say plainly **what went wrong and how to fix it**: positive, direct, sentence case, 1 concise sentence, **no trailing full stop** on summary links or single-sentence inline errors.
+  - **Match the exact words of the field label or legend:** label `"What is your date of birth?"` → `"Enter your date of birth"`; label `"Full name"` → `"Enter your full name"`.
+  - **Word-for-word identical** beside the field (`nhswErrorMessage`) and in the error summary (`nhswErrorSummary`), in both English and Welsh; each must make sense read out of context.
+  - **Built-in DHCW error strings:** summary heading `"There is a problem"` (Welsh: `"Mae problem wedi codi"`); `<title>` prefix `"Error: "` and inline visually hidden prefix `"Error: "` (Welsh: `"Gwall: "`).
+  - **Banned words and tone:** never `"please"`, `"sorry"`, `"oops"`, `"invalid"`, `"illegal"`, `"forbidden"`, `"validation failed"`, `"you forgot"`, `"you have not"`, `"this field is required"`, `"an error occurred"`, `"incorrect"`, `"select an option"`, `"click"`, `"e.g."`, or negative contractions (`"don't"`, `"can't"` → `"do not"`, `"cannot"`).
+  - **Never clear user input**, and **never use field validation errors for technical or server outages** (use a service-problem message or page instead).
+  - **Standard wording patterns by validation case:**
+    - Nothing entered (text / textarea / date): `"Enter [whatever it is]"` — e.g. `"Enter your first name"`, `"Enter the vaccine batch number"`
+    - Nothing chosen (Yes/No radios): `"Select yes if [condition]"` — e.g. `"Select yes if the patient has given consent"`
+    - Nothing chosen (radios / select): `"Select [whatever it is]"` — e.g. `"Select a health board"`
+    - Nothing chosen (checkboxes): `"Select if [options]"` or `"Select which vaccines were given, or select none"`
+    - Incomplete date (`nhsw-date-input`): `"Date of birth must include a year"` / `"Date of birth must include a day and a month"`
+    - Impossible date: `"Date of birth must be a real date"`
+    - Date bounds: `"Date of birth must be in the past"` / `"End date must be the same as or after the start date"`
+    - Wrong format: `"Enter [thing] in the correct format, like [fictional example]"` — e.g. `"Enter an NHS number in the correct format, like 999 123 4567"`
+    - Too long / too short: `"[Thing] must be 35 characters or less"` / `"[Thing] must be between 2 and 35 characters"`
+    - Number bounds: `"[Thing] must be a whole number"` / `"[Thing] must be [N] or more"` / `"[Thing] must be between [N] and [M]"`
+    - Disallowed characters: `"[Thing] must only include letters, spaces, hyphens and apostrophes"`
+    - Duplicate / business rule: state the fact plainly — e.g. `"A user with this Nadex ID already exists"` (never `"Duplicate key"`)
 - **Check answers.** Summary list with "Change" links carrying hidden text. Required before submitting anything important or hard to undo (WCAG 3.3.4).
 - **Confirmation.** Brief; say what happens next and when; say how to get help. No thank-you, no celebration for clinical outcomes. Give a reference only if the user will need it.
 - **Start pages.** Optional. Say what the service is for, who it's for, what they need, how long it takes. No long eligibility lists; ask eligibility questions instead.

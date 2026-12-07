@@ -21,6 +21,7 @@ Each step reads everything produced before it and must not contradict it. If som
 | 5 | `design-pages` | Huw Eye (UI Designer) | `ui-spec.md` | |
 | 6 | `wireframes` | Wendy Wireframe (Wireframer) | `wireframes/` | |
 | 7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | |
+| 7a | `clinical-safety-review` *(when `@clinical` or patient/clinical risk)* | Seren Safety (Clinical Safety Reviewer) | `clinical-safety.md` | Draft hazard log for the Clinical Safety Officer |
 | 7b | `share-prototype` | Wendy Wireframe (Wireframer) | `share/<name>-wireframes.html`, plus `share/<name>-prototype.html` for a design system component | **Person reviews the design**, and can send the file to others |
 | 8 | `build-in-design-system` | Sion Sass (Component Developer) | `build/design-system/`, `build/dev-notes.md` | |
 | 9 | `test-in-design-system` | Tesni Test (Quality Assurer) | tests, `build/qa-report.md` | Defects go back to step 8; repeat until ready |
@@ -31,13 +32,17 @@ Each step reads everything produced before it and must not contradict it. If som
 
 **Products.** `request.md` names a product, and `context/products/<name>.md` says how it differs from the defaults. If the profile says the product's code isn't built in the design system (WIS), the pipeline ends at the person-review gate after step 7b, then the product's hand-off file is written (for WIS, `wis-features.md`, as the profile describes), and steps 8 to 10 are skipped. A person reviews the hand-off instead of a patch.
 
-**Starting new work.** When a person asks for something new (a feature, a backlog item, a one-line idea) and there is no clarified `request.md`, run `grill-request` here before anything else, then offer step 2.
+**Starting new work.** When a person asks for something new (a feature, a backlog item, a one-line idea) and there is no clarified `request.md`, run `grill-request` here before anything else, then offer step 2. **When replacing or migrating existing legacy code** (WinForms, WebForms, .NET Framework, stored procedures, or an unfinished screen), use the **`modernise-legacy`** pipeline instead (`characterise-legacy` → `triage-legacy` → `request.md`, then steps 2/F2 onwards with `parity.js` checks).
 
 **A whole screen, or several stories' worth of change.** Run it as a **feature** (below), not as one big story. `grill-request` suggests this when a request covers a whole screen, more than one user goal, or roughly more than 10 scenarios.
 
-**Rebuilding the shared file.** Whenever a design file changes after step 7b (a person's change at the review, a fix from Ceri), rebuild the wireframes and run `share-prototype` again, so the file people pass round matches the design.
+**Rebuilding the shared file.** Whenever a design file changes after step 7b (a person's change at the review, a fix from Ceri), rebuild the wireframes and run `share-prototype` again, so the file people pass round matches the design. When a review returns several comments or design changes, run `apply-feedback` (Rhian Review, Feedback Coordinator) to record decisions in `feedback-YYYY-MM-DD.md` and update affected files in pipeline order.
 
-**Resuming.** Look at which files exist in `work/<area>/<name>/` to find the next step. Read `references/work-folder.md` for what each file is, and for how work folders are named. If you're given an ID rather than a folder, find the folder whose `request.md` or `story.md` starts with that ID.
+**Companion skills.**
+- **New product:** if `request.md` names a DHCW product with no `context/products/<name>.md` yet, run `onboard-product` (Dewi Discovery, Product Mapper) on its local repository first.
+- **Welsh translation:** whenever `[CY: needs translation]` strings are ready to send to translators (or translations return), run `prepare-translation` (Teleri Translation, Translation Coordinator) to build `translation-pack.md` / `translation-pack.csv` or apply returned Welsh across the story.
+
+**Resuming.** Run `node .claude/skills/deliver-story/scripts/status.js [<area>/<name> or ID]` first: it resolves IDs (`ST-nnn`, `FT-nnn`) to folders, reports which pipeline files exist, flags blocking open questions or stale wireframes/share bundles, and names the next step. Read `references/work-folder.md` for what each file is, and for how work folders are named.
 
 ## Features: a whole screen
 
@@ -52,6 +57,7 @@ A feature lives in `work/<area>/<name>/`. It's designed **once, as a whole scree
 | F5 | `design-pages` | Huw Eye (UI Designer) | `ui-spec.md` | |
 | F6 | `wireframes` | Wendy Wireframe (Wireframer) | `wireframes/` | |
 | F7 | `accessibility-review` (design review) | Ceri Contrast (Accessibility Checker) | `a11y-review.md` | |
+| F7a | `clinical-safety-review` *(when `@clinical` or patient/clinical risk)* | Seren Safety (Clinical Safety Reviewer) | `clinical-safety.md` | Draft hazard log for the Clinical Safety Officer |
 | F8 | `share-prototype` | Wendy Wireframe (Wireframer) | `share/<name>-wireframes.html` | **Person reviews the whole screen's design** |
 | F9 | `split-feature` | Ffion Feature (Feature Splitter) | `feature.md`; per story `stories/<story-name>/story.feature`, `story.md`, and `wis-features.md` for WIS | **Person reviews the split** |
 
