@@ -14,6 +14,7 @@
  *   kit.publicHeader(signedIn, marked)         the public header with the proposed language switch
  *   kit.staffShell(content, {marked})          the staff dashboard with the proposed language switch
  *   kit.patientHeader()                        the patient header (static markup, there is no macro)
+ *   kit.gap({ name, type, need, requestPath }) a .wf-gap placeholder redirecting to the DHCW Contribution route
  */
 const fs = require("fs");
 const path = require("path");
@@ -29,6 +30,18 @@ function createKit({ ds, out, tag }) {
     icon: cdn + "preview/assets/dhcw-icon.svg",
   };
   const unmatched = [];
+  const storyDir = path.dirname(out);
+
+  function detectDefaultLowfi() {
+    for (const f of ["request.md", "brief.md"]) {
+      const p = path.join(storyDir, f);
+      if (!fs.existsSync(p)) continue;
+      const t = fs.readFileSync(p, "utf8");
+      if (/\*\*Fidelity:\*\*\s*low\b/i.test(t) || /☑\s*Low fidelity|\[x\]\s*\*?\*?Low fidelity/i.test(t)) return true;
+    }
+    return false;
+  }
+  const defaultLowfi = detectDefaultLowfi();
 
   function macro(file, name, params) {
     return env.renderString(`{% from "${file}/macro.njk" import ${name} %}{{ ${name}(params) }}`, { params });
@@ -123,13 +136,61 @@ function createKit({ ds, out, tag }) {
     return cy(html, ["Date of birth:", "NHS number:", "Gender:", "Adverse reactions:"], "patient header");
   }
 
+  function gap(opts, maybeNeed) {
+    const info = typeof opts === "string"
+      ? { name: opts, type: "component", need: maybeNeed || "" }
+      : Object.assign({ type: "component", need: "", closest: "", service: "", requestPath: "" }, opts || {});
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const rawName = String(info.name || "gap");
+    const rawKind = String(info.type || "component");
+    const slug = esc(rawName);
+    const kind = esc(rawKind);
+    const reqRef = esc(info.requestPath || `work/design-system/${slug}/request.md`);
+    const needHtml = info.need ? ` ${esc(info.need)}` : "";
+    const issueTitle = `Proposal (${rawKind}): ${rawName}`;
+    const issueBody = [
+      "## Summary of user need",
+      info.need || "[Fill in: describe what users are trying to achieve, in plain user terms]",
+      "",
+      `- **Gap type:** ${rawKind}`,
+      `- **Proposed name:** \`${rawName}\``,
+      `- **Design system version checked:** ${tag}`,
+      `- **DHCW service or team:** ${info.service || "[Fill in: product or team, e.g. WIS / CYPrIS / PRISM]"}`,
+      "",
+      "## Why existing DHCW design system items cannot meet this need",
+      `- **Existing items checked:** ${info.closest || "[Fill in: e.g. nhswTable, nhswRadios, nhswSummaryList]"}`,
+      "- **What goes wrong for users if forced into existing items:** [Fill in: usability, accessibility, clinical safety or Welsh impact]",
+      "",
+      "## Users, context and evidence",
+      "- **Who needs this and how often:** [Fill in: user group, setting, frequency]",
+      "- **Evidence or other DHCW services sharing this need:** [Fill in: research, tickets, incidents, or 'Discovery assumption']",
+      "",
+      "## Accessibility, inclusion and Welsh/English",
+      "- **Access and inclusion considerations:** [Fill in: keyboard, screen readers, zoom, shared screen]",
+      "- **Welsh and English considerations:** [Fill in: parameterised strings, plural forms, longer Welsh labels]",
+      "",
+      "> Public repository reminder: never include real patient details, NHS numbers, internal URLs or personal staff emails.",
+    ].join("\n");
+    const ghUrl = `https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+    const mailUrl = `mailto:design.system@wales.nhs.uk?subject=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+    return `<div class="wf-gap" role="region" aria-label="Design system gap: ${slug}">`
+      + `<strong>Design system gap (${kind}: <code>${slug}</code>).</strong>${needHtml} `
+      + `No ${kind} in DHCW design system ${esc(tag)} meets this need yet, so nothing has been invented here. `
+      + `Request it on the roadmap: <a href="${ghUrl}" target="_blank" rel="noopener noreferrer">open a pre-filled GitHub issue</a> `
+      + `or <a href="${mailUrl}">email the design system team</a> `
+      + `(<code>${reqRef}</code> · see <code>context/contribution-route.md</code>).`
+      + `</div>`;
+  }
+
   function write(file, html) {
     fs.writeFileSync(path.join(out, file), html, "utf8");
   }
 
-  function page({ storyId, pageId, state, titleEn, body, notes, other, label }) {
+  function page({ storyId, pageId, state, titleEn, body, notes, other, label, lowfi }) {
+    const isLowfi = lowfi !== undefined ? Boolean(lowfi) : defaultLowfi;
+    const htmlAttrs = isLowfi ? ' lang="en" class="wf-lowfi" data-wf-default-lowfi="true"' : ' lang="en"';
     return `<!DOCTYPE html>
-<html lang="en">
+<html${htmlAttrs}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -222,8 +283,8 @@ ${r.slice(1).map((c) => `            <td class="nhsw-table__cell">${c}</td>`).jo
   }
 
   return {
-    tag, urls, storyDir: path.dirname(out), macro, dashboard, cy, write, page, indexPage, mermaidFrom, finish,
-    skip, footer, button, publicHeader, staffShell, patientHeader, switchHeader, switchDashboard,
+    tag, urls, storyDir, macro, dashboard, cy, write, page, indexPage, mermaidFrom, finish,
+    skip, footer, button, publicHeader, staffShell, patientHeader, switchHeader, switchDashboard, gap,
   };
 }
 

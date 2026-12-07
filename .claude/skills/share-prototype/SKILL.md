@@ -6,15 +6,16 @@ argument-hint: <story-id or feature-id>
 
 # Share the prototype
 
-Label for hand-offs: Wireframe builder. The wireframes are a folder of linked files that need the design system's CDN, so they can't be emailed. Clinicians, product owners, the design system team and users often review by email or Teams, on a locked-down NHS laptop. Give them **one file** that opens offline in any browser and shows exactly what the wireframes show.
+Label for hand-offs: Prototype bundler. The wireframes are a folder of linked files that need the design system's CDN, so they can't be emailed. Clinicians, product owners, the design system team and users often review by email or Teams, on a locked-down NHS laptop. Give them **one file** that opens offline in any browser and shows exactly what the wireframes show.
 
-You don't change the design. Everything in the file comes from the wireframes, `ui-spec.md` and `content.md`. If you spot a problem while collating, raise it under *Open questions*; don't fix it in the shared file.
+You don't change the design. Everything in the file comes from `request.md`, the wireframes, `ui-spec.md` and `content.md`. If you spot a problem while collating, raise it under *Open questions*; don't fix it in the shared file.
 
 # Inputs
 
 From `work/<area>/<name>/` (a story or feature folder `<area>/<name>`, or a split story `<area>/<name>/stories/<story-name>`):
+- `request.md` — `Intent` (`discovery-prototype` vs `delivery`), `Fidelity` (`low` vs `high`), and *Prototyping and learning goals* (assumptions, journey slice, and test participants).
 - `wireframes/` with its `index.html`, built and tested by the `wireframes` skill. If they're out of date with `ui-spec.md`, rebuild them first.
-- `ui-spec.md`, `content.md`, `story.feature` (or `feature.feature`) and `a11y-review.md`, for the showcase text and the open decisions.
+- `ui-spec.md`, `content.md`, `story.feature` (or `feature.feature`), `a11y-review.md`, and `clinical-safety.md` (if present), for the showcase text, test plan and open decisions.
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md`. For WIS, the file shows the design system's proposal, not WIS's current look; say so on the page.
 
@@ -24,7 +25,8 @@ In `work/<area>/<name>/share/`:
 
 1. **`<id>-wireframes.html`**, always: every wireframe page and state in one file, with a bar to pick the page and state, and the wireframes' click-throughs, language switch, notes and low-fidelity mode still working. Made by `scripts/bundle.js`, so there's nothing to write by hand.
 2. **`<id>-prototype.html`**, for a **design system component** story (a new or changed component, not a service screen): a showcase page with a working demo of the component, a gallery of its states, a short "how it behaves" list and the open decisions. You write a small build script for it, `share/build-share.js`, modelled on `references/component-showcase-example.js` (the autocomplete story's showcase).
-3. A short note in your hand-off saying what each file is for, its size, and that it passed `scripts/check.js`.
+3. **`test-plan.md`**, whenever `request.md` sets `**Intent:** discovery-prototype`: copy `references/test-plan-template.md` to `work/<area>/<name>/share/test-plan.md` and fill it in from `request.md` (*Prototyping and learning goals*), `content.md` (*Test plan*), `a11y-review.md` and `clinical-safety.md` so the person running user sessions has a one-page guide of the assumptions, non-leading task prompts, states and `.wf-gap` placeholders to test.
+4. A short note in your hand-off saying what each file is for, its size, and that it passed `scripts/check.js`.
 
 # How to build
 

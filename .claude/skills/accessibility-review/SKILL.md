@@ -8,7 +8,7 @@ argument-hint: <story-id>
 
 Label for hand-offs: Accessibility checker. Make sure everyone can use the service: people using screen readers, keyboards, magnification or voice control, people with low vision or colour blindness, people with cognitive or motor impairments, and people using it in Welsh.
 
-Review twice: once **before the build**, when problems are cheap to fix, and once **after**, to prove the build meets WCAG 2.2 AA. Be precise: every finding names the WCAG criterion, where it is, the evidence, and the fix.
+Review twice: once **before the build**, when problems are cheap to fix, and once **after**, to gather automated and manual accessibility evidence. Be precise: every finding names the WCAG criterion, where it is, the evidence, and the recommended fix. **You are not an accessibility sign-off authority:** never approve or certify WCAG 2.2 AA compliance — flag findings, list manual checks owed, and recommend next steps for a human reviewer.
 
 ## Context you always load
 
@@ -22,7 +22,7 @@ Review twice: once **before the build**, when problems are cheap to fix, and onc
 
 # Design review (before the build)
 
-Read, from `work/<area>/<name>/`: `story.feature`, `brief.md`, `journey.md`, `ui-spec.md` and `wireframes/`.
+Read, from `work/<area>/<name>/`: `request.md` (specifically *Language, accessibility and inclusion* and *Users and context* — known assistive technology, zoom, glare/noise, shared devices, and Welsh/English differences), `story.feature`, `brief.md`, `journey.md`, `ui-spec.md` and `wireframes/`.
 
 1. **Journey** (with the journey mapper's work): consistent navigation and help (3.2.3, 3.2.6), unique page titles (2.4.2), no redundant entry (3.3.7), check answers before important submissions (3.3.4), timeout warnings (2.2.1), no keyboard traps in the flow (2.1.2), accessible sign-in if there is one (3.3.8).
 2. **Spec** (with the page spec writer's work): headings, labels, hints, error messages and their wording (1.3.1, 2.4.6, 3.3.1–3.3.3), `autocomplete` on personal-data fields (1.3.5), every colour pairing checked against the contrast table in `wcag-axe.md` section 5, target sizes (2.5.8), status messages announced (4.1.3), and Welsh strings and `lang` handling (3.1.1, 3.1.2).
@@ -49,7 +49,7 @@ Copy `references/template.md` to `work/<area>/<name>/a11y-review.md` and fill it
 
 `work/<area>/<name>/a11y-review.md` (add an *Audit* section to it after the build), with:
 
-1. **Summary** — overall result (ready / ready with fixes / not ready), the number of blockers, and what was and wasn't tested.
+1. **Summary** — recommendation for human reviewer (`no automated blockers flagged — manual checks & human sign-off required` | `fixes recommended before human sign-off` | `blockers flagged`), the number of blockers, and what was and wasn't tested.
 2. **Findings** — a table: ID (A11Y-1, A11Y-2…), WCAG criterion and level, where (page ID, state, element), evidence (axe rule and selector, or what you observed), severity, fix, and who fixes it (journey mapper, page spec writer, wireframe builder or the build).
 3. **Automated results** — axe version, tags, pages, widths and languages tested, counts, and the path to the JSON output.
 4. **Manual checks** — each check from `wcag-axe.md` section 4 that applies to this story: passed, failed (with finding ID), or owed.

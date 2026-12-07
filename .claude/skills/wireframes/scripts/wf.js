@@ -61,7 +61,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var lang = load('lang') === 'cy' ? 'cy' : 'en';
-    var lowfi = load('lowfi') === 'true';
+    var storedLowfi = load('lowfi');
+    var lowfi = storedLowfi !== null ? storedLowfi === 'true' : root.hasAttribute('data-wf-default-lowfi');
     var notes = load('notes') !== 'false';
 
     root.classList.toggle('wf-lowfi', lowfi);

@@ -25,7 +25,7 @@ html.wf-show-notes [data-wf-note]::after {
 }
 html.wf-show-notes [data-wf-note] { outline: 2px dashed #5c1a4a; outline-offset: 4px; }
 
-/* Content the spec doesn't cover yet. */
+/* Content the spec doesn't cover yet, or a DHCW design system gap (Contribution route). */
 .wf-gap {
   display: block;
   margin: 0 0 24px;
@@ -34,6 +34,11 @@ html.wf-show-notes [data-wf-note] { outline: 2px dashed #5c1a4a; outline-offset:
   background: #ffffff;
   color: #212b32;
   font: 16px/24px Roboto, Arial, sans-serif;
+}
+.wf-gap a { color: #005aa8; }
+.wf-gap a:focus {
+  outline: 3px solid #ffeb3b;
+  box-shadow: 0 0 0 6px #212b32;
 }
 
 /* Welsh text still to come. */

@@ -61,6 +61,7 @@ const url = (file) => toFileUrl(path.join(DIR, file));
     const text = fs.readFileSync(path.join(DIR, file), "utf8");
     if (text.includes("{{")) fail("placeholder left in file");
     for (const m of text.matchAll(/(?:href|data-wf-href|data-wf-escape)="([^"#]+\.html)"/g)) {
+      if (/^(?:https?:|mailto:)/i.test(m[1])) continue;
       if (!fs.existsSync(path.join(DIR, m[1]))) fail("link to missing file " + m[1]);
     }
     const isIndex = file === "index.html";

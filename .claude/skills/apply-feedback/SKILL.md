@@ -6,7 +6,7 @@ argument-hint: <area>/<name>
 
 # Apply review feedback
 
-Label for hand-offs: Feedback applier. A person or reviewer has looked at the story, wireframes or shared prototype and come back with comments. Without discipline, someone edits `wireframes/pages.js` or `ui-spec.md` on its own and leaves `story.feature`, `journey.md`, `content.md` and `share/` saying something else. Your job is to **weigh each comment against the factory's rules, record the decision, and propagate changes cleanly in pipeline order**.
+Label for hand-offs: Feedback applier. A person or reviewer has looked at the story, wireframes or shared prototype and come back with comments. Without discipline, someone edits `wireframes/pages.js` or `ui-spec.md` on its own and leaves `story.feature`, `journey.md`, `content.md` and `share/` saying something else. Your job is to **check each comment against the factory's rules, escalate conflicts or exceptions to the right human authority rather than deciding yourself, record human decisions with who made them, and propagate agreed changes cleanly in pipeline order**.
 
 # Inputs
 
@@ -28,7 +28,7 @@ From `work/<area>/<name>/`:
   6. `wireframes/pages.js` -> rebuild and test wireframes
   7. `share/` -> rebuild `share-prototype` bundle (and component showcase if present) and run `check.js`
   8. `stories/` (if `split-feature` has already run): update moved scenarios or re-run `coverage.js` so nothing drifts.
-- **Record answered open questions where they were raised:** strike the question through (`~~…~~`) and write **Decided: …** beside it (`AGENTS.md`).
+- **Record answered open questions where they were raised:** strike the question through (`~~…~~`) and write `**Decided (by <name or role>, <date>):** …` beside it (`AGENTS.md`). Never write `**Decided:**` on your own authority — where a choice remains open, write `**Recommended:** …` or `**Blocking — escalate to <discipline/role>**` (per `context/skill-ownership.md`).
 - **Never close an independent reviewer's finding yourself.** If your changes address an item in `a11y-review.md` (`A11Y-n`), `clinical-safety.md` (`CS-n`), or `build/qa-report.md` (`QA-n`), add a short dated note at the top of that review file saying what changed, and leave the finding **open for the accessibility checker, clinical hazard checker or component tester to re-check**.
 - **Keep AI markers.** Leave every file's *AI-generated draft* marker in place. If you change a file whose **Reviewed by:** line names a person, set it to `changed by feedback applier on <date> after review by <name>; needs review again` (`AGENTS.md`, *Marking AI-generated work*).
 - **Never edit `build/design-system/` here.** Code fixes in the design system copy belong to the component builder (`build-in-design-system`).

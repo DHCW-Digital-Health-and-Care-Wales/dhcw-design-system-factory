@@ -24,5 +24,5 @@ Read [`AGENTS.md`](../../AGENTS.md) and follow [`.claude/skills/deliver-story/SK
 
 1. Run `node .claude/skills/deliver-story/scripts/status.js` (with the folder or `ST-nnn` / `FT-nnn` ID if given) to inspect current artefacts, blocking open questions, and the next step.
 2. Read the `.claude/skills/<step>/SKILL.md` file for each step before executing it.
-3. Stop at every person-review gate and whenever a step produces **Blocking** open questions.
+3. Stop at every person-review gate and whenever a step produces **Blocking** open questions. A design system gap **stops the pipeline**, even when the person asked for several steps at once: resume only after a person's `**Decided (by <name>, <date>):**` is recorded and `status.js` no longer shows the folder as STOPPED (`AGENTS.md`, step 4).
 4. Delegate independent reviews and guarded build/test steps to `accessibility-checker`, `clinical-hazard-checker`, `component-builder` and `component-tester` (via subagents if available, or handoff buttons).

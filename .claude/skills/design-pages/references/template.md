@@ -45,6 +45,10 @@ Feature: <page> — design checks
 ```
 
 ## Risks
+
 ## Gaps
+| Need | Gap type (`component` / `pattern` / `style`) | Closest in the design system | Candidate reference | Disposition (`Blocking` / `work/design-system/<name>` / `Decided: ...`) |
+|---|---|---|---|---|
+
 ## Open questions
 ## Assumptions

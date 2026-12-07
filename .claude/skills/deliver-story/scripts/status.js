@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const { FACTORY_ROOT } = require("../../../lib/design-system");
+const { checkOwnership } = require("./check-ownership");
 
 const WORK_ROOT = path.join(FACTORY_ROOT, "work");
 const args = process.argv.slice(2);
@@ -42,10 +43,12 @@ function findBlockingQuestions(dir) {
     if (!sec) continue;
     const body = sec.split(/^##+\s+/m)[0];
     for (const line of body.split(/\r?\n/)) {
-      if (!/\*\*Blocking\*\*/i.test(line)) continue;
-      /* Resolved questions are struck through with ~~...~~ and/or marked Decided: per AGENTS.md. */
-      if (/~~[\s\S]*~~/.test(line) || /\*\*Decided:/i.test(line)) continue;
-      hits.push({ file: name, text: line.trim().replace(/^\d+\.\s*|^-\s*/, "") });
+      /* Matches **Blocking**, **Blocking:** and **Blocking — escalate to <role>:** (AGENTS.md). */
+      if (!/\*\*Blocking\b/i.test(line)) continue;
+      /* Resolved questions are struck through with ~~...~~ and/or marked Decided per AGENTS.md. */
+      if (/~~[\s\S]*~~/.test(line) || /\*\*Decided\b/i.test(line)) continue;
+      const text = line.trim().replace(/^\d+\.\s*|^-\s*/, "");
+      hits.push({ file: name, text, dsGap: /design system/i.test(text) });
     }
   }
   return hits;
@@ -53,7 +56,7 @@ function findBlockingQuestions(dir) {
 
 /* AI markers (docs/adr/0002-mark-ai-generated-output.md): agent outputs carry "AI-generated draft" and a "Reviewed by:" line. */
 function checkAiMarkers(dir) {
-  const names = ["request.md", "brief.md", "story.feature", "feature.feature", "journey.md", "content.md", "ui-spec.md", "a11y-review.md", "clinical-safety.md", "legacy-spec.md", "feature.md", "story.md", "translation-pack.md", "build/dev-notes.md", "build/qa-report.md"];
+  const names = ["request.md", "brief.md", "story.feature", "feature.feature", "journey.md", "content.md", "ui-spec.md", "a11y-review.md", "clinical-safety.md", "legacy-spec.md", "feature.md", "story.md", "translation-pack.md", "share/test-plan.md", "build/dev-notes.md", "build/qa-report.md"];
   const unreviewed = [], unmarked = [];
   for (const name of names) {
     const text = readText(path.join(dir, name));
@@ -115,8 +118,34 @@ function isBuiltInDesignSystem(product) {
   return true;
 }
 
+function findUnresolvedDsGaps(dir, product) {
+  if (product === "none" || product === "design-system") return [];
+  const spec = readText(path.join(dir, "ui-spec.md"));
+  if (!spec) return [];
+  const sec = spec.split(/^##+\s+Gaps\b/im)[1];
+  if (!sec) return [];
+  const body = sec.split(/^##+\s+/m)[0];
+  const unresolved = [];
+  const dsRoot = path.join(WORK_ROOT, "design-system");
+  const existingDs = fs.existsSync(dsRoot) ? fs.readdirSync(dsRoot).map((d) => d.toLowerCase()) : [];
+
+  for (const line of body.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("|") || /---/.test(trimmed) || /^\|\s*Need\b/i.test(trimmed)) continue;
+    if (/\bDecided:/i.test(trimmed) || /work\/design-system\/[a-z0-9-]+/i.test(trimmed)) continue;
+    const cols = trimmed.split("|").map((c) => c.trim()).filter(Boolean);
+    if (!cols.length || /^(none|n\/a|-)$/i.test(cols[0])) continue;
+    /* Check if a matching design-system folder already exists. */
+    const slug = cols[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (slug && existingDs.includes(slug)) continue;
+    unresolved.push(cols[0]);
+  }
+  return unresolved;
+}
+
 function inspectFolder(dir, isSplitStory = false) {
   const rel = path.relative(WORK_ROOT, dir).split(path.sep).join("/");
+  const intakeText = readText(path.join(dir, "intake.md"));
   const reqText = readText(path.join(dir, "request.md"));
   const storyMdText = readText(path.join(dir, "story.md"));
   const featMdText = readText(path.join(dir, "feature.md"));
@@ -125,6 +154,13 @@ function inspectFolder(dir, isSplitStory = false) {
   const level = isSplitStory
     ? "split-story"
     : (levelMatch ? levelMatch[1].toLowerCase() : hasFeatureGherkin || featMdText ? "feature" : "story");
+  const intentMatch = reqText && reqText.match(/\*\*Intent:\*\*\s*(discovery-prototype|delivery)/i);
+  const intent = intentMatch ? intentMatch[1].toLowerCase() : "delivery";
+  const fidelityMatch = reqText && reqText.match(/\*\*Fidelity:\*\*\s*(low|high)/i);
+  const fidelity = fidelityMatch ? fidelityMatch[1].toLowerCase() : "high";
+  const track = intent === "discovery-prototype"
+    ? (fidelity === "low" ? "concept-discovery" : "validation-prototype")
+    : "delivery";
 
   const gherkinFile = level === "feature" ? "feature.feature" : "story.feature";
   const gherkinText = readText(path.join(dir, gherkinFile));
@@ -144,6 +180,7 @@ function inspectFolder(dir, isSplitStory = false) {
 
   const legacySpecText = readText(path.join(dir, "legacy-spec.md"));
   const files = {
+    intake: Boolean(intakeText),
     legacySpec: Boolean(legacySpecText),
     request: fs.existsSync(path.join(dir, "request.md")),
     gherkin: fs.existsSync(path.join(dir, gherkinFile)),
@@ -155,6 +192,7 @@ function inspectFolder(dir, isSplitStory = false) {
     a11yReview: fs.existsSync(path.join(dir, "a11y-review.md")),
     clinicalSafety: fs.existsSync(path.join(dir, "clinical-safety.md")),
     share: shareHtmls.length > 0,
+    testPlan: fs.existsSync(path.join(dir, "share", "test-plan.md")),
     featureSplit: fs.existsSync(path.join(dir, "feature.md")),
     devNotes: fs.existsSync(path.join(dir, "build", "dev-notes.md")),
     qaReport: fs.existsSync(path.join(dir, "build", "qa-report.md")),
@@ -201,11 +239,28 @@ function inspectFolder(dir, isSplitStory = false) {
   const blocking = findBlockingQuestions(dir);
   const translation = countUntranslated(dir);
   const ai = checkAiMarkers(dir);
+  const dsGaps = isSplitStory ? [] : findUnresolvedDsGaps(dir, product);
   if (ai.unmarked.length) warnings.push(`${ai.unmarked.length} file(s) with no AI marker: ${ai.unmarked.join(", ")}`);
+  if (reqText && /<(story-id|short name|role or team)/i.test(reqText)) {
+    warnings.push("request.md still has unfilled template placeholders — run grill-request / check-intake.js");
+  }
+  if (dsGaps.length) {
+    warnings.push(`${dsGaps.length} design system gap(s) in ui-spec.md with no decision or work/design-system/<gap>/request.md — decide or run raise-ds-request.js`);
+  }
   const pendingTriage = legacySpecText ? (legacySpecText.match(/\|\s*Pending triage\s*\|/gi) || []).length : 0;
   if (files.legacySpec && files.request && pendingTriage > 0) {
     warnings.push(`${pendingTriage} item(s) in legacy-spec.md still say "Pending triage" — run parity.js`);
   }
+
+  /* Pipeline stop (AGENTS.md, Mandatory escalation stop-points 1): an unanswered design system gap halts
+     the pipeline. No skill after the one that found the gap may run until a person decides. */
+  const stopReasons = [];
+  for (const b of blocking.filter((x) => x.dsGap)) stopReasons.push(`unanswered design system gap question in ${b.file}`);
+  for (const g of dsGaps) stopReasons.push(`design system gap "${g}" in ui-spec.md has no Decided: disposition`);
+  const statusLine = reqText && reqText.match(/^\*\*Status:\*\*\s*(.+)$/im);
+  if (statusLine && /^blocked\b/i.test(statusLine[1].trim())) stopReasons.push(`request.md Status: ${statusLine[1].trim()}`);
+  /* Design system work (product none) is the answer to a gap, so it is never stopped by one. */
+  const stopped = !isSplitStory && product !== "none" && product !== "design-system" && stopReasons.length > 0;
 
   /* Determine next step in pipeline order. */
   let nextStep = "complete";
@@ -221,7 +276,9 @@ function inspectFolder(dir, isSplitStory = false) {
       nextStep = "ready for backlog / Azure DevOps";
     }
   } else if (!files.request) {
-    nextStep = files.legacySpec ? "triage-legacy (legacy triage)" : "grill-request (request clarifier)";
+    if (files.legacySpec) nextStep = "triage-legacy (legacy triage)";
+    else if (files.intake) nextStep = "grill-request (quality-check intake.md -> request.md)";
+    else nextStep = "grill-request (request clarifier)";
   } else if (!files.gherkin || !files.brief) {
     nextStep = "write-story (story writer)";
   } else if (!files.journey) {
@@ -238,6 +295,10 @@ function inspectFolder(dir, isSplitStory = false) {
     nextStep = isClinical && !files.clinicalSafety
       ? "clinical-safety-review (clinical hazard checker), then share-prototype"
       : "share-prototype (prototype bundler)";
+  } else if (intent === "discovery-prototype") {
+    nextStep = !files.testPlan
+      ? "share-prototype (write share/test-plan.md)"
+      : "test prototype with users -> apply-feedback (or set Intent: delivery to split/build)";
   } else if (level === "feature" && !files.featureSplit) {
     nextStep = "person design review -> split-feature (feature splitter)";
   } else if (level === "feature" && files.featureSplit) {
@@ -256,15 +317,25 @@ function inspectFolder(dir, isSplitStory = false) {
     nextStep = "post-build audit & person reviews build/changes.patch";
   }
 
+  if (stopped) {
+    nextStep = `STOPPED: a person must decide the design system gap before ${nextStep}`;
+  }
+
   return {
     folder: rel,
     absPath: dir,
     id,
     level,
+    track,
+    intent,
+    fidelity,
     product,
     isClinical,
     scenarios: scenarios.length,
     blocking,
+    dsGaps,
+    stopped,
+    stopReasons,
     warnings,
     translation,
     ai,
@@ -293,7 +364,7 @@ function discoverWorkItems() {
     }
   };
 
-  const isWorkFolder = (dir) => ["legacy-spec.md", "request.md", "story.feature", "feature.feature", "ui-spec.md", "story.md"].some((f) => fs.existsSync(path.join(dir, f)));
+  const isWorkFolder = (dir) => ["intake.md", "legacy-spec.md", "request.md", "story.feature", "feature.feature", "ui-spec.md", "story.md"].some((f) => fs.existsSync(path.join(dir, f)));
 
   for (const area of fs.readdirSync(WORK_ROOT).sort()) {
     if (area.startsWith("_") || area.startsWith(".")) continue;
@@ -342,19 +413,26 @@ function nextId(prefix, nums) {
 
 const { items, splitStories, usedSt, usedFt } = discoverWorkItems();
 const nextIds = { story: nextId("ST", usedSt), feature: nextId("FT", usedFt) };
+const ownership = checkOwnership(FACTORY_ROOT);
 
 if (!query) {
   if (asJson) {
-    console.log(JSON.stringify({ nextFreeIds: nextIds, items, splitStories }, null, 2));
+    console.log(JSON.stringify({ nextFreeIds: nextIds, ownership, items, splitStories }, null, 2));
     process.exit(0);
   }
-  console.log(`Next free IDs: ${nextIds.story} (story), ${nextIds.feature} (feature)\n`);
+  console.log(`Next free IDs: ${nextIds.story} (story), ${nextIds.feature} (feature)`);
+  if (ownership.errors.length || ownership.warnings.length) {
+    for (const e of ownership.errors) console.log(`OWNERSHIP ERROR: ${e}`);
+    for (const w of ownership.warnings) console.log(`SOURCE CURRENCY WARNING: ${w}`);
+  }
+  console.log("");
   if (!items.length) {
     console.log("No work items found under work/.");
     process.exit(0);
   }
   for (const it of items) {
     const flags = [];
+    if (it.stopped) flags.push("STOPPED on design system gap");
     if (it.blocking.length) flags.push(`${it.blocking.length} BLOCKING`);
     if (it.isClinical && !it.files.clinicalSafety && it.files.a11yReview) flags.push("CSO log owed");
     if (it.ai.unreviewed.length) flags.push(`${it.ai.unreviewed.length} AI draft(s) unreviewed`);
@@ -396,6 +474,12 @@ console.log(`Welsh pending: ${match.translation.markdownMarkers} [CY: needs tran
 
 if (match.ai.unreviewed.length) console.log(`AI drafts not yet reviewed by a person: ${match.ai.unreviewed.join(", ")}`);
 
+if (match.stopped) {
+  console.log(`\nPIPELINE STOPPED (design system gap). Do not run the next skill until a person decides:`);
+  for (const r of match.stopReasons) console.log(`  - ${r}`);
+  console.log(`  A person chooses: redesign with existing components, descope, or raise-ds-request.js and wait.`);
+  console.log(`  Record it as **Decided (by <name>, <date>):** and, if waiting, set request.md **Status:** Blocked ...; clear that Status to resume.`);
+}
 if (match.blocking.length) {
   console.log(`\nBlocking open questions (${match.blocking.length}):`);
   for (const b of match.blocking) console.log(`  - (${b.file}) ${b.text}`);

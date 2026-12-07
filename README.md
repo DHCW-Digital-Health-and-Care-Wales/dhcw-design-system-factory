@@ -43,22 +43,34 @@ The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gat
    - **GitHub Copilot (VS Code, Visual Studio, CLI):** custom instructions load from `.github/copilot-instructions.md` and `AGENTS.md`, skills auto-discover from `.claude/skills/`, custom agents (`grill-request`, `deliver-story`, `accessibility-checker`, `clinical-hazard-checker`, `component-builder`, `component-tester`) appear in the Agents picker from `.github/agents/`, and `/` prompt shortcuts (`/grill-request`, `/deliver-story`, `/status`, `/apply-feedback`, `/prepare-translation`, `/onboard-product`) load from `.github/prompts/`.
    - **Google Antigravity:** skills load automatically via `.agents/skills.json` alongside `AGENTS.md` and `GEMINI.md`.
 
-## Start with the request clarifier
+## Start with a prompt or an intake form
 
-For anything new, just say what you want in Claude Code, for example "I need a way to stop reports being published twice". The `grill-request` skill (request clarifier) grills you in a few short rounds of multiple-choice questions, with a suggested answer each time, then writes `work/<area>/<name>/request.md` for you to check. Every other agent works from that file. Say "good enough" to stop early.
+You can start new work in two ways — both go through `grill-request` (request clarifier) so `work/<area>/<name>/request.md` ends up as a solid user-centred mini-PRD:
 
-## Try it with a spec
+1. **Simple prompt:** say what you want in a sentence or two, for example `"I need a way to stop reports being published twice"`. The request clarifier coaches you in short rounds of multiple-choice questions (covering users and frequency, goals and before/after tasks, current tools and workarounds, context of use and error consequences, accessibility/inclusion/Welsh, and what you want to learn from the prototype), then writes `work/<area>/<name>/request.md` for you to check. Say `"good enough"` to stop early.
+2. **Request intake form (Markdown or Microsoft Forms):** fill in [`.claude/skills/grill-request/references/intake-form.md`](.claude/skills/grill-request/references/intake-form.md) and save it at `work/<area>/<name>/intake.md`, or paste a response from a Microsoft Form built with [`.claude/skills/grill-request/references/ms-forms-guide.md`](.claude/skills/grill-request/references/ms-forms-guide.md). Ask the request clarifier to check it: it runs `check-intake.js`, keeps your original submission word-for-word, skips everything answered well, and asks follow-up questions **only** where answers are vague, one-word or solution-led.
 
-If you already have a complete spec, skip the request clarifier and save it yourself.
+When a request is an early **discovery prototype** (`Intent: discovery-prototype`, optionally `Fidelity: low` for greyscale wireframes), the pipeline stops after `share-prototype` so you can test assumptions with users before splitting stories or writing code.
 
-1. Create a folder for the work and save your spec in it:
+## When the design system has a gap (Contribution route)
+
+Agents never make up components, styles, tokens or cobbled workarounds to fill a gap in the DHCW design system. Outside `work/design-system/<name>/`, if a journey or page hits a need the design system cannot meet, agents redirect you to the **Contribution route** ([`context/contribution-route.md`](context/contribution-route.md)):
+
+1. The page spec writer logs the gap in `ui-spec.md`, specifies `kit.gap(...)` (`.wf-gap`) for the wireframes, and raises `**Blocking — escalate to DHCW design system team**`.
+2. You choose whether to redesign with existing components, descope for now, or raise a formal contribution/roadmap request:
    ```
-   work\design-system\auto-complete\request.md
+   node .claude/skills/design-pages/scripts/raise-ds-request.js <area>/<name> <gap-name> --type component
    ```
-2. In Claude Code, ask for the first step:
+   That creates `work/design-system/<gap-name>/request.md` (from [`.claude/skills/design-pages/references/ds-gap-request.md`](.claude/skills/design-pages/references/ds-gap-request.md)) with a **pre-populated GitHub New Issue link** (`[Fill in: …]` placeholders included) and an email fallback for `design.system@wales.nhs.uk` so real service needs feed the beta roadmap. Starter files to publish a Contribution page and GitHub Issue Form on `nhsw-component-library` live in [`docs/design-system-contribution-starter/`](docs/design-system-contribution-starter/README.md).
+
+## Walk through the pipeline
+
+Once `work/<area>/<name>/request.md` is ready (for example `work/design-system/auto-complete/request.md`):
+
+1. Ask for the story and brief:
    > Ask the story writer to write the story for `work/design-system/auto-complete/request.md`.
-3. Read the story and answer its open questions. This is the point where changes are cheapest.
-4. Carry on down the line, one agent at a time:
+2. Read the story and answer its open questions. This is the point where changes are cheapest.
+3. Carry on down the line, one agent at a time:
    > Ask the journey mapper to map the journey for `design-system/auto-complete`.
    >
    > Ask the content drafter to write the content for `design-system/auto-complete`.
@@ -68,8 +80,8 @@ If you already have a complete spec, skip the request clarifier and save it your
    > Ask the wireframe builder to build the wireframes for `design-system/auto-complete`.
    >
    > Ask the accessibility checker to review `design-system/auto-complete`.
-5. Open `work/design-system/auto-complete/wireframes/index.html` in a browser to click through the design, and review the design before anyone builds it.
-6. Make the working copy of the design system, then ask for the build:
+4. Open `work/design-system/auto-complete/wireframes/index.html` in a browser to click through the design, and review the design before anyone builds it.
+5. Make the working copy of the design system, then ask for the build:
    ```
    node .claude/skills/build-in-design-system/scripts/setup-workspace.js design-system/auto-complete
    ```
@@ -77,8 +89,8 @@ If you already have a complete spec, skip the request clarifier and save it your
    >
    > Ask the component tester to test `design-system/auto-complete`.
 
-   Defects the component tester finds go back to the component builder, and they repeat until the component tester reports the work is ready. The accessibility checker then audits the built component, the page spec writer checks it against the spec and the content drafter checks its wording.
-7. Review the result. `work/design-system/auto-complete/build/changes.patch` holds every change and `qa-report.md` says what was tested. Apply it to your own clone when you are happy:
+   Defects the component tester finds go back to the component builder, and they repeat until no automated blockers remain and the component tester recommends human review. The accessibility checker then checks the built component, the page spec writer compares it against the spec and the content drafter compares its wording — flagging differences and recommendations for a person to review.
+6. Review the result. `work/design-system/auto-complete/build/changes.patch` holds every change and `qa-report.md` says what was tested. Apply it to your own clone when you are happy:
    ```
    cd ..\nhsw-component-library
    git checkout -b my-branch
@@ -86,7 +98,7 @@ If you already have a complete spec, skip the request clarifier and save it your
    ```
    Then review, commit and push it yourself. `git apply --check` first shows whether the patch applies cleanly. The patch starts with an *AI-generated* header: keep its `AI-assisted:` trailer in your commit message.
 
-**Everything the agents make is marked as AI-generated**: a marker and a *Reviewed by* line at the top of each file, an `@ai-generated` tag on Gherkin, and a banner on wireframes and shared prototypes. Put your name in *Reviewed by* once you've checked a file. `status.js` lists drafts no one has reviewed yet. See [`docs/adr/`](docs/adr/) for why.
+**AI supports professional judgement — it never replaces it or approves work.** Every skill has an owning DHCW discipline in [`context/skill-ownership.md`](context/skill-ownership.md) (`node .claude/skills/deliver-story/scripts/check-ownership.js` checks for stale source material), and agents escalate exceptions, conflicting guidance, design system gaps and high-risk decisions to a person (`**Blocking — escalate to <discipline>**`). Everything the agents make carries an *AI-generated draft* marker and a *Reviewed by* line: the person who uses, shares or commits an output is responsible for validating it and recording their name, role and date in *Reviewed by*. `status.js` lists drafts no one has reviewed yet. See [`docs/adr/`](docs/adr/) for why.
 
 Each agent reads everything before it, so you can stop, edit a file by hand, and carry on.
 

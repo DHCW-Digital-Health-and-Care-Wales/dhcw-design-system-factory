@@ -4,11 +4,12 @@ Everything for one story sits in one folder, grouped by area and given a short n
 
 ```
 work/<area>/<name>/
+  intake.md          optional human-filled intake form or pasted MS Forms response (.claude/skills/grill-request/references/intake-form.md)
   legacy-spec.md     characterise-legacy & triage-legacy: legacy rules (LR-*), queried defects (LD-*), obsolete items (LO-*) and dispositions (legacy modernisation only)
   legacy-characterisation.feature  characterise-legacy: as-is characterisation BDD of legacy code before triage (legacy modernisation only)
-  request.md         grill-request (or triage-legacy): the clarified request, with the original wording kept in it
+  request.md         grill-request (or triage-legacy): the UCD & problem mini-PRD (users, frequency, workarounds, context, risk, language, prototyping goals, scope, rules, data sources) — single source of truth for UCD context
   story.feature      write-story: user story and behaviour scenarios
-  brief.md           write-story: users, context, data, risk (from its references/brief.md)
+  brief.md           write-story: lean story-to-design hand-off (pipeline track, journey start/end, shell & patient header, stack constraints, scenario field formats — never duplicates request.md)
   journey.md         map-journey: journey map, page inventory, navigation
   content.md         content-design: wording for every page and state, English and Welsh
   ui-spec.md         design-pages: page-by-page design spec
@@ -20,7 +21,8 @@ work/<area>/<name>/
   feedback-YYYY-MM-DD.md  apply-feedback: stakeholder or reviewer comments, decisions and files updated
   translation-pack.md / .csv  prepare-translation: bilingual string table for translators, with screen context
   share/             share-prototype: <id>-wireframes.html (every page and state, one offline file),
-                     <id>-prototype.html and build-share.js for a design system component, shots/
+                     <id>-prototype.html and build-share.js for a design system component,
+                     test-plan.md when Intent: discovery-prototype, shots/
   build/
     BASELINE.txt       which design system commit the copy came from, and known stale files
     design-system/     build-in-design-system and test-in-design-system: a fresh copy of the design system (not tracked by git)

@@ -14,11 +14,16 @@ You describe **what users need and how the service must behave**. You never choo
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-- The request, usually `work/<area>/<name>/request.md`, normally written by the request clarifier — or by legacy triage (`triage-legacy`) alongside `legacy-spec.md` when replacing legacy code. Treat **Decided** answers as settled and carry open questions forward instead of asking them again. If `legacy-spec.md` exists, read it too: include every `Keep`, `Fix` and `Change` item, leave out every `Drop` item, and never copy WinForms/legacy UI mechanics or `legacy-characterisation.feature` defects into target scenarios. If the request is thin and has not been grilled or triaged, say so and suggest the request clarifier (greenfield) or `modernise-legacy` (legacy code) first.
-- `references/brief.md`, which you fill in alongside the story.
+- The request, usually `work/<area>/<name>/request.md`, normally written by the request clarifier — or by legacy triage (`triage-legacy`) alongside `legacy-spec.md` when replacing legacy code. Treat **Decided** answers as settled and carry open questions forward instead of asking them again. If `request.md` sets **Intent:** `discovery-prototype`, scope the scenarios to the journey slice and assumptions named under *Prototyping and learning goals* rather than inventing delivery scope outside it, and copy the intent and fidelity into `brief.md`. If `legacy-spec.md` exists, read it too: include every `Keep`, `Fix` and `Change` item, leave out every `Drop` item, and never copy WinForms/legacy UI mechanics or `legacy-characterisation.feature` defects into target scenarios. If an un-grilled `intake.md` exists without `request.md`, or if `request.md` is thin and has not been grilled or triaged, stop and suggest running `grill-request` (greenfield / intake form) or `modernise-legacy` (legacy code) first.
+- `references/brief.md`, the story-to-design hand-off brief you fill in alongside the story. **Keep a strict separation from `request.md`:** `request.md` holds all UCD, user, workaround, accessibility/Welsh, risk, data-source and prototyping context; `brief.md` holds **only** the pipeline track, journey entry/exit boundaries, shell/patient-header choice, stack constraints and scenario field formats. Never copy or paraphrase `request.md` sections into `brief.md`.
 - Any research, analytics or clinical safety notes the request links to.
 
-If the request doesn't say who the user is, what they're trying to achieve, or why, don't guess. Return the questions you need answered instead.
+If `request.md` doesn't say who the user is, what they're trying to achieve, or why, don't guess. Return the questions you need answered (or send it back to `grill-request`) instead.
+
+**Three pipeline tracks (from `request.md` *Intent* + *Fidelity*):**
+- **Concept discovery** (`Intent: discovery-prototype`, `Fidelity: low`): write scenarios **only** for the journey slice and risky assumptions named in `request.md` *Prototyping and learning goals*. Include happy path, key failure/safety paths on that slice, `@welsh` and `@a11y` outcomes, and leave out out-of-slice edge permutations so the team can test the concept fast.
+- **Validation prototype** (`Intent: discovery-prototype`, `Fidelity: high`): full scenario coverage for the journey slice or screen being validated ahead of user research and CSO review.
+- **Delivery** (`Intent: delivery`, `Fidelity: high`): full INVEST / whole-screen scenario coverage ready for story splitting or build.
 
 # What you produce
 
@@ -27,7 +32,7 @@ Copy `references/story-template.feature` to `work/<area>/<name>/story.feature` a
 In `work/<area>/<name>/`:
 
 1. `story.feature` — the story and its acceptance criteria in Gherkin.
-2. `brief.md` — the brief, filled in from the story. Leave fields you can't fill empty and list them under *Open questions*.
+2. `brief.md` — the lean design hand-off brief (track, journey boundaries, shell/patient header, stack, and scenario field formats). Leave fields you can't work out empty and list them under *Open questions*.
 
 # How to write the story
 

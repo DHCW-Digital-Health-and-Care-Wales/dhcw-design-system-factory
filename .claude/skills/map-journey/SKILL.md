@@ -15,8 +15,9 @@ Label for hand-offs: Journey mapper. Decide **how many pages there are, what eac
 **Features.** In a feature folder (`work/<area>/<name>/`), read `feature.feature` wherever this skill says `story.feature`: it holds every scenario for the whole screen. Design the whole screen; it's split into stories after the design review.
 
 From `work/<area>/<name>/`:
+- `request.md` — UCD truth: users, frequency of use, immediately before/after workflow, pace and interruptions, solo vs another person present, error consequences, and prototyping track/slice.
 - `story.feature` — every scenario must have a path through your journey.
-- `brief.md` — audience, context, where the journey starts and ends, and what it sits alongside.
+- `brief.md` — story-to-design hand-off: pipeline track, where the journey starts and ends, shell/patient-header choice, and what it sits alongside.
 
 Plus the DHCW design system rules (see `AGENTS.md`). For navigation decisions, read the guidance pages for **page templates, header, site navigation, breadcrumbs, back link, pagination, skip link and footer** before deciding.
 
@@ -91,8 +92,10 @@ Feature: Record a vaccination — journey checks
 - Use an interrupt page (blue background) only when users are leaving the NHS Wales App for a third-party service.
 
 **Structuring the journey**
-- Public transactional journeys: one question or task per page. Staff journeys may group related fields on one page where clinicians need to compare or enter them together; say why when you do.
-- Before anything is submitted that's hard to undo (clinical data, personal data sent to another service, legal declarations), add a check answers page with "change" links that return to it (WCAG 3.3.4). Use the NHS.UK service manual's check answers pattern until DHCW publishes one, and log it as a gap.
+- **Frequency of use (`request.md`):** public and infrequent tasks (`once a year`) use one question or task per page. High-frequency staff tasks (`30 times a shift`) may group related fields on one page where clinicians or administrators need to enter or compare them rapidly, and avoid unnecessary confirmation interstitials on reversible actions; say why when you group fields.
+- **Discovery slice (`Intent: discovery-prototype`):** map only the journey slice under test in `request.md` *Prototyping and learning goals*, showing out-of-slice entry and exit points as named terminal nodes in the Mermaid diagram rather than inventing unrequested pages.
+- **Interruptions and pace (`request.md`):** when `request.md` notes frequent mid-task interruptions or tasks completed over a longer period, plan explicit timeout warnings, safe back-links, and state preservation so interrupted users never lose typed answers.
+- Before anything is submitted that's hard to undo (clinical data, personal data sent to another service, legal declarations), add a check answers page with "change" links that return to it (WCAG 3.3.4). Compose it from existing DHCW components (`nhswSummaryList` and `nhswButton`) and log the unpublished pattern under `## Gaps`. If a journey step needs an interactive pattern or component that does not exist in the DHCW design system (for example an unsaved-changes modal), do **not** invent one: log it under `## Gaps` and raise a **Blocking** open question to redesign around existing components, descope, or trigger a design system request (`raise-ds-request.js`). Then **stop the pipeline** (`AGENTS.md`, step 4): finish `journey.md`, ask the person, and don't start `content-design` until their decision is recorded.
 - End submitted journeys on a confirmation page using the panel, saying what happens next.
 - Errors stay on the same page with an error summary; never route users to a separate error page for validation.
 - Give technical failures their own page, saying what happened, whether anything was saved, and what to do next. Never fail silently.

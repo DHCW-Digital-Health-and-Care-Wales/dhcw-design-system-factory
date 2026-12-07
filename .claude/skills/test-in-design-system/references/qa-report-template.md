@@ -4,8 +4,10 @@
 >
 > **Reviewed by:** not yet reviewed
 
-## Summary and verdict
-Ready | ready with fixes | not ready. Counts.
+> **Draft QA evidence to support human engineering and QA review.** Automated tests do not constitute release approval; a person must review `changes.patch`, complete any manual checks owed, and sign off.
+
+## Summary and recommendation
+Recommendation for human reviewer: ready for human review | fixes recommended before human review | blockers flagged. Counts.
 
 ## Traceability
 | Scenario or check (exact name) | Test (file and name), or why manual or not the design system's job |

@@ -33,6 +33,6 @@ This is the **legacy-entry pipeline**, counterpart to `deliver-story`. It uses a
 ## Execution rules
 
 - **Run `triage-legacy` here in the main conversation** because it asks the person questions. Run independent review and build/test steps via subagents (`accessibility-checker`, `clinical-hazard-checker`, `component-builder`, `component-tester`) when running end to end, just as `deliver-story` does.
-- **Stop at every person-review gate** (`M2`, `M3`, `M9`, `M10`, `M11`) and whenever a step ends with **Blocking** open questions.
+- **Stop at every person-review gate** (`M2`, `M3`, `M9`, `M10`, `M11`) and whenever a step raises `**Blocking — escalate to <discipline/role>**` (per `context/skill-ownership.md` — exceptions, conflicting guidance, design system gaps, clinical hazards or unverified clinical/Welsh wording). Agents recommend and flag; a person validates and signs `Reviewed by:`.
 - **Resuming:** run `node .claude/skills/deliver-story/scripts/status.js [<area>/<name> or ID]` to see where a legacy modernisation folder is up to and what step comes next.
 - **Parallel running & cutover:** at `M10` (`split-feature`), ensure `feature.md` *Risks* records any coexistence constraints from `legacy-spec.md` section 8 (for example whether Slice 1 is read-only alongside the legacy screen until Slice 2's write endpoints ship, as in `work/wis/user-management/feature.md`).

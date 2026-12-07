@@ -86,7 +86,7 @@ Copy `references/qa-report-template.md` to `work/<area>/<name>/build/qa-report.m
 
 - Tests and documents in the working copy (paths above).
 - `work/<area>/<name>/build/qa-report.md`, with:
-  1. **Summary and verdict:** ready, ready with fixes, or not ready, in a sentence or two, with the counts.
+  1. **Summary and recommendation:** `ready for human review` | `fixes recommended before human review` | `blockers flagged`, in a sentence or two, with the counts. Never frame this as release approval — a person reviews the report, manual checks and `changes.patch`.
   2. **Traceability:** a table of every scenario and check against its test (file and name), or why it's manual or not the design system's job.
   3. **Tests added or changed:** every file, and every existing test you changed deliberately (flagged).
   4. **Results:** a table of each command, what ran, pass and fail counts, duration; the red and green result; which checks couldn't run and why.

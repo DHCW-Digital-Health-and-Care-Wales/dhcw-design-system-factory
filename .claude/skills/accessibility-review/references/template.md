@@ -4,8 +4,10 @@
 >
 > **Reviewed by:** not yet reviewed
 
+> **Draft to support human accessibility review.** Automated axe checks catch roughly 30–40% of WCAG issues. This report flags findings and manual checks owed; it does not constitute WCAG 2.2 AA sign-off.
+
 ## Summary
-Result: ready | ready with fixes | not ready. Blockers: <n>. What was and wasn't tested.
+Recommendation for human reviewer: no automated blockers flagged — manual checks & human sign-off required | fixes recommended before human sign-off | blockers flagged. Blockers: <n>. What was and wasn't tested.
 
 ## Findings
 | ID | WCAG criterion and level | Where (page ID, state, element) | Evidence | Severity | Fix | Who fixes |

@@ -1,0 +1,76 @@
+name: Propose a component, pattern or style
+description: Request a new DHCW design system component, pattern or token/style backed by a service user need.
+title: "Proposal: [short name of component, pattern or style]"
+labels: ["proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping shape the DHCW design system roadmap. Share the user need and evidence behind your request — you do not need a finished design yet.
+        **Public repository:** never include real patient details, NHS numbers, internal URLs or personal staff email addresses.
+
+  - type: dropdown
+    id: gap-type
+    attributes:
+      label: What kind of gap is this?
+      description: Choose the closest match — we can refine this during triage.
+      options:
+        - Component (a reusable UI building block)
+        - Pattern (a multi-component page or interaction flow)
+        - Style or token (colour, spacing, typography, layout)
+        - Change to an existing component or guidance page
+    validations:
+      required: true
+
+  - type: input
+    id: service
+    attributes:
+      label: Which DHCW service or team needs this?
+      description: Name the product or service team (do not include personal email addresses) and the design system version you checked.
+      placeholder: "For example: Welsh Immunisation System (WIS) — checked against v1.4.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-need
+    attributes:
+      label: What are users trying to achieve, and in what context?
+      description: "Hint — consider: Who are the users, how frequently do they do this, what happens before and after, and are they working alone or with a patient/parent present? Describe the goal, not just a UI widget."
+      placeholder: "School immunisation nurses and operational admins need to sort a table of 200+ user accounts by name, role or status 15–20 times a week on shared clinic laptops..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: why-existing-fails
+    attributes:
+      label: Why cannot existing DHCW components, patterns or styles meet this need?
+      description: "Hint — consider: Which published components or patterns did you check, and what goes wrong for usability, accessibility, clinical safety or Welsh/English parity if you force this into them?"
+      placeholder: "Checked nhswTable (v1.4.0): column headers are static text with no accessible sort controls or aria-sort state..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence or reference patterns do you have?
+      description: "Hint — consider: User research findings, current workarounds, support tickets, clinical safety notes, other DHCW services sharing the need, or closest patterns in NHS.UK, GOV.UK, MOJ or W3C ARIA. Write 'Discovery assumption — not yet tested' if early."
+      placeholder: "Observed in 4 admin usability sessions; closest public-sector pattern is MOJ sortable table."
+    validations:
+      required: true
+
+  - type: textarea
+    id: a11y-welsh
+    attributes:
+      label: What accessibility, inclusion and Welsh/English needs apply?
+      description: "Hint — consider: Keyboard-only behaviour, screen reader announcements, voice control, 400% zoom, target size (WCAG 2.2 SC 2.5.8), and strings/plural forms that must be parameterised for Welsh and English."
+      placeholder: "Sort controls must be keyboard buttons inside <th> with aria-sort, announce current sort direction in English and Welsh via parameterised strings, and wrap cleanly at 400% zoom."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: Data and privacy check
+      options:
+        - label: I confirm this issue contains no real patient data, NHS numbers, internal-only URLs or personal staff email addresses.
+          required: true
