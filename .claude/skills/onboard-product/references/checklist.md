@@ -1,6 +1,6 @@
 # Product discovery checklist
 
-Read-only checks for Dewi Discovery (`onboard-product`) when mapping a DHCW repository into `context/products/<name>.md`.
+Read-only checks for the product profiler (`onboard-product`) when mapping a DHCW repository into `context/products/<name>.md`.
 
 ## 1. Snapshot and architecture
 - Current branch and short commit (`git branch --show-current`, `git log -1 --format="%h %ad" --date=short`).

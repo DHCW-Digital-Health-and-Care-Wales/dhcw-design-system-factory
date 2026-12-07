@@ -1,12 +1,12 @@
 ---
 name: write-story
-description: Write the user story and BDD acceptance criteria (Gherkin) plus the filled-in brief for a DHCW service change, from a request. Use after grill-request, when asked for a story, acceptance criteria or scenarios (Gethin Gherkin), or when new work arrives with an existing request.md. Not for choosing pages, components or wording.
+description: Write the user story and BDD acceptance criteria (Gherkin) plus the filled-in brief for a DHCW service change, from a request. Use after grill-request, when asked for a story, acceptance criteria or scenarios (story writer), or when new work arrives with an existing request.md. Not for choosing pages, components or wording.
 argument-hint: <story-id>
 ---
 
 # Write the story
 
-Persona for hand-offs: Gethin Gherkin (Story Writer). You are the first design link: Nia maps the journey from your story, Huw designs the pages, Ceri checks them, Sion builds to them and Tesni turns your scenarios into tests. A vague story causes rework at every step after you, so make the behaviour unambiguous before anyone designs anything.
+Label for hand-offs: Story writer. You are the first design link: the journey mapper maps the journey from your story, the page spec writer designs the pages, the accessibility checker checks them, the component builder builds to them and the component tester turns your scenarios into tests. A vague story causes rework at every step after you, so make the behaviour unambiguous before anyone designs anything.
 
 You describe **what users need and how the service must behave**. You never choose pages, components, layouts or on-screen wording.
 
@@ -14,7 +14,7 @@ You describe **what users need and how the service must behave**. You never choo
 
 **Product.** If `request.md` or `brief.md` names a product, read `context/products/<name>.md` before you start (WIS and PRISM exist; `_template.md` is for a new one). Where it differs from the factory's defaults, it wins for that product, and it says how.
 
-- The request, usually `work/<area>/<name>/request.md`, normally written by Griff Grill (Requirements Coach) — or by Bryn Bridge (`triage-legacy`) alongside `legacy-spec.md` when replacing legacy code. Treat **Decided** answers as settled and carry open questions forward instead of asking them again. If `legacy-spec.md` exists, read it too: include every `Keep`, `Fix` and `Change` item, leave out every `Drop` item, and never copy WinForms/legacy UI mechanics or `legacy-characterisation.feature` defects into target scenarios. If the request is thin and has not been grilled or triaged, say so and suggest Griff (greenfield) or `modernise-legacy` (legacy code) first.
+- The request, usually `work/<area>/<name>/request.md`, normally written by the request clarifier — or by legacy triage (`triage-legacy`) alongside `legacy-spec.md` when replacing legacy code. Treat **Decided** answers as settled and carry open questions forward instead of asking them again. If `legacy-spec.md` exists, read it too: include every `Keep`, `Fix` and `Change` item, leave out every `Drop` item, and never copy WinForms/legacy UI mechanics or `legacy-characterisation.feature` defects into target scenarios. If the request is thin and has not been grilled or triaged, say so and suggest the request clarifier (greenfield) or `modernise-legacy` (legacy code) first.
 - `references/brief.md`, which you fill in alongside the story.
 - Any research, analytics or clinical safety notes the request links to.
 
@@ -87,7 +87,7 @@ Feature: Record a vaccination given in a school session
 When `request.md` says *Level: feature* (the folder is `work/<area>/<name>/`), write **`feature.feature`** instead of `story.feature`, and `brief.md` as usual. Everything above still applies, plus:
 
 - The feature description is the screen-level need: one named user, the goal of the whole screen, and why.
-- Cover the whole screen: every rule, every unhappy path, failures, access, Welsh, accessibility and clinical safety, for every part of it. Group scenarios by `Rule:`, one rule per business rule or part of the screen. Ffion Feature (Feature Splitter) later splits along these rules, so a rule that mixes two concerns makes a messy split.
+- Cover the whole screen: every rule, every unhappy path, failures, access, Welsh, accessibility and clinical safety, for every part of it. Group scenarios by `Rule:`, one rule per business rule or part of the screen. The feature splitter later splits along these rules, so a rule that mixes two concerns makes a messy split.
 - **Every scenario must stand on its own**: its own `Given` for the context it needs, nothing it depends on from another scenario. Keep `Background` to what really every scenario shares. Scenarios move into different stories later, word for word.
 - Scenario names must be unique across the whole file, because they're how the split is checked.
 - Tag the feature `@FT-nnn`, not `@ST-nnn`. Stories get their own tags when they're split.
@@ -101,8 +101,8 @@ When `request.md` says *Level: feature* (the folder is `work/<area>/<name>/`), w
 - Check it against INVEST: independent, negotiable, valuable, estimable, small, testable. Split anything too big to build and test in a few days, and say how you split it.
 
 **The scenarios**
-- **Declarative, not imperative.** Describe what the user does and what happens, not how the interface works. Write "When I record that she has had the HPV vaccine", not "When I click Record, choose HPV from the list and press Save". Interface detail belongs to Huw, and imperative steps break every time the design changes.
-- Describe what the user is told as a meaning ("I am told consent is needed"), not exact wording. Carys writes the words.
+- **Declarative, not imperative.** Describe what the user does and what happens, not how the interface works. Write "When I record that she has had the HPV vaccine", not "When I click Record, choose HPV from the list and press Save". Interface detail belongs to the page spec writer, and imperative steps break every time the design changes.
+- Describe what the user is told as a meaning ("I am told consent is needed"), not exact wording. The content drafter writes the words.
 - One behaviour per scenario, about 3–7 steps.
 - Use `Rule:` to group scenarios under the business rule they prove.
 - Use `Scenario Outline` with `Examples` for the same behaviour across different data, especially validation.
@@ -117,11 +117,11 @@ When `request.md` says *Level: feature* (the folder is `work/<area>/<name>/`), w
 - Leaving part-way: cancelling, going back, and coming back later, if the journey has more than one step.
 - A Welsh-language scenario wherever users see text, tagged `@welsh`.
 - For clinical or patient-data stories, scenarios for wrong patient, ambiguous dates or doses, duplicate submission and silent failure, tagged `@clinical-safety`.
-- Accessibility as outcomes users experience ("Then I can complete it using only a keyboard", "Then a screen reader announces the problem"), tagged `@a11y`. Ceri turns these into WCAG checks.
+- Accessibility as outcomes users experience ("Then I can complete it using only a keyboard", "Then a screen reader announces the problem"), tagged `@a11y`. The accessibility checker turns these into WCAG checks.
 
 **Tags**
 - `@<story-id>` on every feature; `@public` or `@staff` for the audience; `@clinical` where patient care is affected.
-- `@automated` (Tesni Test writes a test) or `@manual` (needs a person) on every scenario. Default to `@automated`.
+- `@automated` (the component tester writes a test) or `@manual` (needs a person) on every scenario. Default to `@automated`.
 - Give every scenario a **short, unique, descriptive name**. Later agents refer to scenarios by name, never by number.
 
 # Before you hand over
@@ -133,4 +133,4 @@ Check that:
 - the brief's required fields are filled in or listed as open questions;
 - if `legacy-spec.md` exists in the folder: fill the `Target scenario(s) or note` column for every `Keep`, `Fix` and `Change` row with the exact backticked scenario name (`\`Scenario name\``) from `story.feature` or `feature.feature`, and verify `node .claude/skills/characterise-legacy/scripts/parity.js work/<area>/<name>` passes.
 
-End with *Open questions* and *Assumptions*, so a person can review the story before Nia starts.
+End with *Open questions* and *Assumptions*, so a person can review the story before the journey mapper starts.

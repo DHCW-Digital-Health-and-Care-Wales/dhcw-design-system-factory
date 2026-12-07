@@ -1,5 +1,9 @@
 # QA report: <story-id>
 
+> **AI-generated draft** · Agent: Component tester (`test-in-design-system`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 ## Summary and verdict
 Ready | ready with fixes | not ready. Counts.
 
@@ -20,7 +24,7 @@ Red and green: <result, or "no baseline">. Could not run: <what and why>.
 ## Defects
 | ID | Severity | Spec says | What happens | Steps and evidence | Who fixes |
 |---|---|---|---|---|---|
-| QA-1 | | | | | Sion |
+| QA-1 | | | | | Component builder |
 
 ## Before and after
 For a changed existing component: each pair by file name, what differs, and whether the spec asked for it.

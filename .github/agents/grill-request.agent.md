@@ -1,10 +1,10 @@
 ---
 name: grill-request
-description: Griff Grill (Requirements Coach). Grills a new idea, screen or change request in short multiple-choice rounds and writes work/<area>/<name>/request.md.
+description: Request clarifier. Grills a new idea, screen or change request in short multiple-choice rounds and writes work/<area>/<name>/request.md.
 handoffs:
   - label: Deliver Story or Feature
     agent: deliver-story
-    prompt: Check status.js for the new request.md and run write-story (Gethin Gherkin) as the next step.
+    prompt: Check status.js for the new request.md and run write-story (story writer) as the next step.
     send: false
 ---
 

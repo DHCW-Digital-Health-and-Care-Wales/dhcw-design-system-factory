@@ -1,9 +1,12 @@
 # FT-nnn: <feature title, as the Azure DevOps Feature>
 
+> **AI-generated draft** · Agent: Feature splitter (`split-feature`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 **Product:** <a file in context/products/>
 **Work item:** <Azure DevOps Feature ID, or blank until a person adds it>
 **Area:** <area tag the product uses, for example @LOCATIONS>
-**Split by:** Ffion Feature (Feature Splitter), <date>
 **Design:** reviewed on <date> by <role> (`a11y-review.md`, `ui-spec.md`, `share/<name>-wireframes.html`)
 
 ## Description

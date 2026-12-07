@@ -1,10 +1,13 @@
 # Legacy characterisation: <area>/<name>
 
+> **AI-generated draft** · Agent: Legacy code analyser (`characterise-legacy`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 **Product:** <product file in context/products/, or none>
 **Legacy source:** `<repo path>`, branch `<branch>`, commit `<short sha>` (inspected <date>)
 **Entry points inspected:** `<files, forms, controllers, stored procedures>`
 **Modern target compared (if any):** `<repo path, branch, commit — or "none">`
-**Characterised by:** Llewelyn Legacy (Legacy Archaeologist)
 
 ## 1. Purpose of the legacy screen or module
 Two to four sentences in plain English: who uses this part of the legacy system today, what job it does for them, and how they reach it.

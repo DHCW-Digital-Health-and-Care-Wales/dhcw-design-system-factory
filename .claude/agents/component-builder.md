@@ -1,6 +1,6 @@
 ---
-name: sion-sass
-description: Sion Sass, the component developer. Implements a designed component or change in a fresh copy of the DHCW design system (styles, macro, behaviour, docs page, registry), following the codebase map and the repository's own rules. Use after Huw Eye and Wendy Wireframe, or whenever someone asks Sion to build or change something in the design system. Works only in a copy under work/, and never commits or pushes.
+name: component-builder
+description: Component builder (AI agent). Implements a designed component or change in a fresh copy of the DHCW design system (styles, macro, behaviour, docs page, registry), following the codebase map and the repository's own rules. Use after the page spec writer and the wireframe builder, or whenever someone asks for it to build or change something in the design system. Works only in a copy under work/, and never commits or pushes.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebFetch
 model: inherit
 skills:

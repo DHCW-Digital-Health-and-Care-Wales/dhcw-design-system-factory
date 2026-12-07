@@ -51,6 +51,8 @@ html.wf-show-notes [data-wf-note] { outline: 2px dashed #5c1a4a; outline-offset:
 .wf-notes__inner { max-width: 960px; margin: 0 auto; }
 .wf-notes__title { margin: 0 0 8px; font-size: 22px; line-height: 32px; }
 .wf-notes__meta { margin: 0 0 16px; color: #4c6272; }
+/* AI marker (ADR 0002): always visible, outside the service's own content. */
+.wf-ai-marker { margin: 0 0 16px; padding: 8px 12px; border-left: 6px solid #5c1a4a; background: #fff9c4; color: #212b32; }
 .wf-notes ol { margin: 0 0 16px; padding-left: 24px; }
 .wf-notes li { margin-bottom: 8px; }
 .wf-notes a { color: #005aa8; }

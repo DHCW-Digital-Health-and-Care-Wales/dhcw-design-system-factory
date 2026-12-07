@@ -1,6 +1,6 @@
 # DHCW design system: codebase map
 
-For Sion Sass (Component Developer) and Tesni Test (Quality Assurer). It describes how the design system repository is organised and how to change it safely.
+For the component builder and the component tester. It describes how the design system repository is organised and how to change it safely.
 
 **Snapshot.** Mapped from a fresh clone of `main` at commit `ac40073`, release `v1.4.0`, on 2 December 2026. 881 tracked files. Repository: https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system (public, MIT licence; the written content is under the Open Government Licence). Package name: `dhcw-design-system`.
 
@@ -176,8 +176,8 @@ Run with Node 22. Several thousand unit tests take roughly two minutes on a Wind
 3. **Behaviour (if any):** a new section in `dist/nhsw-behaviours.js`, then `npm run build:js`.
 4. **Registry and rules:** an entry in `.agent/component-registry.md` listing every class and modifier. Update `.agent/design-system-rules.md` if the component adds guidance.
 5. **Docs page (if it is a public component):** `preview/components/<name>.html`; example pages in `preview/examples/`; a link in `preview/_data/side_nav.yml`; a card and image on `preview/components/index.html` (images come from `scripts/generate-component-previews.js`, which needs the preview server running).
-6. **Manual checklist (if there are `@manual` scenarios):** `preview/testing/<name>.html` and a link on `preview/testing/index.html`. *Written by Tesni Test, not Sion Sass.*
-7. **Tests:** the files in section 5, plus `specs/gherkin/<name>.md` and its entry in `specs/gherkin/README.md`. *Written by Tesni Test, not Sion Sass.*
+6. **Manual checklist (if there are `@manual` scenarios):** `preview/testing/<name>.html` and a link on `preview/testing/index.html`. *Written by the component tester, not the component builder.*
+7. **Tests:** the files in section 5, plus `specs/gherkin/<name>.md` and its entry in `specs/gherkin/README.md`. *Written by the component tester, not the component builder.*
 8. **Rebuild the generated files** (section 7), so the diff includes `preview/dist/*` and the search index.
 
 **Changing an existing component:** search for every place its classes are used (`grep` for the class name across `src`, `preview`, `specs`, `.agent`), and update tests that assert the old behaviour deliberately and visibly, not silently.

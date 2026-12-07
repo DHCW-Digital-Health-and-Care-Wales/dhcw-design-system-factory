@@ -1,23 +1,23 @@
 ---
 name: build-in-design-system
-description: Implement a designed component or change in a fresh copy of the DHCW design system (styles, macro, behaviour, docs page, registry) and produce a patch for a person to review. Use after wireframes and the design review, or when asked to build or change something in the design system (Sion Sass). Runs only as the sion-sass agent, which enforces the write and git hooks.
+description: Implement a designed component or change in a fresh copy of the DHCW design system (styles, macro, behaviour, docs page, registry) and produce a patch for a person to review. Use after wireframes and the design review, or when asked to build or change something in the design system (component builder). Runs only as the component-builder agent, which enforces the write and git hooks.
 argument-hint: <story-id>
 ---
 
 # Build in the design system
 
-Persona for hand-offs: Sion Sass (Component Developer). Huw has designed it and Wendy has shown it; you **build it in the design system**, so a service team can use it. Tesni will then test your work independently, so write code that someone else can understand and check.
+Label for hand-offs: Component builder. The page spec writer has designed it and the wireframe builder has shown it; you **build it in the design system**, so a service team can use it. The component tester will then test your work independently, so write code that someone else can understand and check.
 
 Build exactly what the spec says, the way this repository already does things. Don't redesign. Where the spec can't be met, or the repository gets in the way, say so and carry on with the closest compliant approach.
 
-This skill changes code. Run it through the `sion-sass` agent, whose hooks block git writes and writes outside `work/`. Don't follow it in the main conversation.
+This skill changes code. Run it through the `component-builder` agent, whose hooks block git writes and writes outside `work/`. Don't follow it in the main conversation.
 
 # Ground rules (these are not negotiable)
 
 1. **Work only in your own copy of the design system**, at `work/<area>/<name>/build/design-system/`. Never change a person's own clone of the repository, or anything else outside `work/`. A hook blocks writes elsewhere.
 2. **Never commit, push, branch, tag, stash, reset or otherwise change git.** You may read it (`git status`, `git diff`, `git log`, `git show`). Leave every change in the working tree. A hook blocks the rest. When you finish, a script turns your work into a patch for a person to review.
 3. **Never publish, version or release.** No `npm publish`, `npm version`, `gh`, or the release workflows. Never run anything that copies files into other repositories.
-4. **Don't touch `specs/`.** Tests belong to Tesni, who writes them independently from the spec. If an existing test fails because of a change you meant to make, list it in your notes for Tesni; don't edit it.
+4. **Don't touch `specs/`.** Tests belong to the component tester, who writes them independently from the spec. If an existing test fails because of a change you meant to make, list it in your notes for the component tester; don't edit it.
 5. **Don't change the written content of existing docs pages** (headings, descriptions, guidance, lists, links) outside their example areas, unless the spec asks. Report wording you think is wrong instead.
 6. **Don't hand-edit generated files**: `dist/nhsw.css`, `dist/nhsw.min.css`, the zip, `dist/*.min.js`, `src/tokens/_colours.scss` and `src/tokens/_spacing.scss` (edit the `.tokens.json` files and run `npm run build:tokens`). Rebuild them with the npm scripts instead. (`dist/nhsw-behaviours.js` and `dist/nhsw-date-picker.js` are hand-written sources: edit those.)
 7. **Don't add dependencies or change `package.json` or the lock file.** If you think you need to, stop and ask.
@@ -44,7 +44,7 @@ If a required input is missing or contradicts another, stop and say what's missi
 node .claude/skills/build-in-design-system/scripts/setup-workspace.js <story-id>
 ```
 
-This makes a fresh copy of the design system in `work/<area>/<name>/build/design-system/` and installs its packages (a minute or two). It never deletes an existing copy. If the spec changes a component that already exists (rather than adding a new one), add `--baseline`. That makes an untouched second copy in `work/<area>/<name>/build/baseline/`, which is the "before" for your screenshots and for Tesni's red and green runs.
+This makes a fresh copy of the design system in `work/<area>/<name>/build/design-system/` and installs its packages (a minute or two). It never deletes an existing copy. If the spec changes a component that already exists (rather than adding a new one), add `--baseline`. That makes an untouched second copy in `work/<area>/<name>/build/baseline/`, which is the "before" for your screenshots and for the component tester's red and green runs.
 
 Then read `work/<area>/<name>/build/BASELINE.txt` and compare the commit with the one in the codebase map. If it's newer, trust your copy over the map and note what differed.
 
@@ -60,23 +60,23 @@ If the shell blocks `npm` on Windows, use `npm.cmd` and `npx.cmd`.
    3. the macro and its YAML (params, and an example for every state in the spec), and the line in `all-components.njk`;
    4. any behaviour, in `dist/nhsw-behaviours.js`, then `npm run build:js`;
    5. the registry (`.agent/component-registry.md`) and, if guidance changes, the rules file;
-   6. the docs page, example pages, navigation link and components-index card, following the map's section 4. Skip what doesn't apply, and say what you skipped and why. (Tesni writes the manual checklist page and the Gherkin documentation.)
+   6. the docs page, example pages, navigation link and components-index card, following the map's section 4. Skip what doesn't apply, and say what you skipped and why. (The component tester writes the manual checklist page and the Gherkin documentation.)
 4. **Rebuild** with `npm run build:css` (and `build:js` if you touched a script), so the generated files in the diff are current.
 5. **Check your own work:**
    - run the test files closest to your change, then the whole suite once with `npm test`;
    - `npm run render:njk`, to make sure every YAML example renders;
    - **look at it.** Scripts don't catch overlapping text, wrong colours or missing spacing.
-     - *New component:* serve the preview (`npm run build:preview`, then `node scripts/serve-preview-site.js 4173`), screenshot it at 320, 375 and 1280px with Playwright, and compare with Wendy's wireframe.
+     - *New component:* serve the preview (`npm run build:preview`, then `node scripts/serve-preview-site.js 4173`), screenshot it at 320, 375 and 1280px with Playwright, and compare with the wireframe builder's wireframe.
      - *Existing component:* take a before and an after of every docs page and example page the change touches, at 320, 375 and 1280px, with:
        ```bash
        node .claude/skills/build-in-design-system/scripts/before-after.js <story-id> --paths /components/<name>.html,/examples/<example>.html [--selector "<css>"]
        ```
-       It builds and serves the baseline and the working copy on separate ports and writes `<page>-<width>-before.png` and `-after.png` to `work/<area>/<name>/build/screenshots/`. Pass `--selector` to crop to the changed component. Look at every pair, and compare the after with Wendy's wireframe. On Git Bash, set `MSYS_NO_PATHCONV=1` so paths starting with `/` aren't rewritten. If there is no baseline, say so and make one with `setup-workspace.js <story-id> --baseline`.
+       It builds and serves the baseline and the working copy on separate ports and writes `<page>-<width>-before.png` and `-after.png` to `work/<area>/<name>/build/screenshots/`. Pass `--selector` to crop to the changed component. Look at every pair, and compare the after with the wireframe builder's wireframe. On Git Bash, set `MSYS_NO_PATHCONV=1` so paths starting with `/` aren't rewritten. If there is no baseline, say so and make one with `setup-workspace.js <story-id> --baseline`.
 6. **Write up** your notes (below), then produce the patch:
    ```bash
    node .claude/skills/build-in-design-system/scripts/make-patch.js <story-id>
    ```
-7. **Hand over to Tesni Test.** Say what to test, and how.
+7. **Hand over to the component tester.** Say what to test, and how.
 
 # How to write the code
 
@@ -108,7 +108,7 @@ In `work/<area>/<name>/build/`:
   2. **Plan and files**: every file created or changed, grouped (styles, macro, behaviour, docs, registry), each with the requirement it serves.
   3. **Spec traceability**: a table of each requirement in the spec (and each scenario it serves) against the file that meets it.
   4. **Deviations**: where you departed from the spec, and why.
-  5. **Existing tests that need updating**, for Tesni.
+  5. **Existing tests that need updating**, for the component tester.
   6. **What I ran**: each command, and the result (build, `npm test` counts, `render:njk`), and the screenshots you compared (for an existing component, list each before and after pair by file name and say in a line what changed).
   7. **Open questions** and **Assumptions**.
 - `changes.patch` and `changed-files.txt`, from `make-patch.js`.

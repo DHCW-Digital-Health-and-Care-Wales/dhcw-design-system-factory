@@ -1,5 +1,9 @@
 # <Product>: what exists today and how we work on it
 
+> **AI-generated draft** · Agent: Product profiler (`onboard-product`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 For stories that change <product> screens or behaviour. Read from <repository location and commit>. Mark everything **(code)**, **(memory)** or **(confirm)**.
 
 ## What it is

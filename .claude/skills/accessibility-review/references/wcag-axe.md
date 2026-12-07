@@ -1,6 +1,6 @@
 # Accessibility context: WCAG 2.2 and axe-core
 
-Context for Ceri Contrast. Everything here is checked against:
+Context for the accessibility checker. Everything here is checked against:
 - **WCAG 2.2** (W3C Recommendation), the standard UK public sector services must meet at level AA.
 - **axe-core 4.14.0** (rule definitions read from `dequelabs/axe-core`, 15 October 2026). The DHCW design system's tests use `@axe-core/playwright` ^4.13.
 - **DHCW design system tokens** at `main`, 17 October 2026. Contrast ratios below were calculated from the token values.

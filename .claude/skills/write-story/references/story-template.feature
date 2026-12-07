@@ -1,5 +1,7 @@
-@<story-id> @<public|staff> @<clinical>
+@ai-generated @<story-id> @<public|staff> @<clinical>
 Feature: <the capability, as a short sentence>
+  # AI-generated draft · Agent: Story writer (`write-story`) · Created: <YYYY-MM-DD>
+  # Reviewed by: not yet reviewed
 
   As a <named user, such as "school immunisation nurse">
   I need to <goal>

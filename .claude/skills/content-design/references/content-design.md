@@ -1,6 +1,6 @@
 # Content design context: GOV.UK, NHS and Welsh-language guidance
 
-Context for Carys Copy. Read from the sources listed in section 11 on 18 October 2026. Where sources disagree, section 1 says which wins.
+Context for the content drafter. Read from the sources listed in section 11 on 18 October 2026. Where sources disagree, section 1 says which wins.
 
 ---
 

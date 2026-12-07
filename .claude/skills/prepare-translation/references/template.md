@@ -1,5 +1,9 @@
 # Welsh translation pack: <story-id> (<area>/<name>)
 
+> **AI-generated draft** · Agent: Translation packager (`prepare-translation`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 **Product:** <product or design-system> · **Target resource / params:** <e.g. NifResources.resx + NifResources.cy.resx, or macro YAML params>
 **Visual context:** open `share/<name>-wireframes.html` alongside this sheet and use the `Cymraeg` switch to see where each string sits on screen.
 **Prepared:** <date> · **Total strings:** <n> · **Needs translation / review:** <n>

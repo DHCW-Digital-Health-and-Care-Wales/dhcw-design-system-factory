@@ -1,5 +1,9 @@
 # Journey: <story-id>
 
+> **AI-generated draft** · Agent: Journey mapper (`map-journey`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 ## Summary
 Who, what journey, public or staff, how many pages.
 

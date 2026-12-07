@@ -168,6 +168,7 @@ const bundle = `<!DOCTYPE html>
     .wfb-bar select { max-width: 70vw; padding: 4px 8px; color: #212b32; background: #ffffff; }
     .wfb-bar button { padding: 4px 12px; color: #ffffff; background: transparent; cursor: pointer; }
     .wfb-bar select:focus, .wfb-bar button:focus { outline: 3px solid #ffeb3b; outline-offset: 0; }
+    .wfb-ai { padding: 2px 8px; font-size: 0.875rem; font-weight: 700; color: #212b32; background: #ffeb3b; }
     .wfb-purpose { flex-basis: 100%; margin: 0; font-size: 0.875rem; }
     .wfb-purpose:empty { display: none; }
     iframe { flex: 1 1 auto; width: 100%; border: 0; background: #ffffff; }
@@ -176,7 +177,8 @@ const bundle = `<!DOCTYPE html>
 <body>
   <div class="wfb-bar" role="region" aria-label="Prototype pages">
     <p class="wfb-title">${title.replace(/</g, "&lt;")}</p>
-    <span class="wfb-meta">${storyId} · design system ${tag} · wireframes, not final designs</span>
+    <span class="wfb-ai">AI-generated draft</span>
+    <span class="wfb-meta">${storyId} · design system ${tag} · wireframes made by AI agents for people to review, not final designs</span>
     <div class="wfb-controls">
       <button type="button" id="wfb-prev" aria-label="Previous page or state">&larr;</button>
       <label for="wfb-page">Page and state</label>

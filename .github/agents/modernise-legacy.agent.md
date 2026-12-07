@@ -1,6 +1,6 @@
 ---
 name: modernise-legacy
-description: Legacy modernisation orchestrator. Characterises legacy code (Llewelyn Legacy), grills defects and obsolete features (Bryn Bridge), verifies rule parity, and runs the DHCW feature design and story-splitting pipeline.
+description: Legacy modernisation orchestrator. Characterises legacy code (legacy code analyser), grills defects and obsolete features (legacy triage), verifies rule parity, and runs the DHCW feature design and story-splitting pipeline.
 handoffs:
   - label: Deliver Design & Split
     agent: deliver-story

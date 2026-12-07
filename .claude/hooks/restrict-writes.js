@@ -6,8 +6,8 @@
  *   - Google Antigravity (stdin toolCall, decision JSON on stdout)
  *
  * Usage:
- *   node .claude/hooks/restrict-writes.js --developer     (Sion Sass)
- *   node .claude/hooks/restrict-writes.js --tester        (Tesni Test)
+ *   node .claude/hooks/restrict-writes.js --developer     (component builder)
+ *   node .claude/hooks/restrict-writes.js --tester        (component tester)
  *
  * Both agents may only create or change files inside a story's build/ folder under work/, which is
  * where their own copy of the design system and their notes live. Neither agent may edit design
@@ -106,10 +106,10 @@ function checkSinglePath(target, cwd, mode, factoryRoot) {
     return `${relative} is outside the story's build/ folder. Design files are read-only during build and test; raise an open question or defect instead.`;
   }
   if (mode === "developer" && DEVELOPER_DENY.some((re) => re.test(withinStory))) {
-    return `${withinStory} is test material. Sion Sass doesn't edit tests: list what needs changing in dev-notes.md for Tesni Test.`;
+    return `${withinStory} is test material. The component builder doesn't edit tests: list what needs changing in dev-notes.md for the component tester.`;
   }
   if (mode === "tester" && !TESTER_ALLOW.some((re) => re.test(withinStory))) {
-    return `${withinStory || relative} is not test material. Tesni Test only edits specs/ and preview/testing/ in the copy, the baseline's specs/, build/qa/ and qa-report.md. Report a defect for Sion Sass instead.`;
+    return `${withinStory || relative} is not test material. The component tester only edits specs/ and preview/testing/ in the copy, the baseline's specs/, build/qa/ and qa-report.md. Report a defect for the component builder instead.`;
   }
   return null;
 }

@@ -1,5 +1,5 @@
 /*
- * PreToolUse hook for the development and test agents (Sion Sass and Tesni Test).
+ * PreToolUse hook for the development and test agents (component builder and component tester).
  * Works across:
  *   - Claude Code        (stdin tool_input, exit code 2 on block)
  *   - GitHub Copilot     (stdin toolName + toolArgs JSON/object, permissionDecision JSON on stdout)

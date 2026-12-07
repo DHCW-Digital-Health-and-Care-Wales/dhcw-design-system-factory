@@ -1,5 +1,9 @@
 # Dev notes: <story-id>
 
+> **AI-generated draft** · Agent: Component builder (`build-in-design-system`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 ## Summary
 What was built, in two or three sentences.
 
@@ -16,7 +20,7 @@ What was built, in two or three sentences.
 |---|---|---|
 
 ## Existing tests that need updating
-For Tesni, or "none".
+For the component tester, or "none".
 
 ## What I ran
 | Command | Result |

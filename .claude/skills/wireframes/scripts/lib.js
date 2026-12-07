@@ -144,6 +144,7 @@ ${body}
     <div class="wf-notes__inner">
       <h2 class="wf-notes__title">Wireframe notes: ${pageId} (${state})</h2>
       <p class="wf-notes__meta">${storyId}${label ? " · " + label : ""} · design system ${tag} · <a href="index.html">All pages</a></p>
+      <p class="wf-ai-marker"><strong>AI-generated wireframe.</strong> Made by the wireframe builder agent from <code>ui-spec.md</code>. A draft for people to review, not a final design.</p>
       <ol>
 ${notes.map((n) => `        <li>${n}</li>`).join("\n")}
       </ol>
@@ -174,6 +175,7 @@ ${notes.map((n) => `        <li>${n}</li>`).join("\n")}
     <div class="nhsw-width-container">
       <h1 class="nhsw-h1">${heading}</h1>
       <p class="nhsw-lede-text">${lede}</p>
+      <p class="wf-ai-marker"><strong>AI-generated wireframe.</strong> Made by the wireframe builder agent from <code>ui-spec.md</code>. A draft for people to review, not a final design.</p>
 
       <h2 class="nhsw-h2">Journey</h2>
       <pre class="mermaid">

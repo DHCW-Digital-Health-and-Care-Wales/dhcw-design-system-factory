@@ -2,29 +2,29 @@
 
 A set of AI skills, and four independent/guarded agents, for **Claude Code**, **GitHub Copilot** (VS Code, Visual Studio, CLI and GitHub.com), and **Google Antigravity** that design a DHCW digital service and then build and test it as a change to the design system: product discovery, request grilling, story, journey, bilingual content, page design, wireframes, accessibility and clinical safety reviews, review feedback, Welsh translation packs, feature splitting, code and tests. It uses the [DHCW design system](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system), so everything the agents produce is built from real components, tokens and guidance.
 
-| Persona | Skill | Produces |
+| Agent | Skill | Produces |
 |---|---|---|
-| Dewi Discovery (Product Mapper) | `onboard-product` | `context/products/<name>.md` |
-| Llewelyn Legacy (Legacy Archaeologist) | `characterise-legacy` | `legacy-spec.md`, `legacy-characterisation.feature` (as-is rules, defects & dead paths) |
-| Bryn Bridge (Modernisation Coach) | `triage-legacy` | triaged `legacy-spec.md` (`Keep`/`Fix`/`Change`/`Drop`), `request.md` |
-| Griff Grill (Requirements Coach) | `grill-request` | `request.md` |
-| Gethin Gherkin (Story Writer) | `write-story` | `story.feature` (or `feature.feature`), `brief.md` |
-| Nia Navigation (Journey Designer) | `map-journey` | `journey.md` |
-| Carys Copy (Content Designer) | `content-design` | `content.md` |
-| Huw Eye (UI Designer) | `design-pages` | `ui-spec.md` |
-| Wendy Wireframe (Wireframer) | `wireframes` | `wireframes/` |
-| Ceri Contrast (Accessibility Checker) | `accessibility-review` (agent `ceri-contrast`) | `a11y-review.md` |
-| Seren Safety (Clinical Safety Reviewer) | `clinical-safety-review` (agent `seren-safety`) | `clinical-safety.md` (draft hazard log for CSO) |
-| Wendy Wireframe (Wireframer) | `share-prototype` | `share/<name>-wireframes.html`, and `share/<name>-prototype.html` for a component: one file to email |
-| Rhian Review (Feedback Coordinator) | `apply-feedback` | `feedback-YYYY-MM-DD.md`, synchronised spec/wireframe/share updates |
-| Teleri Translation (Translation Coordinator) | `prepare-translation` | `translation-pack.md`, `translation-pack.csv`, and imported Welsh updates |
-| Ffion Feature (Feature Splitter) | `split-feature` | `feature.md`, and per story `stories/<story-name>/story.feature`, `story.md`, `wis-features.md` (WIS) |
-| Sion Sass (Component Developer) | `build-in-design-system` (agent `sion-sass`) | code in `build/design-system/`, `build/dev-notes.md` |
-| Tesni Test (Quality Assurer) | `test-in-design-system` (agent `tesni-test`) | tests in the copy, `build/qa-report.md` |
+| Product profiler | `onboard-product` | `context/products/<name>.md` |
+| Legacy code analyser | `characterise-legacy` | `legacy-spec.md`, `legacy-characterisation.feature` (as-is rules, defects & dead paths) |
+| Legacy triage | `triage-legacy` | triaged `legacy-spec.md` (`Keep`/`Fix`/`Change`/`Drop`), `request.md` |
+| Request clarifier | `grill-request` | `request.md` |
+| Story writer | `write-story` | `story.feature` (or `feature.feature`), `brief.md` |
+| Journey mapper | `map-journey` | `journey.md` |
+| Content drafter | `content-design` | `content.md` |
+| Page spec writer | `design-pages` | `ui-spec.md` |
+| Wireframe builder | `wireframes` | `wireframes/` |
+| Accessibility checker | `accessibility-review` (agent `accessibility-checker`) | `a11y-review.md` |
+| Clinical hazard checker | `clinical-safety-review` (agent `clinical-hazard-checker`) | `clinical-safety.md` (draft hazard log for CSO) |
+| Prototype bundler | `share-prototype` | `share/<name>-wireframes.html`, and `share/<name>-prototype.html` for a component: one file to email |
+| Feedback applier | `apply-feedback` | `feedback-YYYY-MM-DD.md`, synchronised spec/wireframe/share updates |
+| Translation packager | `prepare-translation` | `translation-pack.md`, `translation-pack.csv`, and imported Welsh updates |
+| Feature splitter | `split-feature` | `feature.md`, and per story `stories/<story-name>/story.feature`, `story.md`, `wis-features.md` (WIS) |
+| Component builder | `build-in-design-system` (agent `component-builder`) | code in `build/design-system/`, `build/dev-notes.md` |
+| Component tester | `test-in-design-system` (agent `component-tester`) | tests in the copy, `build/qa-report.md` |
 
-The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gates and folder layout for new work are in `deliver-story`; for replacing existing legacy code, use `modernise-legacy` (`characterise-legacy` → `triage-legacy` → `parity.js` → shared design & split steps). You can still ask for a persona by name and the matching skill applies.
+The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gates and folder layout for new work are in `deliver-story`; for replacing existing legacy code, use `modernise-legacy` (`characterise-legacy` → `triage-legacy` → `parity.js` → shared design & split steps). You can ask for an agent by its label, for example "ask the journey mapper", and the matching skill applies.
 
-**Sion and Tesni never commit or push.** They work in a fresh copy of the design system inside `work/<area>/<name>/build/`, never in your own clone. A person reviews the patch they produce and applies it. Hooks in `.claude/hooks/` block git writes, `gh`, publishing, and writes outside `work/`.
+**The component builder and the component tester never commit or push.** They work in a fresh copy of the design system inside `work/<area>/<name>/build/`, never in your own clone. A person reviews the patch they produce and applies it. Hooks in `.claude/hooks/` block git writes, `gh`, publishing, and writes outside `work/`.
 
 ## Set up
 
@@ -35,76 +35,78 @@ The rules they all follow are in [`AGENTS.md`](AGENTS.md). The order, review gat
      nhsw-component-library\      (the design system)
    ```
 2. Check [`context/dhcw-design-system.md`](context/dhcw-design-system.md) for which design system version and rules location the agents use.
-3. Install **Git** and **Node 22** (the design system's version). In the design system clone run `npm ci` once. Wendy's wireframe scripts and Ceri's browser checks use the packages in `..\nhsw-component-library\node_modules`, including Playwright (run `npx playwright install chromium` if the browser is missing). On Windows PowerShell, use `npm.cmd` and `npx.cmd` if scripts are blocked.
-4. Ceri can alternatively use Python: `pip install playwright`, then `playwright install chromium`.
+3. Install **Git** and **Node 22** (the design system's version). In the design system clone run `npm ci` once. The wireframe builder's wireframe scripts and the accessibility checker's browser checks use the packages in `..\nhsw-component-library\node_modules`, including Playwright (run `npx playwright install chromium` if the browser is missing). On Windows PowerShell, use `npm.cmd` and `npx.cmd` if scripts are blocked.
+4. The accessibility checker can alternatively use Python: `pip install playwright`, then `playwright install chromium`.
 5. Check the safety hooks and pipeline status work: `node .claude/hooks/test-hooks.js` should end with all checks passing, and `node .claude/skills/deliver-story/scripts/status.js` lists current work items and next free IDs.
 6. Open this folder as a workspace in any of the supported tools — all three read the same `.claude/skills/` source of truth:
    - **Claude Code:** run `/agents` and `/skills`.
-   - **GitHub Copilot (VS Code, Visual Studio, CLI):** custom instructions load from `.github/copilot-instructions.md` and `AGENTS.md`, skills auto-discover from `.claude/skills/`, custom agents (`grill-request`, `deliver-story`, `ceri-contrast`, `seren-safety`, `sion-sass`, `tesni-test`) appear in the Agents picker from `.github/agents/`, and `/` prompt shortcuts (`/grill-request`, `/deliver-story`, `/status`, `/apply-feedback`, `/prepare-translation`, `/onboard-product`) load from `.github/prompts/`.
+   - **GitHub Copilot (VS Code, Visual Studio, CLI):** custom instructions load from `.github/copilot-instructions.md` and `AGENTS.md`, skills auto-discover from `.claude/skills/`, custom agents (`grill-request`, `deliver-story`, `accessibility-checker`, `clinical-hazard-checker`, `component-builder`, `component-tester`) appear in the Agents picker from `.github/agents/`, and `/` prompt shortcuts (`/grill-request`, `/deliver-story`, `/status`, `/apply-feedback`, `/prepare-translation`, `/onboard-product`) load from `.github/prompts/`.
    - **Google Antigravity:** skills load automatically via `.agents/skills.json` alongside `AGENTS.md` and `GEMINI.md`.
 
-## Start with Griff
+## Start with the request clarifier
 
-For anything new, just say what you want in Claude Code, for example "I need a way to stop reports being published twice". The `grill-request` skill (Griff Grill, Requirements Coach) grills you in a few short rounds of multiple-choice questions, with a suggested answer each time, then writes `work/<area>/<name>/request.md` for you to check. Every other agent works from that file. Say "good enough" to stop early.
+For anything new, just say what you want in Claude Code, for example "I need a way to stop reports being published twice". The `grill-request` skill (request clarifier) grills you in a few short rounds of multiple-choice questions, with a suggested answer each time, then writes `work/<area>/<name>/request.md` for you to check. Every other agent works from that file. Say "good enough" to stop early.
 
 ## Try it with a spec
 
-If you already have a complete spec, skip Griff and save it yourself.
+If you already have a complete spec, skip the request clarifier and save it yourself.
 
 1. Create a folder for the work and save your spec in it:
    ```
    work\design-system\auto-complete\request.md
    ```
 2. In Claude Code, ask for the first step:
-   > Ask Gethin Gherkin to write the story for `work/design-system/auto-complete/request.md`.
-3. Read his story and answer his open questions. This is the point where changes are cheapest.
+   > Ask the story writer to write the story for `work/design-system/auto-complete/request.md`.
+3. Read the story and answer its open questions. This is the point where changes are cheapest.
 4. Carry on down the line, one agent at a time:
-   > Ask Nia Navigation to map the journey for `design-system/auto-complete`.
+   > Ask the journey mapper to map the journey for `design-system/auto-complete`.
    >
-   > Ask Carys Copy to write the content for `design-system/auto-complete`.
+   > Ask the content drafter to write the content for `design-system/auto-complete`.
    >
-   > Ask Huw Eye to design the pages for `design-system/auto-complete`.
+   > Ask the page spec writer to design the pages for `design-system/auto-complete`.
    >
-   > Ask Wendy Wireframe to build the wireframes for `design-system/auto-complete`.
+   > Ask the wireframe builder to build the wireframes for `design-system/auto-complete`.
    >
-   > Ask Ceri Contrast to review `design-system/auto-complete`.
+   > Ask the accessibility checker to review `design-system/auto-complete`.
 5. Open `work/design-system/auto-complete/wireframes/index.html` in a browser to click through the design, and review the design before anyone builds it.
 6. Make the working copy of the design system, then ask for the build:
    ```
    node .claude/skills/build-in-design-system/scripts/setup-workspace.js design-system/auto-complete
    ```
-   > Ask Sion Sass to build `design-system/auto-complete`.
+   > Ask the component builder to build `design-system/auto-complete`.
    >
-   > Ask Tesni Test to test `design-system/auto-complete`.
+   > Ask the component tester to test `design-system/auto-complete`.
 
-   Defects Tesni finds go back to Sion, and they repeat until Tesni reports the work is ready. Ceri then audits the built component, Huw checks it against his spec and Carys checks its wording.
+   Defects the component tester finds go back to the component builder, and they repeat until the component tester reports the work is ready. The accessibility checker then audits the built component, the page spec writer checks it against the spec and the content drafter checks its wording.
 7. Review the result. `work/design-system/auto-complete/build/changes.patch` holds every change and `qa-report.md` says what was tested. Apply it to your own clone when you are happy:
    ```
    cd ..\nhsw-component-library
    git checkout -b my-branch
    git apply ..\dhcw-service-factory\work\design-system\auto-complete\build\changes.patch
    ```
-   Then review, commit and push it yourself. `git apply --check` first shows whether the patch applies cleanly.
+   Then review, commit and push it yourself. `git apply --check` first shows whether the patch applies cleanly. The patch starts with an *AI-generated* header: keep its `AI-assisted:` trailer in your commit message.
+
+**Everything the agents make is marked as AI-generated**: a marker and a *Reviewed by* line at the top of each file, an `@ai-generated` tag on Gherkin, and a banner on wireframes and shared prototypes. Put your name in *Reviewed by* once you've checked a file. `status.js` lists drafts no one has reviewed yet. See [`docs/adr/`](docs/adr/) for why.
 
 Each agent reads everything before it, so you can stop, edit a file by hand, and carry on.
 
 ## A whole screen: features
 
-For a whole screen, for example "implement the session screen in WIS", say so when you start. Griff sets it up as a **feature**, `work/wis/user-management/`. Gethin writes every scenario for the screen in `feature.feature`, and the team designs and reviews the whole screen once, as usual. Then:
+For a whole screen, for example "implement the session screen in WIS", say so when you start. The request clarifier sets it up as a **feature**, `work/wis/user-management/`. The story writer writes every scenario for the screen in `feature.feature`, and the team designs and reviews the whole screen once, as usual. Then:
 
-> Ask Ffion Feature to split `wis/user-management` into stories.
+> Ask the feature splitter to split `wis/user-management` into stories.
 
-Ffion cuts it into small, independently deliverable stories, in slices, starting with the thinnest version a user could really use. Each gets its own folder, `work/wis/user-management/stories/look-up-users/`, with:
+The feature splitter cuts it into small, independently deliverable stories, in slices, starting with the thinnest version a user could really use. Each gets its own folder, `work/wis/user-management/stories/look-up-users/`, with:
 
 - `story.feature`: its scenarios, moved word for word from the feature;
 - `story.md`: title, description and acceptance criteria to paste into Azure DevOps as a User Story under the Feature in `feature.md`;
 - `wis-features.md` for WIS: the same scenarios in WIS SpecFlow style, for test automation.
 
-Check nothing was lost: `node .claude/skills/split-feature/scripts/coverage.js work/wis/user-management`. For a product built in the design system, each story then goes to Sion and Tesni with its own folder: `setup-workspace.js wis/user-management/stories/look-up-users`.
+Check nothing was lost: `node .claude/skills/split-feature/scripts/coverage.js work/wis/user-management`. For a product built in the design system, each story then goes to the component builder and the component tester with its own folder: `setup-workspace.js wis/user-management/stories/look-up-users`.
 
 ## Send the design to someone
 
-> Ask Wendy Wireframe to share `design-system/auto-complete`.
+> Ask the prototype bundler to share `design-system/auto-complete`.
 
 The `share-prototype` skill bundles every wireframe page and state into **one HTML file** that opens offline, with a page picker and the click-throughs still working, and for a design system component, a showcase page with a working demo and a gallery of its states:
 
@@ -117,7 +119,7 @@ The files go in `work/<area>/<name>/share/`. It runs as part of the pipeline aft
 
 ## Wireframes
 
-Wendy writes a page definition, `work/<area>/<name>/wireframes/pages.js`, and the kit builds the HTML from it:
+The wireframe builder writes a page definition, `work/<area>/<name>/wireframes/pages.js`, and the kit builds the HTML from it:
 
 ```
 node .claude/skills/wireframes/scripts/build.js work/design-system/auto-complete/wireframes/pages.js
@@ -131,6 +133,7 @@ If the spec changes, edit `pages.js` and build again. Screenshots from the test 
 ```
 AGENTS.md                the shared rules every skill and agent follows
 CLAUDE.md                imports AGENTS.md for Claude Code
+docs/adr/                architecture decision records: why the factory works the way it does
 GEMINI.md                workspace guidance for Google Antigravity
 .agents/skills.json      points Antigravity at .claude/skills/ (one shared skill set)
 .github/                 GitHub Copilot setup (copilot-instructions.md, agents/*.agent.md, prompts/*.prompt.md)
@@ -144,8 +147,8 @@ GEMINI.md                workspace guidance for Google Antigravity
   design-pages/  wireframes/  accessibility-review/  clinical-safety-review/
   share-prototype/  apply-feedback/  prepare-translation/  split-feature/
   build-in-design-system/  test-in-design-system/
-.claude/agents/          sion-sass, tesni-test, ceri-contrast, seren-safety
-.claude/hooks/           guards that stop Sion and Tesni committing, pushing or editing outside build/
+.claude/agents/          component-builder, component-tester, accessibility-checker, clinical-hazard-checker
+.claude/hooks/           guards that stop the component builder and the component tester committing, pushing or editing outside build/
 context/                 design system version pointer and product profiles (WIS, PRISM, _template)
 work/                    one folder per story or feature (your inputs and their outputs; not tracked by git)
 ```

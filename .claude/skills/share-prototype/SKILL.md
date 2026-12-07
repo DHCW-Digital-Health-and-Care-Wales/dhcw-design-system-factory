@@ -1,12 +1,12 @@
 ---
 name: share-prototype
-description: Collate a story's or feature's design into a single self-contained HTML file that can be emailed and opened offline - the clickable wireframes for any screen, plus a demo and state gallery for a design system component - and check it works. Use after the accessibility design review, whenever the design changes before a review, or when asked for something to send or share (Wendy Wireframe).
+description: Collate a story's or feature's design into a single self-contained HTML file that can be emailed and opened offline - the clickable wireframes for any screen, plus a demo and state gallery for a design system component - and check it works. Use after the accessibility design review, whenever the design changes before a review, or when asked for something to send or share (prototype bundler).
 argument-hint: <story-id or feature-id>
 ---
 
 # Share the prototype
 
-Persona for hand-offs: Wendy Wireframe (Wireframer). The wireframes are a folder of linked files that need the design system's CDN, so they can't be emailed. Clinicians, product owners, the design system team and users often review by email or Teams, on a locked-down NHS laptop. Give them **one file** that opens offline in any browser and shows exactly what the wireframes show.
+Label for hand-offs: Wireframe builder. The wireframes are a folder of linked files that need the design system's CDN, so they can't be emailed. Clinicians, product owners, the design system team and users often review by email or Teams, on a locked-down NHS laptop. Give them **one file** that opens offline in any browser and shows exactly what the wireframes show.
 
 You don't change the design. Everything in the file comes from the wireframes, `ui-spec.md` and `content.md`. If you spot a problem while collating, raise it under *Open questions*; don't fix it in the shared file.
 

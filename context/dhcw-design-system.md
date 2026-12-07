@@ -20,11 +20,11 @@ Agents take the design system's rules from the DHCW repository itself, not from 
 
 When you upgrade the design system, change `DS_TAG` here and the tag in the three addresses above in the same change.
 
-**For the development and test agents:** they don't use the sibling clone. Sion Sass (Component Developer) and Tesni Test (Quality Assurer) work in their own fresh copy under `work/<area>/<name>/build/`, made by `.claude/skills/build-in-design-system/scripts/setup-workspace.js` from the same repository, and start from `.claude/skills/build-in-design-system/references/codebase-map.md`.
+**For the development and test agents:** they don't use the sibling clone. The component builder and the component tester work in their own fresh copy under `work/<area>/<name>/build/`, made by `.claude/skills/build-in-design-system/scripts/setup-workspace.js` from the same repository, and start from `.claude/skills/build-in-design-system/references/codebase-map.md`.
 
 ## Compiled files
 
-`dist/nhsw.css` and `dist/nhsw.min.css` are current builds from `v0.1.70` onwards; earlier releases ship an old, incomplete one. Wendy's wireframes load their styles from `preview/dist/`, which has always been current.
+`dist/nhsw.css` and `dist/nhsw.min.css` are current builds from `v0.1.70` onwards; earlier releases ship an old, incomplete one. The wireframe builder's wireframes load their styles from `preview/dist/`, which has always been current.
 
 ## Factory defaults where the design system is silent
 

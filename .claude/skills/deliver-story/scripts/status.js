@@ -51,6 +51,19 @@ function findBlockingQuestions(dir) {
   return hits;
 }
 
+/* AI markers (docs/adr/0002-mark-ai-generated-output.md): agent outputs carry "AI-generated draft" and a "Reviewed by:" line. */
+function checkAiMarkers(dir) {
+  const names = ["request.md", "brief.md", "story.feature", "feature.feature", "journey.md", "content.md", "ui-spec.md", "a11y-review.md", "clinical-safety.md", "legacy-spec.md", "feature.md", "story.md", "translation-pack.md", "build/dev-notes.md", "build/qa-report.md"];
+  const unreviewed = [], unmarked = [];
+  for (const name of names) {
+    const text = readText(path.join(dir, name));
+    if (!text) continue;
+    if (!/AI-generated/i.test(text)) { unmarked.push(name); continue; }
+    if (/Reviewed by:\**\s*not yet reviewed/i.test(text)) unreviewed.push(name);
+  }
+  return { unreviewed, unmarked };
+}
+
 function countUntranslated(dir) {
   let count = 0;
   for (const name of ["content.md", "ui-spec.md"]) {
@@ -187,6 +200,8 @@ function inspectFolder(dir, isSplitStory = false) {
 
   const blocking = findBlockingQuestions(dir);
   const translation = countUntranslated(dir);
+  const ai = checkAiMarkers(dir);
+  if (ai.unmarked.length) warnings.push(`${ai.unmarked.length} file(s) with no AI marker: ${ai.unmarked.join(", ")}`);
   const pendingTriage = legacySpecText ? (legacySpecText.match(/\|\s*Pending triage\s*\|/gi) || []).length : 0;
   if (files.legacySpec && files.request && pendingTriage > 0) {
     warnings.push(`${pendingTriage} item(s) in legacy-spec.md still say "Pending triage" — run parity.js`);
@@ -196,8 +211,8 @@ function inspectFolder(dir, isSplitStory = false) {
   let nextStep = "complete";
   if (isSplitStory) {
     if (isBuiltInDesignSystem(product)) {
-      if (!files.devNotes) nextStep = "build-in-design-system (Sion Sass)";
-      else if (!files.qaReport) nextStep = "test-in-design-system (Tesni Test)";
+      if (!files.devNotes) nextStep = "build-in-design-system (component builder)";
+      else if (!files.qaReport) nextStep = "test-in-design-system (component tester)";
       else if (!files.patch) nextStep = "make-patch.js -> person review";
       else nextStep = "person reviews build/changes.patch";
     } else if (product === "wis" && !files.wisHandOff && !(/\*\*Enabling story:\*\*\s*yes/i.test(storyMdText || ""))) {
@@ -206,25 +221,25 @@ function inspectFolder(dir, isSplitStory = false) {
       nextStep = "ready for backlog / Azure DevOps";
     }
   } else if (!files.request) {
-    nextStep = files.legacySpec ? "triage-legacy (Bryn Bridge)" : "grill-request (Griff Grill)";
+    nextStep = files.legacySpec ? "triage-legacy (legacy triage)" : "grill-request (request clarifier)";
   } else if (!files.gherkin || !files.brief) {
-    nextStep = "write-story (Gethin Gherkin)";
+    nextStep = "write-story (story writer)";
   } else if (!files.journey) {
-    nextStep = "map-journey (Nia Navigation)";
+    nextStep = "map-journey (journey mapper)";
   } else if (!files.content) {
-    nextStep = "content-design (Carys Copy)";
+    nextStep = "content-design (content drafter)";
   } else if (!files.uiSpec) {
-    nextStep = "design-pages (Huw Eye)";
+    nextStep = "design-pages (page spec writer)";
   } else if (!files.wireframes) {
-    nextStep = "wireframes (Wendy Wireframe)";
+    nextStep = "wireframes (wireframe builder)";
   } else if (!files.a11yReview) {
-    nextStep = "accessibility-review (Ceri Contrast)";
+    nextStep = "accessibility-review (accessibility checker)";
   } else if (!files.share) {
     nextStep = isClinical && !files.clinicalSafety
-      ? "clinical-safety-review (Seren Safety), then share-prototype"
-      : "share-prototype (Wendy Wireframe)";
+      ? "clinical-safety-review (clinical hazard checker), then share-prototype"
+      : "share-prototype (prototype bundler)";
   } else if (level === "feature" && !files.featureSplit) {
-    nextStep = "person design review -> split-feature (Ffion Feature)";
+    nextStep = "person design review -> split-feature (feature splitter)";
   } else if (level === "feature" && files.featureSplit) {
     nextStep = isBuiltInDesignSystem(product)
       ? "build split stories in slice order"
@@ -234,9 +249,9 @@ function inspectFolder(dir, isSplitStory = false) {
       ? "write wis-features.md -> person reviews hand-off"
       : "person design review / product hand-off";
   } else if (!files.devNotes) {
-    nextStep = "person design review -> build-in-design-system (Sion Sass)";
+    nextStep = "person design review -> build-in-design-system (component builder)";
   } else if (!files.qaReport) {
-    nextStep = "test-in-design-system (Tesni Test)";
+    nextStep = "test-in-design-system (component tester)";
   } else {
     nextStep = "post-build audit & person reviews build/changes.patch";
   }
@@ -252,6 +267,7 @@ function inspectFolder(dir, isSplitStory = false) {
     blocking,
     warnings,
     translation,
+    ai,
     files,
     missingInJourney,
     missingInSpec,
@@ -341,6 +357,7 @@ if (!query) {
     const flags = [];
     if (it.blocking.length) flags.push(`${it.blocking.length} BLOCKING`);
     if (it.isClinical && !it.files.clinicalSafety && it.files.a11yReview) flags.push("CSO log owed");
+    if (it.ai.unreviewed.length) flags.push(`${it.ai.unreviewed.length} AI draft(s) unreviewed`);
     if (it.warnings.length) flags.push(`${it.warnings.length} warning(s)`);
     if (it.translation.markdownMarkers || it.translation.wireframeEmptySlots) {
       flags.push(`CY pending: ${it.translation.markdownMarkers} md / ${it.translation.wireframeEmptySlots} wf`);
@@ -376,6 +393,8 @@ const checklist = Object.entries(match.files)
   .join("  ");
 console.log(`Files: ${checklist}`);
 console.log(`Welsh pending: ${match.translation.markdownMarkers} [CY: needs translation] in docs, ${match.translation.wireframeEmptySlots} empty data-cy slots in wireframes`);
+
+if (match.ai.unreviewed.length) console.log(`AI drafts not yet reviewed by a person: ${match.ai.unreviewed.join(", ")}`);
 
 if (match.blocking.length) {
   console.log(`\nBlocking open questions (${match.blocking.length}):`);

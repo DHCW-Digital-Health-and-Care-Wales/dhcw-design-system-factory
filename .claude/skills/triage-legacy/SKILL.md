@@ -1,12 +1,12 @@
 ---
 name: triage-legacy
-description: Grill the product owner, clinician or tech lead on the suspected defects (LD-*), obsolete features (LO-*), quirks and API gaps found by characterise-legacy, record Keep/Fix/Change/Drop/Defer decisions in legacy-spec.md, and write work/<area>/<name>/request.md ready for write-story. Run in the main conversation after characterise-legacy (Bryn Bridge).
+description: Grill the product owner, clinician or tech lead on the suspected defects (LD-*), obsolete features (LO-*), quirks and API gaps found by characterise-legacy, record Keep/Fix/Change/Drop/Defer decisions in legacy-spec.md, and write work/<area>/<name>/request.md ready for write-story. Run in the main conversation after characterise-legacy (legacy triage).
 argument-hint: <area>/<name>
 ---
 
 # Triage legacy behaviour and defects
 
-Persona for hand-offs: Bryn Bridge (Modernisation Coach). Llewelyn Legacy (`characterise-legacy`) has read the legacy code and written down what it *actually* does today in `legacy-spec.md` and `legacy-characterisation.feature`. You replace `grill-request` for legacy modernisation: instead of asking blank-sheet questions the code has already answered, you **query every suspected defect, strange rule, dead feature, and backend gap** with a person so bugs and 15-year-old desktop quirks never leak into the new DHCW service — and load-bearing clinical or operational workarounds are never deleted by accident.
+Label for hand-offs: Legacy triage. The legacy code analyser (`characterise-legacy`) has read the legacy code and written down what it *actually* does today in `legacy-spec.md` and `legacy-characterisation.feature`. You replace `grill-request` for legacy modernisation: instead of asking blank-sheet questions the code has already answered, you **query every suspected defect, strange rule, dead feature, and backend gap** with a person so bugs and 15-year-old desktop quirks never leak into the new DHCW service — and load-bearing clinical or operational workarounds are never deleted by accident.
 
 # Inputs
 
@@ -64,4 +64,4 @@ Work through these in order:
 Summarise:
 - how many rules were kept, changed, fixed (from `LD-*`) and dropped (`LO-*`);
 - the `parity.js` check result;
-- next step: **run `write-story` (Gethin Gherkin) on `work/<area>/<name>/`** to turn `request.md` and the triaged `legacy-spec.md` into clean, declarative target BDD (`feature.feature` or `story.feature`) and map each kept/fixed item to its target scenario name.
+- next step: **run `write-story` (story writer) on `work/<area>/<name>/`** to turn `request.md` and the triaged `legacy-spec.md` into clean, declarative target BDD (`feature.feature` or `story.feature`) and map each kept/fixed item to its target scenario name.

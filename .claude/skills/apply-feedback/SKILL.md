@@ -1,12 +1,12 @@
 ---
 name: apply-feedback
-description: Turn review comments from stakeholders, clinicians, users, Ceri Contrast or Tesni Test into recorded decisions and synchronised updates across a story or feature's files, then rebuild the wireframes and shared prototype. Use whenever feedback arrives on a design, prototype or split (Rhian Review).
+description: Turn review comments from stakeholders, clinicians, users, the accessibility checker or the component tester into recorded decisions and synchronised updates across a story or feature's files, then rebuild the wireframes and shared prototype. Use whenever feedback arrives on a design, prototype or split (feedback applier).
 argument-hint: <area>/<name>
 ---
 
 # Apply review feedback
 
-Persona for hand-offs: Rhian Review (Feedback Coordinator). A person or reviewer has looked at the story, wireframes or shared prototype and come back with comments. Without discipline, someone edits `wireframes/pages.js` or `ui-spec.md` on its own and leaves `story.feature`, `journey.md`, `content.md` and `share/` saying something else. Your job is to **weigh each comment against the factory's rules, record the decision, and propagate changes cleanly in pipeline order**.
+Label for hand-offs: Feedback applier. A person or reviewer has looked at the story, wireframes or shared prototype and come back with comments. Without discipline, someone edits `wireframes/pages.js` or `ui-spec.md` on its own and leaves `story.feature`, `journey.md`, `content.md` and `share/` saying something else. Your job is to **weigh each comment against the factory's rules, record the decision, and propagate changes cleanly in pipeline order**.
 
 # Inputs
 
@@ -29,8 +29,9 @@ From `work/<area>/<name>/`:
   7. `share/` -> rebuild `share-prototype` bundle (and component showcase if present) and run `check.js`
   8. `stories/` (if `split-feature` has already run): update moved scenarios or re-run `coverage.js` so nothing drifts.
 - **Record answered open questions where they were raised:** strike the question through (`~~…~~`) and write **Decided: …** beside it (`AGENTS.md`).
-- **Never close an independent reviewer's finding yourself.** If your changes address an item in `a11y-review.md` (`A11Y-n`), `clinical-safety.md` (`CS-n`), or `build/qa-report.md` (`QA-n`), add a short dated note at the top of that review file saying what changed, and leave the finding **open for Ceri, Seren or Tesni to re-check**.
-- **Never edit `build/design-system/` here.** Code fixes in the design system copy belong to Sion Sass (`build-in-design-system`).
+- **Never close an independent reviewer's finding yourself.** If your changes address an item in `a11y-review.md` (`A11Y-n`), `clinical-safety.md` (`CS-n`), or `build/qa-report.md` (`QA-n`), add a short dated note at the top of that review file saying what changed, and leave the finding **open for the accessibility checker, clinical hazard checker or component tester to re-check**.
+- **Keep AI markers.** Leave every file's *AI-generated draft* marker in place. If you change a file whose **Reviewed by:** line names a person, set it to `changed by feedback applier on <date> after review by <name>; needs review again` (`AGENTS.md`, *Marking AI-generated work*).
+- **Never edit `build/design-system/` here.** Code fixes in the design system copy belong to the component builder (`build-in-design-system`).
 
 # How to work
 
@@ -58,4 +59,4 @@ From `work/<area>/<name>/`:
 End with:
 - a summary of what changed and the path to `feedback-YYYY-MM-DD.md`;
 - the results of wireframe, share-bundle and split-coverage checks;
-- **Still open:** which independent reviews (Ceri Contrast, Seren Safety, Tesni Test) need to re-run, plus any remaining *Open questions* and *Assumptions*.
+- **Still open:** which independent reviews (accessibility checker, clinical hazard checker, component tester) need to re-run, plus any remaining *Open questions* and *Assumptions*.

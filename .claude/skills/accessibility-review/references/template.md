@@ -1,5 +1,9 @@
 # Accessibility review: <story-id>
 
+> **AI-generated draft** · Agent: Accessibility checker (`accessibility-review`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 ## Summary
 Result: ready | ready with fixes | not ready. Blockers: <n>. What was and wasn't tested.
 

@@ -1,10 +1,12 @@
-@characterisation @legacy
+@ai-generated @characterisation @legacy
 Feature: As-is behaviour of legacy <screen or module name>
+  # AI-generated draft · Agent: Legacy code analyser (`characterise-legacy`) · Created: <YYYY-MM-DD>
+  # Reviewed by: not yet reviewed
 
   # AS-IS CHARACTERISATION ONLY — DO NOT BUILD UI DIRECTLY FROM THIS FILE.
   # Captures what the legacy code actually does today (including @defect-candidate
-  # bugs and @obsolete-candidate dead paths) before Bryn Bridge (triage-legacy)
-  # queries them with a person and Gethin Gherkin writes target BDD in
+  # bugs and @obsolete-candidate dead paths) before legacy triage (triage-legacy)
+  # queries them with a person and the story writer writes target BDD in
   # feature.feature / story.feature.
 
   Rule: <group of current legacy behaviours>

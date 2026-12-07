@@ -1,10 +1,10 @@
 ---
-name: sion-sass
-description: Sion Sass (Component Developer). Implements a designed component or change inside work/<area>/<name>/build/design-system/ and produces build/changes.patch without touching tests, design files or git history.
+name: component-builder
+description: Component builder. Implements a designed component or change inside work/<area>/<name>/build/design-system/ and produces build/changes.patch without touching tests, design files or git history.
 handoffs:
-  - label: Test Build (Tesni Test)
-    agent: tesni-test
-    prompt: Test Sion Sass's build in this story folder and write build/qa-report.md.
+  - label: Test the build
+    agent: component-tester
+    prompt: Test the build in this story folder and write build/qa-report.md.
     send: false
 hooks:
   PreToolUse:

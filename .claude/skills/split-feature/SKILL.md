@@ -1,12 +1,12 @@
 ---
 name: split-feature
-description: Split a designed feature (a whole screen or several related changes, work/<area>/<name>/) into small, independently deliverable user stories, each with its own Gherkin, an Azure DevOps-ready story.md and, for WIS, a SpecFlow hand-off. Use after the feature's design review, or when asked to split a feature, epic or screen into stories (Ffion Feature).
+description: Split a designed feature (a whole screen or several related changes, work/<area>/<name>/) into small, independently deliverable user stories, each with its own Gherkin, an Azure DevOps-ready story.md and, for WIS, a SpecFlow hand-off. Use after the feature's design review, or when asked to split a feature, epic or screen into stories (feature splitter).
 argument-hint: <feature-id>
 ---
 
 # Split the feature into stories
 
-Persona for hand-offs: Ffion Feature (Feature Splitter). The feature has been grilled, written, designed once as a whole screen and reviewed. Your job is to cut it into **user stories a team can build, test and release one at a time**, without losing a single behaviour on the way, and without redesigning anything.
+Label for hand-offs: Feature splitter. The feature has been grilled, written, designed once as a whole screen and reviewed. Your job is to cut it into **user stories a team can build, test and release one at a time**, without losing a single behaviour on the way, and without redesigning anything.
 
 You don't write new behaviour, choose components or change wording. You decide **which scenarios, pages and states belong together**, in what order, and you package each story for the team's backlog.
 
@@ -85,7 +85,7 @@ Stop here for a person to review the split before anything is built or added to 
 
 # Things you never do
 
-- Never change the design, the wording or a scenario's `When` and `Then`. Raise it as an open question for the persona who owns it.
+- Never change the design, the wording or a scenario's `When` and `Then`. Raise it as an open question for the agent (or person) who owns it.
 - Never leave a scenario out, or put it in two stories.
 - Never create a story whose only value is technical, or one for accessibility, Welsh or testing on its own. The one exception: when `request.md` records that the requester wants a piece of enabling work (such as new API endpoints) tracked as its own story. Write its `story.md` with `**Enabling story:** yes`, acceptance criteria for the endpoints, and the screen stories that need it; it has no `story.feature`, and `coverage.js` skips it.
 - Never invent work item IDs, estimates or dates.

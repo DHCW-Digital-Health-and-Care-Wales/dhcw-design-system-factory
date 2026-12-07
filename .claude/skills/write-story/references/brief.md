@@ -1,6 +1,10 @@
 # Brief — <story-id>
 
-Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.md`. A person reviews both **before** Nia Navigation starts. Every field marked *Required* that's left empty becomes a question back to you, not a guess: the cheapest place to fix a misunderstanding is here, not in code review.
+> **AI-generated draft** · Agent: Story writer (`write-story`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
+The story writer fills this in alongside the story, in `work/<area>/<name>/brief.md`. A person reviews both **before** the journey mapper starts. Every field marked *Required* that's left empty becomes a question back to you, not a guess: the cheapest place to fix a misunderstanding is here, not in code review.
 
 ---
 
@@ -29,9 +33,9 @@ Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.m
 |---|---|---|---|---|
 | | | | | |
 
-- **Does the user need to see which patient they're working on?** ☐ Yes (Nia and Huw use the patient header) ☐ No
+- **Does the user need to see which patient they're working on?** ☐ Yes (the journey mapper and page spec writer use the patient header) ☐ No
 
-## 5. Where the journey sits  *(for Nia)*
+## 5. Where the journey sits  *(for the journey mapper)*
 
 - **Starts from:**
 - **Ends at (success):**
@@ -41,7 +45,7 @@ Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.m
 
 ## 6. Constraints
 
-- **Template, if already decided:** ☐ Public ☐ Staff dashboard ☐ Let Nia decide
+- **Template, if already decided:** ☐ Public ☐ Staff dashboard ☐ Let the journey mapper decide
 - **Technical constraints** (rendering stack, Nunjucks available, JavaScript allowed):
 - **Known non-standard needs** (full-screen dashboard, canvas, embedded third-party app):
 
@@ -58,4 +62,4 @@ Gethin Gherkin fills this in alongside the story, in `work/<area>/<name>/brief.m
 
 ### What happens next
 
-Nia Navigation maps the journey (`journey.md`), Carys Copy writes the English and Welsh wording (`content.md`), Huw Eye designs each page (`ui-spec.md`), Wendy Wireframe builds clickable wireframes (`wireframes/`), Ceri Contrast reviews accessibility (`a11y-review.md`), Seren Safety reviews clinical hazards where patient care is affected (`clinical-safety.md`), and Wendy bundles an offline file to share (`share/`). After design review, features are split into stories by Ffion Feature (`split-feature`), and design-system work goes to Sion Sass (Component Developer) and Tesni Test (Quality Assurer). Nothing is committed or pushed by the agents: a person reviews the patch or backlog hand-off.
+The journey mapper maps the journey (`journey.md`), the content drafter writes the English and Welsh wording (`content.md`), the page spec writer designs each page (`ui-spec.md`), the wireframe builder builds clickable wireframes (`wireframes/`), the accessibility checker reviews accessibility (`a11y-review.md`), the clinical hazard checker reviews clinical hazards where patient care is affected (`clinical-safety.md`), and the prototype bundler bundles an offline file to share (`share/`). After design review, features are split into stories by the feature splitter (`split-feature`), and design-system work goes to the component builder and the component tester. Nothing is committed or pushed by the agents: a person reviews the patch or backlog hand-off.

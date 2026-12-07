@@ -1,5 +1,9 @@
 # ST-nnn: <title, 80 characters or fewer, starting with a verb: "Choose the school for a session">
 
+> **AI-generated draft** · Agent: Feature splitter (`split-feature`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 **Feature:** FT-nnn <feature title> (`../../feature.md`)
 **Product:** <product> · **Area:** <area tag>
 **Work item:** <Azure DevOps User Story ID, or blank until a person adds it> · **Parent:** <Feature work item ID, or blank>

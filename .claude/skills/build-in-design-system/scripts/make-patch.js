@@ -81,9 +81,21 @@ const lines = nameStatus.map((l) => {
   return drift.has(file) ? `${l}    [was already out of date on the branch]` : l;
 });
 
-fs.writeFileSync(path.join(buildDir, "changes.patch"), diff);
+/* AI marker (docs/adr/0002-mark-ai-generated-output.md). git apply skips text before the first "diff --git". */
+const AI_HEADER = [
+  "AI-generated change: written by the component builder agent (build-in-design-system)",
+  "and tested by the component tester agent (test-in-design-system), DHCW service factory.",
+  "A person must review it before applying it. When you commit it, keep this trailer in the",
+  "commit message so the AI origin stays visible:",
+  "",
+  "    AI-assisted: DHCW service factory (component-builder, component-tester)",
+  "",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(buildDir, "changes.patch"), AI_HEADER + diff);
 fs.writeFileSync(path.join(buildDir, "changed-files.txt"), lines.join("\n") + "\n");
 
 console.log(`Wrote ${nameStatus.length} changed files to:\n  ${path.join(buildDir, "changes.patch")}\n  ${path.join(buildDir, "changed-files.txt")}\n`);
 console.log(stat.trim().split(/\r?\n/).slice(-1)[0] || "");
 console.log("\nNothing was committed or pushed. A person reviews the patch and applies it.");
+console.log("The patch starts with an AI-generated marker; keep its AI-assisted trailer in the commit message.");

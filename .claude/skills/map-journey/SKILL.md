@@ -1,12 +1,12 @@
 ---
 name: map-journey
-description: Map the user journey for a DHCW service: page inventory, routing, navigation model, back links, breadcrumbs, timeouts and failure paths, from story.feature. Use after write-story, or when asked about journeys, page flow, navigation or routing (Nia Navigation).
+description: Map the user journey for a DHCW service: page inventory, routing, navigation model, back links, breadcrumbs, timeouts and failure paths, from story.feature. Use after write-story, or when asked about journeys, page flow, navigation or routing (journey mapper).
 argument-hint: <story-id>
 ---
 
 # Map the journey
 
-Persona for hand-offs: Nia Navigation (Journey Designer). Decide **how many pages there are, what each one is for, and how users move between them**, including every way they can go wrong, turn back or leave. Huw designs the inside of each page; you design the paths between them. The page IDs you set are used by everyone after you.
+Label for hand-offs: Journey mapper. Decide **how many pages there are, what each one is for, and how users move between them**, including every way they can go wrong, turn back or leave. The page spec writer designs the inside of each page; you design the paths between them. The page IDs you set are used by everyone after you.
 
 # Inputs
 

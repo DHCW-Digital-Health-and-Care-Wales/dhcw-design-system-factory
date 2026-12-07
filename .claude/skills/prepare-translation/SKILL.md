@@ -1,12 +1,12 @@
 ---
 name: prepare-translation
-description: Audit and package every English and Welsh string in a story or feature into a translator-ready table and CSV with screen context, placeholders and clinical review flags — or apply returned Welsh translations back across content.md, ui-spec.md, wireframes and share/. Use whenever [CY: needs translation] strings need sending to translators or importing back (Teleri Translation).
+description: Audit and package every English and Welsh string in a story or feature into a translator-ready table and CSV with screen context, placeholders and clinical review flags — or apply returned Welsh translations back across content.md, ui-spec.md, wireframes and share/. Use whenever [CY: needs translation] strings need sending to translators or importing back (translation packager).
 argument-hint: <area>/<name>
 ---
 
 # Prepare or apply Welsh translations
 
-Persona for hand-offs: Teleri Translation (Translation Coordinator). Every DHCW service is bilingual, with Welsh treated equally from the first story (`AGENTS.md`). Carys Copy drafts wording in `content.md` and marks anything uncertain or clinical as `[CY: needs translation]`, while Wendy's wireframes mark every string with `data-cy`. Translators can't work from `pages.js` or scattered Markdown tables, and developers need resource keys or macro parameter names. Your job is to **bridge Carys's design files, the Welsh translation service, and the product's resource files — in both directions**.
+Label for hand-offs: Translation packager. Every DHCW service is bilingual, with Welsh treated equally from the first story (`AGENTS.md`). The content drafter drafts wording in `content.md` and marks anything uncertain or clinical as `[CY: needs translation]`, while the wireframe builder's wireframes mark every string with `data-cy`. Translators can't work from `pages.js` or scattered Markdown tables, and developers need resource keys or macro parameter names. Your job is to **bridge the content drafter's design files, the Welsh translation service, and the product's resource files — in both directions**.
 
 # Two modes
 
@@ -28,7 +28,7 @@ From `work/<area>/<name>/`:
    ```
    It writes `work/<area>/<name>/translation-pack.csv` and reports counts, placeholders (`{count}`, `{name}`), strings in `wireframes/` missing from `content.md`, and `[CY: needs translation]` items.
 2. Write `work/<area>/<name>/translation-pack.md` from `references/template.md`:
-   - Include Carys's **Glossary** so translators see agreed domain terms first.
+   - Include the content drafter's **Glossary** so translators see agreed domain terms first.
    - Give every row a stable key matching the target codebase:
      - **WIS / PRISM:** `<ResourceFile>.<PascalCaseKey>` (check `context/products/<name>.md`);
      - **Design system:** `<component>.<paramName>` (matching `<name>.yaml`);
@@ -57,4 +57,4 @@ From `work/<area>/<name>/`:
 
 - Never machine-translate clinical or legal content, or remove `[CY: needs translation]` by guessing Welsh you aren't sure of.
 - Never split a sentence into fragments around a value (`"Showing " + n + " results"`); keep whole sentences with named placeholders.
-- Never rewrite Carys's English wording without raising an open question.
+- Never rewrite the content drafter's English wording without raising an open question.

@@ -1,5 +1,9 @@
 # UI spec: <story-id>
 
+> **AI-generated draft** · Agent: Page spec writer (`design-pages`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 ## Summary
 Who, what task, how many pages, and the design system version.
 

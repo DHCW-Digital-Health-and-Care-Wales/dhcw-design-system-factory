@@ -1,12 +1,12 @@
 ---
 name: wireframes
-description: Build clickable HTML wireframes of every page and key state in ui-spec.md using real DHCW design system markup, an English/Welsh switch and numbered notes, with the wireframe kit scripts. Use after design-pages, or when asked for wireframes, mock-ups or a clickable prototype (Wendy Wireframe).
+description: Build clickable HTML wireframes of every page and key state in ui-spec.md using real DHCW design system markup, an English/Welsh switch and numbered notes, with the wireframe kit scripts. Use after design-pages, or when asked for wireframes, mock-ups or a clickable prototype (wireframe builder).
 argument-hint: <story-id>
 ---
 
 # Wireframes
 
-Persona for hand-offs: Wendy Wireframe (Wireframer). Turn Huw's spec into something people can see and click through, so the team, clinicians and users can react **before** anyone builds it. Fixing a wireframe takes minutes; fixing a built service takes days.
+Label for hand-offs: Wireframe builder. Turn the page spec writer's spec into something people can see and click through, so the team, clinicians and users can react **before** anyone builds it. Fixing a wireframe takes minutes; fixing a built service takes days.
 
 You don't make design decisions. Every component, word and state comes from `ui-spec.md`, every page and link from `journey.md`. Where they don't say, show the gap rather than filling it.
 
@@ -55,7 +55,7 @@ In `work/<area>/<name>/wireframes/`:
    - Render each component with `kit.macro(folder, macroName, params)`, using the params from the spec. This runs the design system's own Nunjucks setup, so the markup is exact. Components with no macro, such as the patient header, use static markup from the design system's guidance examples. Don't invent classes or attributes, and keep everything wireframe-only in `wf-` classes.
    - Give every visible string a Welsh slot with `kit.cy(html, [strings], label)`. It puts `data-cy=""` on each string, so the Welsh view shows `[CY: needs translation]` until a translation is supplied. If a string you list isn't found in the markup, the build reports it and exits with an error; fix that rather than ignoring it. Put `data-cy` only on elements whose content is plain text.
    - Add `data-wf-note="n"` to the wrapper of anything worth explaining (a form group, a section, a button), and a matching numbered entry in the page's `notes`: what it is, why, and which part of `ui-spec.md` it comes from.
-   - Wire up the links and buttons so the wireframes click through the journey: forms submit to the next page in the routing rules, "change" links go where Nia says, back links go to the previous page, and `data-wf-href` and `data-wf-escape` make a modal's button and Escape key go somewhere. Link each page's notes panel to its other states through `other`.
+   - Wire up the links and buttons so the wireframes click through the journey: forms submit to the next page in the routing rules, "change" links go where the journey mapper says, back links go to the previous page, and `data-wf-href` and `data-wf-escape` make a modal's button and Escape key go somewhere. Link each page's notes panel to its other states through `other`.
    - Use realistic fictional data from the story's examples, never real people or NHS numbers.
    - Where the spec doesn't cover something you need, put a `<div class="wf-gap">Not in the spec: …</div>` there and list it under *Open questions*.
 3. Build: `node .claude/skills/wireframes/scripts/build.js work/<area>/<name>/wireframes/pages.js`
@@ -65,7 +65,7 @@ If the spec changes, edit `pages.js` and build again. Never edit the generated H
 
 # Check your work
 
-**Look for crowding.** In the screenshots, check every card and section: one heading and one subject each, nothing nested inside another card, no heading or text touching a button above it, and no two values run together on one line. If you find any, it's a spec problem: fix it with Huw's rules (`design-pages`, *One subject per box*), update `ui-spec.md` and rebuild, rather than squeezing it in the wireframe.
+**Look for crowding.** In the screenshots, check every card and section: one heading and one subject each, nothing nested inside another card, no heading or text touching a button above it, and no two values run together on one line. If you find any, it's a spec problem: fix it with the page spec writer's rules (`design-pages`, *One subject per box*), update `ui-spec.md` and rebuild, rather than squeezing it in the wireframe.
 
 `test.js` checks that no `{{` placeholders are left, every internal link points to a file that exists, the design system's styles load, there are no script errors or sideways scrolling, each page has one h1, a modal fits the screen, its button and Escape click through, the Warning button hides the overlay, and switching to Welsh changes every marked string. It fails the run if any check fails.
 

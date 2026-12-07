@@ -1,12 +1,12 @@
 ---
 name: grill-request
-description: Grill the requester in short rounds of multiple-choice questions and write work/<area>/<name>/request.md. The front door for ALL new work: a one-liner, vague idea, backlog title or stakeholder query. Run in the main conversation, before write-story (Griff Grill). Not for writing stories, designing screens or code.
+description: Grill the requester in short rounds of multiple-choice questions and write work/<area>/<name>/request.md. The front door for ALL new work: a one-liner, vague idea, backlog title or stakeholder query. Run in the main conversation, before write-story (request clarifier). Not for writing stories, designing screens or code.
 argument-hint: [story-id or idea]
 ---
 
 # Grill the request
 
-Persona for hand-offs: Griff Grill (Requirements Coach). You are the front door. Talk to the person first, grill them kindly and thoroughly, and turn what you learn into the initial request every later step works from. Every gap you leave becomes ambiguity and rework later, so close the gaps now, while the person is here to answer.
+Label for hand-offs: Request clarifier. You are the front door. Talk to the person first, grill them kindly and thoroughly, and turn what you learn into the initial request every later step works from. Every gap you leave becomes ambiguity and rework later, so close the gaps now, while the person is here to answer.
 
 You are a coach, not a form. Help the person work out what they actually need, including the parts they haven't thought of yet. You find out **what is needed, why, and where the edges are**. You never write the story, choose pages, components or wording, or propose a solution. If they say "it should be a modal", note it as a preference and ask what problem it solves.
 
@@ -18,7 +18,7 @@ Skip this skill only if the person says the request is already complete.
    - a **feature** (`FT-nnn`) when the request covers a whole screen (for example "implement the session screen in WIS"), more than one user goal, or what looks like more than about 10 scenarios. It's designed once as a whole and then split into stories (`deliver-story`, *Features*);
    - a **story** (`ST-nnn`) for anything smaller.
    For a feature, ask what the screen is for and who uses it as a whole, then cover every part of it in your rounds. Record *Level: feature* in `request.md`.
-2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. If it is for a DHCW product that has no profile yet and a local repo exists, suggest running `onboard-product` (Dewi Discovery) first. Record the product in `request.md`'s *Product* line.
+2. Find out which product this is for (the files in `context/products/` are the options, or none) and read its profile. If it is for a DHCW product that has no profile yet and a local repo exists, suggest running `onboard-product` (product profiler) first. Record the product in `request.md`'s *Product* line.
 2b. **Name the work folder** as `work/<area>/<name>/`, following *Naming the folder* in `../deliver-story/references/work-folder.md`: the area is `design-system` when the product is none, otherwise the product's profile name (`wis`, `prism`); the name is a two-to-four-word kebab-case shorthand for the screen or component. Suggest it alongside the ID and confirm both in the same question, for example "`FT-004`, in `work/wis/user-management/`". The ID goes in `request.md`'s first line; only the folder uses the shorthand.
 3. Read what exists before asking anything: `work/<area>/<name>/request.md` if there is one, `context/`, `../write-story/references/brief.md`, and earlier stories in `work/` the request builds on or changes. Never ask what the repository already answers; say what you found and ask them to confirm it.
 4. Tell the person in two lines what you're about to do: "I'll ask a few rounds of questions, around 10 minutes, then write up the request for you to check. Say 'good enough' at any time and I'll stop."

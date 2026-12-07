@@ -1,5 +1,9 @@
 # Content: <story-id>
 
+> **AI-generated draft** · Agent: Content drafter (`content-design`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 ## Summary
 Users, tasks, tone and why, and any content recommended for removal.
 
@@ -22,7 +26,7 @@ Users, tasks, tone and why, and any content recommended for removal.
 | Field | Trigger | English | Welsh |
 |---|---|---|---|
 
-**Notes:** reading age, clinical review needed, Welsh length, what Huw must not change.
+**Notes:** reading age, clinical review needed, Welsh length, what the page spec writer must not change.
 
 ## Built-in strings
 | String | English | Welsh |

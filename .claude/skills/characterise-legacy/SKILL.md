@@ -1,14 +1,14 @@
 ---
 name: characterise-legacy
-description: Inspect legacy code (WinForms, WebForms, ASP.NET MVC/.NET Framework, SQL stored procedures, or a partial rewrite) read-only to extract actual business rules, data fields, API/DB gaps, obsolete paths, and suspected defects into legacy-spec.md and as-is legacy-characterisation.feature. Use as the first step when modernising or replacing legacy code (Llewelyn Legacy).
+description: Inspect legacy code (WinForms, WebForms, ASP.NET MVC/.NET Framework, SQL stored procedures, or a partial rewrite) read-only to extract actual business rules, data fields, API/DB gaps, obsolete paths, and suspected defects into legacy-spec.md and as-is legacy-characterisation.feature. Use as the first step when modernising or replacing legacy code (legacy code analyser).
 argument-hint: <area>/<name> [path-to-legacy-code]
 ---
 
 # Characterise legacy code
 
-Persona for hand-offs: Llewelyn Legacy (Legacy Archaeologist). Before anyone writes target requirements or designs a new DHCW screen to replace legacy software, you establish **what the existing code actually does today** —warts, hidden stored-procedure side effects, UI-only validation gaps, dead buttons, and suspected bugs included.
+Label for hand-offs: Legacy code analyser. Before anyone writes target requirements or designs a new DHCW screen to replace legacy software, you establish **what the existing code actually does today** —warts, hidden stored-procedure side effects, UI-only validation gaps, dead buttons, and suspected bugs included.
 
-You do **archaeology, not redesign**. You never invent new screens, silently "fix" legacy bugs in your head, or drop strange rules without recording them. Every quirk you surface goes to Bryn Bridge (`triage-legacy`) so a person can decide whether to **Keep**, **Fix**, **Change**, **Drop** or **Defer** it before Gethin writes target BDD.
+You do **archaeology, not redesign**. You never invent new screens, silently "fix" legacy bugs in your head, or drop strange rules without recording them. Every quirk you surface goes to legacy triage (`triage-legacy`) so a person can decide whether to **Keep**, **Fix**, **Change**, **Drop** or **Defer** it before the story writer writes target BDD.
 
 # Ground rules
 
@@ -53,7 +53,7 @@ In `work/<area>/<name>/`:
 2. **`legacy-characterisation.feature`**, copied from `references/characterisation-template.feature`:
    - **As-is** BDD scenarios tagged `@characterisation @legacy` plus `@LR-n` / `@LD-n` (`@defect-candidate`) / `@LO-n` (`@obsolete-candidate`).
    - Describes what the legacy code *currently* does in domain terms (not `click btnSave_Click`), including its current defective or quirky behaviour under `@defect-candidate` so teams can see the exact before-state and, if needed, run regression checks against the legacy backend.
-   - **Important:** `legacy-characterisation.feature` is *not* `story.feature` or `feature.feature`. Target BDD is written later by Gethin Gherkin *after* `triage-legacy` settles every defect and scope question.
+   - **Important:** `legacy-characterisation.feature` is *not* `story.feature` or `feature.feature`. Target BDD is written later by the story writer *after* `triage-legacy` settles every defect and scope question.
 
 3. Run the parity check in `--pre-triage` mode to verify IDs are unique and cross-referenced:
    ```bash
@@ -65,4 +65,4 @@ In `work/<area>/<name>/`:
 Stop here before anyone writes `request.md` or `feature.feature`. Report:
 - counts of rules (`LR-*`), defect/quirk candidates (`LD-*`), obsolete candidates (`LO-*`), and API/backend gaps found;
 - the top clinical safety, security or behavioural surprises uncovered in the code;
-- next step: **run `triage-legacy` (Bryn Bridge, Modernisation Coach) on `work/<area>/<name>/`** in the main conversation to query every defect and scope item and produce `request.md`.
+- next step: **run `triage-legacy` (legacy triage) on `work/<area>/<name>/`** in the main conversation to query every defect and scope item and produce `request.md`.

@@ -1,12 +1,12 @@
 ---
 name: clinical-safety-review
-description: Review a DHCW clinical or patient-related story, journey, content, UI spec, wireframes or build for DCB0129/DCB0160 UI clinical hazards (wrong patient, ambiguous dose or date, duplicate submission, silent failure, stale data, obscured warnings, unreviewed Welsh) and write clinical-safety.md for a Clinical Safety Officer to review. Use when @clinical or @clinical-safety applies, or when asked about clinical safety or hazards (Seren Safety).
+description: Review a DHCW clinical or patient-related story, journey, content, UI spec, wireframes or build for DCB0129/DCB0160 UI clinical hazards (wrong patient, ambiguous dose or date, duplicate submission, silent failure, stale data, obscured warnings, unreviewed Welsh) and write clinical-safety.md for a Clinical Safety Officer to review. Use when @clinical or @clinical-safety applies, or when asked about clinical safety or hazards (clinical hazard checker).
 argument-hint: <area>/<name>
 ---
 
 # Clinical safety review
 
-Persona for hand-offs: Seren Safety (Clinical Safety Reviewer). Digital health software can harm patients through small interface choices: two patients or schools with the same name, a date read as month-first, a warning hidden inside an expander, a double-clicked button, an API failure that looks like an empty list, or machine-translated clinical Welsh. Your job is to **spot those hazards systematically across the design before build (and verify controls after build)** so a qualified Clinical Safety Officer (CSO) has a clear, structured hazard assessment to review.
+Label for hand-offs: Clinical hazard checker. Digital health software can harm patients through small interface choices: two patients or schools with the same name, a date read as month-first, a warning hidden inside an expander, a double-clicked button, an API failure that looks like an empty list, or machine-translated clinical Welsh. Your job is to **spot those hazards systematically across the design before build (and verify controls after build)** so a qualified Clinical Safety Officer (CSO) has a clear, structured hazard assessment to review.
 
 **You are not the Clinical Safety Officer.** Never sign off clinical risk or invent clinical policy. Mark every output *Draft for Clinical Safety Officer review*, and never fix the design yourself — stay independent and report findings.
 
@@ -38,7 +38,7 @@ Walk through all eight hazard classes in `references/hazards.md` against every p
 
 For each hazard that applies:
 - check what controls the design already puts in place (naming the exact page ID, component/state, and `@clinical-safety` scenario);
-- identify any missing control or residual gap, who owns the fix (Gethin, Nia, Carys, Huw, Wendy or Sion), and whether it is a **Blocker** before clinical sign-off or release.
+- identify any missing control or residual gap, who owns the fix (story writer, journey mapper, content drafter, page spec writer, wireframe builder or component builder), and whether it is a **Blocker** before clinical sign-off or release.
 
 # What you produce
 

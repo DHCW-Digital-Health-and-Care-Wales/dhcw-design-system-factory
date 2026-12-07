@@ -1,10 +1,14 @@
 # <story-id>: <short name>
 
+> **AI-generated draft** · Agent: Request clarifier (`grill-request`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
 **Requester:** <role or team, not a personal email>
 **Product:** <a file name in context/products/, or none>
 **Level:** story | feature (a whole screen, designed once and then split into stories)
 **Work item:** <tracker ID if one exists, never a guess>
-**Status:** Ready for Gethin | Handed over with open questions
+**Status:** Ready for the story writer | Handed over with open questions
 
 ## The need
 One paragraph in the person's terms: who needs what, and why.

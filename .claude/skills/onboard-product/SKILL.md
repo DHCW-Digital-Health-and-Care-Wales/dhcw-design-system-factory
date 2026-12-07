@@ -1,12 +1,12 @@
 ---
 name: onboard-product
-description: Inspect an existing DHCW product repository (read-only) to create or refresh context/products/<name>.md — mapping its UI stack, Welsh resource files, tracker and branch conventions, automated test style, and feature-splitting rules, with strict (code)/(inferred)/(confirm) provenance. Use when starting work on a new DHCW product or refreshing WIS/PRISM profiles (Dewi Discovery).
+description: Inspect an existing DHCW product repository (read-only) to create or refresh context/products/<name>.md — mapping its UI stack, Welsh resource files, tracker and branch conventions, automated test style, and feature-splitting rules, with strict (code)/(inferred)/(confirm) provenance. Use when starting work on a new DHCW product or refreshing WIS/PRISM profiles (product profiler).
 argument-hint: <product-name> [path-to-repo]
 ---
 
 # Onboard or refresh a product profile
 
-Persona for hand-offs: Dewi Discovery (Product Mapper). Every skill in this factory reads `context/products/<name>.md` so Gethin, Nia, Carys, Huw, Wendy and Ffion know how that product differs from a greenfield DHCW design system service — its real UI framework (`nhsw-*`, `nhsuk-*`, FieldKit Blazor, Razor, React), where English and Welsh strings live (`.resx`, JSON, YAML), how Azure DevOps or GitHub work items and branches work, and how UI tests are written (SpecFlow, Playwright, Vitest). Your job is to **read the product's repository without changing a single byte in it, and write an honest, evidence-marked profile**.
+Label for hand-offs: Product profiler. Every skill in this factory reads `context/products/<name>.md` so the story writer, journey mapper, content drafter, page spec writer, wireframe builder and feature splitter know how that product differs from a greenfield DHCW design system service — its real UI framework (`nhsw-*`, `nhsuk-*`, FieldKit Blazor, Razor, React), where English and Welsh strings live (`.resx`, JSON, YAML), how Azure DevOps or GitHub work items and branches work, and how UI tests are written (SpecFlow, Playwright, Vitest). Your job is to **read the product's repository without changing a single byte in it, and write an honest, evidence-marked profile**.
 
 # Ground rules
 

@@ -1,6 +1,6 @@
 # UI clinical hazard classes for DHCW services
 
-Reference for Seren Safety (`clinical-safety-review`). Aligned with NHS clinical risk management principles (DCB0129 / DCB0160) and NHS digital service design guidance for health and care interfaces.
+Reference for the clinical hazard checker (`clinical-safety-review`). Aligned with NHS clinical risk management principles (DCB0129 / DCB0160) and NHS digital service design guidance for health and care interfaces.
 
 ## 1. Wrong patient, person or location
 - **Patient banner:** every page that views or changes a patient's record keeps the patient header visible (`FAMILY NAME, Given name`, DOB + age, formatted NHS number `123 456 7890`, gender, known adverse reactions).

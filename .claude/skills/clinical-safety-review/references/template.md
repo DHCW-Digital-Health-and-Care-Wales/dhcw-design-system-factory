@@ -1,6 +1,10 @@
 # Clinical safety review: <story-id>
 
-> **Draft for Clinical Safety Officer review.** Produced by Seren Safety (Clinical Safety Reviewer) to support DCB0129 / DCB0160 hazard identification. This document does not constitute Clinical Safety Officer sign-off.
+> **AI-generated draft** · Agent: Clinical hazard checker (`clinical-safety-review`) · Created: <YYYY-MM-DD>
+>
+> **Reviewed by:** not yet reviewed
+
+> **Draft for Clinical Safety Officer review.** Produced by an AI agent (the clinical hazard checker) to support DCB0129 / DCB0160 hazard identification. This document does not constitute Clinical Safety Officer sign-off.
 
 ## Summary
 Recommendation: ready for CSO review | fixes needed before CSO review | not applicable — non-clinical.
